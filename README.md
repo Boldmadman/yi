@@ -45,6 +45,20 @@ License: MIT. To cite, see `CITATION.cff` (GitHub's "Cite this repository" butto
   fill on the 10th and 11th day after the xun head — always a 甲 or 乙 day;
   transformation is a step function: the four corner palaces hold two elements a year,
   the four cardinal palaces and the center hold one.
+- `TaiYiPalace.lean` — the taiyi nine palaces: the one-step offset mapping to Luoshu
+  (九宫在巽, the 冀 in the received text is a corruption), 中五 fixed, the eight-palace
+  walk skipping the center, yin/yang halves aligned with the NE/SW Luoshu halves.
+- `TaiYiCalendar.lean` — the four calendars (岁/月/日/时) as one state machine on four
+  time scales; the pipeline ÷360 ÷72 ÷24 collapses to mod 24 for the palace walk;
+  the 天目 eighteen-cycle pinned by nine worked examples: the observable double-dwell
+  is {武德, 阴德} — each textual variant names one true double plus 大武, whose second
+  visit is unreachable within 周法十八; 计神 starts at 寅 for year ≡ 1 (mod 60).
+- `TaiYiSuan.lean` — the 大将/参将 reduction: 大将 = 算 mod 10 (zero → tens digit),
+  参将 = 3×大将 mod 10; all ten worked examples of the 七术 hit with zero exceptions.
+- `TaiYiSiShen.lean` — the four-gods twelve-position track: nine palaces INCLUDING the
+  center (the text's own arithmetic forces 中五 into the track: 9+3 = 12 positions ×
+  3 years = 36, the 纪 length) followed by 绛宫明堂玉堂; 天乙 = 四神 fifteen years on,
+  直符 twelve; the five 纪 heads 甲子庚子丙子壬子戊子 fall out of 36k mod 60.
 - `data/Zhouyi.txt` — the received text, all ten wings: 彖 象 文言 系辞 说卦 序卦 杂卦.
   说卦/杂卦 collated against the Daizhi repository copy; the rest from the user's source.
 

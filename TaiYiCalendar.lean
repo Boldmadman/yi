@@ -40,44 +40,50 @@ example : 1937281 % 24 = 1 := by decide
 13阴主(戌) 14阴德(乾) 15大义(亥)
 -/
 
-/-- 天目十八周期·甲变体：遇阴德(14)、大武(10)重留——月计、大游天目口径。 -/
-def seqA : List Nat := [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 10, 11, 12, 13, 14, 14, 15]
+/-- 天目十八槽位表（r = 积年 mod 18，积年以 1 基年号计）：
+    命起武德，起拍即重留（武德占 r=0,1），阴德重留（占 r=4,5）。
+    卷一岁计作「遇武德大武重留」、月计作「遇阴德大武重留」——两处各命中一个真重留，
+    而「大武」之重留在周法十八内不可达：r ≤ 17，第 18 拍之后大武的第二临永不出现。
+    九条算例（六纪月建六条 + 卷三卷五局例三条）钉死可观察重留为 {武德, 阴德}。 -/
+def tianMuSeq : List Nat := [11, 11, 12, 13, 14, 14, 15, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
 
-/-- 天目十八周期·乙变体：遇大武(10)、武德(11)重留——卷一岁计口径。 -/
-def seqB : List Nat := [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 10, 11, 11, 12, 13, 14, 15]
-
-def tianMuA (n : Nat) : Nat := seqA.getD (n % 18) 0
-def tianMuB (n : Nat) : Nat := seqB.getD (n % 18) 0
+def tianMu (n : Nat) : Nat := tianMuSeq.getD (n % 18) 0
 
 /-- 十六位两处重留，恰得十八周期：16 + 2 = 18（天目周法十八）。 -/
-example : seqA.length = 18 := rfl
-example : seqB.length = 18 := rfl
+example : tianMuSeq.length = 18 := rfl
 
-theorem tianMuA_period (n : Nat) : tianMuA (n + 18) = tianMuA n := by
-  unfold tianMuA
+theorem tianMu_period (n : Nat) : tianMu (n + 18) = tianMu n := by
+  unfold tianMu
   rw [show (n + 18) % 18 = n % 18 by omega]
 
-theorem tianMuB_period (n : Nat) : tianMuB (n + 18) = tianMuB n := by
-  unfold tianMuB
-  rw [show (n + 18) % 18 = n % 18 by omega]
-
-/-- 甲变体：十六神全数经过，唯阴德(14)与大武(10)各临两次。 -/
-theorem seqA_double :
+/-- 十八槽位覆盖十六神：武德、阴德各临两次，大武恰一次（第二临不可达），余各一次。 -/
+theorem tianMu_coverage :
     (List.range 16).all (fun g =>
-      (seqA.filter (fun x => x == g)).length ==
-        if g == 10 || g == 14 then 2 else 1) = true := by
+      (tianMuSeq.filter (fun x => x == g)).length ==
+        if g == 11 || g == 14 then 2 else 1) = true := by
   decide
 
-/-- 乙变体：十六神全数经过，唯大武(10)与武德(11)各临两次。 -/
-theorem seqB_double :
-    (List.range 16).all (fun g =>
-      (seqB.filter (fun x => x == g)).length ==
-        if g == 10 || g == 11 then 2 else 1) = true := by
-  decide
+/-! ### 天目九条算例（ground truth 钉死）
+六纪月建：纪 k 首年积年 ≡ 60(k−1)+1（1 基），天目依次 武德 地主 大灵 武德 地主 大灵。
+卷三卷五局例：局数即积年（第一纪内），E306「第二局」与其计神自差一年，系原文讹或日计算例，不列入。 -/
 
-/-- 两变体只在重留位上不同：卷一岁计作「武德大武」，月计与大游作「阴德大武」，
-    孰为旧术待对勘四库本；二者皆十八周期，行度结构不变。 -/
-example : seqA != seqB := by decide
+example : tianMu 1   = 11 := by decide   -- 纪1：武德
+example : tianMu 61  = 0  := by decide   -- 纪2：地主
+example : tianMu 121 = 6  := by decide   -- 纪3：大灵（太灵）
+example : tianMu 181 = 11 := by decide   -- 纪4：武德
+example : tianMu 241 = 0  := by decide   -- 纪5：地主
+example : tianMu 301 = 6  := by decide   -- 纪6：大灵（太灵）
+example : tianMu 13  = 6  := by decide   -- 卷五：第一纪十三局，大灵为天目
+example : tianMu 22  = 14 := by decide   -- 卷五：二十二局，阴德为天目
+example : tianMu 28  = 3  := by decide   -- 卷五：二十八局，吕申为天目
+
+/-- 与天目配套的太乙行宫交叉验证：yearPalace 以同一 1 基年号计。 -/
+example : yearPalace 1   = 1 := by decide   -- 纪1：一宫
+example : yearPalace 61  = 6 := by decide   -- 纪2：六宫
+example : yearPalace 121 = 1 := by decide   -- 纪3：一宫
+example : yearPalace 13  = 6 := by decide   -- 十三局：六宫
+example : yearPalace 22  = 9 := by decide   -- 二十二局：九宫
+example : yearPalace 28  = 2 := by decide   -- 二十八局：二宫
 
 /--
   合神：太岁支 z 的六合之神。子合丑、寅合亥、卯合戌、辰合酉、巳合申、午合未，
@@ -98,11 +104,15 @@ theorem heShen_no_fixed :
     (List.range 12).all (fun z => !(heShen z == z)) = true := by
   decide
 
-/-- 计神：命起寅，逆行十二辰，纪法六十（卷一【推计神所在法】）。寅＝2。 -/
-def jiShen (n : Nat) : Nat := (14 - n % 12) % 12
+/-- 计神：命起寅，逆行十二辰，纪法六十（卷一【推计神所在法】）。寅＝2。
+    「算外」口径：积年 ≡ 1 (mod 60) 时计神在寅——纪1首年「计神寅」与
+    卷五三局例（十三局寅、二十二局巳、二十八局亥）共同钉死。 -/
+def jiShen (n : Nat) : Nat := (15 - n % 12) % 12
 
-example : jiShen 0 = 2 := rfl     -- 起寅
-example : jiShen 1 = 1 := rfl     -- 逆行：丑
+example : jiShen 1  = 2  := rfl   -- 纪1首年：寅
+example : jiShen 13 = 2  := rfl   -- 十三局：寅
+example : jiShen 22 = 5  := rfl   -- 二十二局：巳
+example : jiShen 28 = 11 := rfl   -- 二十八局：亥
 theorem jiShen_period (n : Nat) : jiShen (n + 12) = jiShen n := by
   unfold jiShen
   rw [show (n + 12) % 12 = n % 12 by omega]
