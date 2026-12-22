@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: >-
+  Formal verification of the received Zhouyi structure and the Qimen Dunjia
+  plates: pure core Lean 4.36, zero sorry.
+authors:
+  - alias: Boldmadman
+title: yi
+version: 1.1.0
+date-released: "2026-12-22"
+license: MIT
+repository-code: "https://github.com/Boldmadman/yi"
+abstract: >-
+  Thirteen pure-core Lean 4.36 modules: the King Wen sequence and its inversion
+  structure, line statutes, the 11520 stalk count, the Luoshu magic square,
+  the complement involution, interlocking trigrams, divination probabilities,
+  trigram taking; then the Qimen ground plate, punishments and transformation,
+  the seventy-two yuan-ju table, zhi-fu/zhi-shi flying, and chai-bu dating.
+  Every module compiles with zero sorry; axiom footprints stay within
+  {propext, Quot.sound, Classical.choice}.
+keywords:
+  - lean
+  - formal-verification
+  - zhouyi
+  - qimen

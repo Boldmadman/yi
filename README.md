@@ -7,6 +7,8 @@ The other fifty-six pair up under inversion, none left out. Checked, not assumed
 
 Pure core Lean 4.36. Zero sorry. Axiom footprint: propext, Classical.choice, Quot.sound.
 
+License: MIT. To cite, see `CITATION.cff` (GitHub's "Cite this repository" button).
+
 - `KingWen.lean` — the sequence and its inversion structure (综).
 - `YaoStat.lean` — line-statute probe: 用九/用六, per-line yao titles.
 - `CeShu.lean` — 二篇之策 11520: any full-coverage sequence gives 192 yang lines.
