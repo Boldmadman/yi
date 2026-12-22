@@ -20,6 +20,22 @@ Pure core Lean 4.36. Zero sorry. Axiom footprint: propext, Classical.choice, Quo
   classical residue-class model; where the exact split-uniform model diverges (first cast only).
 - `QuXiang.lean` — the eight trigrams: mnemonics checked line by line, 父母六子,
   hexagram = upper × 8 + lower, 综 and 错 act trigram-wise.
+- `QiMenDi.lean` — the qimen ground plate: stem combos and clashes, branch clashes/pairs/
+  breaks/punishments, the six jia voids, the six-yi sequence, all eighteen plates;
+  yin plate = yang plate mirrored about the ju palace.
+- `QiMenXing.lean` — punishments and transformation: 刑 as unordered pairs (involutive)
+  vs directional 刑 (what 击刑 uses); the six strike-palaces derived, not tabulated;
+  四立 transformation and the hetu numbers.
+- `QiMenJu.lean` — the seventy-two yuan-ju table: per term the three ju are distinct
+  and congruent mod 3; yang terms wrap (+6, +3), yin terms wrap (+3, +6);
+  across 72 entries each ju appears exactly eight times.
+- `QiMenFu.lean` — 值符值使 flying: the zhi-fu palace in closed form (yang wrap9(k+f),
+  yin wrap9(k+9−f)), unique on the plate; zhi-fu rides the hour-stem, zhi-shi flies the
+  hour-branch (yang forward, yin backward), period twelve hours, nine palaces each
+  visited with three doubles; sixty hour-pillars per xun, no repeats.
+- `QiMenChaiBu.lean` — 拆补: fifteen days per term split three-yuan five-days each,
+  no intercalation; 甲己 heads every fifth day, any five consecutive days hold exactly
+  one; the full 360-day year gives each ju exactly forty days.
 - `data/Zhouyi.txt` — the received text, all ten wings: 彖 象 文言 系辞 说卦 序卦 杂卦.
   说卦/杂卦 collated against the Daizhi repository copy; the rest from the user's source.
 
