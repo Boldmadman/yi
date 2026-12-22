@@ -38,6 +38,13 @@ License: MIT. To cite, see `CITATION.cff` (GitHub's "Cite this repository" butto
 - `QiMenChaiBu.lean` — 拆补: fifteen days per term split three-yuan five-days each,
   no intercalation; 甲己 heads every fifth day, any five consecutive days hold exactly
   one; the full 360-day year gives each ju exactly forty days.
+- `QiMenYing.lean` — response timing and transformation: 六合 is the reflection
+  involution z ↦ 1−z, 六冲 the translation z ↦ z+6; both fixed-point-free and
+  commuting (a Klein four-group action on the twelve branches, three orbits of four);
+  the response day to a bound state is well-defined across both paths; void branches
+  fill on the 10th and 11th day after the xun head — always a 甲 or 乙 day;
+  transformation is a step function: the four corner palaces hold two elements a year,
+  the four cardinal palaces and the center hold one.
 - `data/Zhouyi.txt` — the received text, all ten wings: 彖 象 文言 系辞 说卦 序卦 杂卦.
   说卦/杂卦 collated against the Daizhi repository copy; the rest from the user's source.
 
