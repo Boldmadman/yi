@@ -274,6 +274,14 @@ License: MIT. To cite, see `CITATION.cff` (GitHub's "Cite this repository" butto
 - `YiMaoZhanFa.lean` — juan 5–10 (downgraded to a lookup table): chapters 42–90 mapped to their
   ruling spirit (财 10, 官 23, 父 9, 兄 1, 子 14, 世应 18, 卦象 1, 爻位 1, 用象 7), 49 rows,
   27 multi-spirit, 22 single; 兄弟 appears only in 胎产 (母孕用兄弟).
+- `YiMaoTaiChan.lean` — 胎产章第五十二 (定男女三法: 卦包 / 动变 / 子属), restored from the
+  识典本 (康熙三年蟾溪草堂刻本) since the received base text drops the 动变 and 子属 blocks:
+  卦包 ten as in `YiMaoGuaYan` (non-bao 54, book lists 8, 46 unlisted); three-way split over
+  64×64 (bao → 法一, non-bao moving → 法二, non-bao still → 法三), exhaustive; 动变取主 for
+  1/2/3 moving lines unique (该爻 / 上爻 / 中爻); 4–5 moving lines majority of 变阳 vs 变阴,
+  tie → inner trigram; 6 moving lines always → inner trigram (变阳＋变阴＝6, not necessarily
+  3:3); tie only at 4 lines (2:2); total decision `nanNv` checked against every 卦 × 掩码.
+  Readings R1–R6 for the ambiguous clauses are declared in the file header (issue 41).
 - `文本疑点清单.md` — the textual issues list: twenty flagged problems with positions,
   received readings, and check directions, plus the multi-scribe hypothesis
   (editorial voice in juan 10, Song-era additions, cross-juan system conflicts,
