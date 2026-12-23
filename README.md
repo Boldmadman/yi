@@ -415,6 +415,9 @@ License: MIT. To cite, see `CITATION.cff` (GitHub's "Cite this repository" butto
   - `TaiYiRenDao_697.txt`, `TaiYiRenDao_698.txt` — 太乙人道命法, 古今图书集成·艺术典
     juan 697–698 (GJTS17), the two juan restored 2026-12-23: juan 697 noisy OCR (the
     七十二局 tables unusable), juan 698 clean, 467 lines.
+  - `TaiYiRenDao_base.txt` — 太乙人道命法 base text as supplied by the user (2,571 lines,
+    62,862 non-space chars): begins at 高寿格, the middle of juan 698, and runs to the end of
+    juan 702; it lacks juan 697 and the first half of juan 698 (the head), the tail is complete.
   - `DunJiaYanYi.txt` — 遁甲演义, four juan.
   - `YiMao.txt` — 易冒 base text; `YiMao_shidian.txt` — the 识典本 (康熙三年蟾溪草堂刻本),
     which keeps 占诫章第九十一 and the 动变/子属 blocks dropped from the base text.
