@@ -347,9 +347,42 @@ License: MIT. To cite, see `CITATION.cff` (GitHub's "Cite this repository" butto
   the commentary is printed again; 三奇入墓 is given twice (乙坤 in juan 10/12 vs 乙丙乾
   in juan 11 with its own 十二长生 note) — only 乙 differs; the 十干迫制 groups are
   exactly the palaces whose element controls the stem (no center).
-- `文本疑点清单.md` — the textual issues list (v23): seventy-one flagged problems across
-  five books (太乙金镜式经 1–21, 遁甲演义 22–31, 易冒 32–44, 太乙人道命法 45–59,
-  奇门遁甲统宗 60–71), each with position, received reading, this-round handling and check
+- `HanLongXing.lean` — 撼龙经 (one juan, 798 seven-character lines): the nine stars
+  (贪狼 巨门 禄存 文曲 廉贞 武曲 破军 左辅 右弼), 三吉 = 贪巨武, 五吉 = 三吉 + 辅弼,
+  五吉 ∪ 四凶 (禄文廉破) partition the nine; the seven-star elemental song (wood 1, earth 2,
+  metal 2, water 1, fire 1) does not decide good/bad (武曲 metal good vs 破军 metal bad;
+  巨门 earth good vs 禄存 earth bad) and its numerals do not agree (metal "一金"/"二金",
+  earth "一土" twice); three star orders coexist (卷首 贪巨武辅弼禄文廉破; 六曜 贪巨禄文廉武辅,
+  seven names; 剥换 贪巨禄文廉武破); 贪狼's twelve forms = 5 regular + 7 variant, but only six
+  variants are glossed ("岩" has no gloss); 禄存's nine forms all present; the 九星作穴 table
+  has only eight entries (no 右弼; 禄存 and 廉贞 share 梳齿犁铧头); the 破军 nine transformations
+  list only seven (no 文曲破军, no 破军 itself; 武曲 is put before 廉贞); the 36 ghost forms
+  (9 × 4) are exemplified for only five stars (廉文破禄: 「不必问他穴后尾」).
+- `HanLongBian.lean` — 剥换: the seven-star cycle 贪→巨→禄→文→廉→武→破→贪 closes in seven
+  steps, and no reversed pair is a successor step; 变星 by majority vote (ties give no
+  master); 间星 four pairs (贪廉 文弼 武破 禄巨) cover eight stars, leaving 左辅 out;
+  三台 = 3 tiers × 2 stars = 6, 双尖→贪狼, 双圆→武曲; 三台/文昌/穿星 all six while 六曜星
+  lists seven; 剥换 forms only five (no 巨门, 武曲); 雌雄 two readings; 华盖 three peaks.
+- `HanLongYuan.lean` — 垣局: three enclosures 紫微 太微 天市 against the opening 「四垣」;
+  the nine court ranks cover the nine stars exactly (辅上相 弼次相 破禄宿卫 廉次将 文昌后宫
+  武曲贪狼帝星 巨门极星); seven 垣星; three gate systems; four beasts; two law stars;
+  御沟; 帝垣 南北虽短东西长; 辅弼 enter the enclosure, 右弼 has no form (隐曜星);
+  品字 three peaks = one front + two flanking.
+- `HanLongLuo.lean` — 罗城/罗星: four regular shapes 尖圆方匾; the nine-star 罗星 shapes are
+  given for eight stars, 文曲 missing; 方尖 for 贪巨, 圆匾 for 辅弼武曲, 破碎 for 禄廉,
+  尖破 for 破军; six positions; 关阑 two names; true/false two; 水口三峰; 罗城 four readings.
+- `HanLongXue.lean` — 穴法: 明堂 three shapes (横金船 直天心 曲御阶), two noble forms
+  (横, 关锁; 直 is not noble); 四水归位; 官鬼 two names and their positions; 空亡 one;
+  赐带鬼 four tiers; 缠护 four tiers with one-tier two readings (一代富 / 丞簿尉);
+  鬼龙 two forms; 龙虎; 四花穴.
+- `HanLongShui.lean` — 平洋 and the base text: five flat-plain rules; the same line twice
+  with one character differing (高水一寸即是山 / 即是阿); 4+8+12 = 24 mountains; 六气六秀;
+  five 岳; 楼/殿; 聚讲山; sixteen base-text defects (12 missing characters at line indexes
+  98 170 265 444 446 469 490 563 621 750 775 787, 3 split characters at 150 442 713, one
+  empty box at 171), under 2% of the 798 lines.
+- `文本疑点清单.md` — the textual issues list (v24): eighty-seven flagged problems across
+  six books (太乙金镜式经 1–21, 遁甲演义 22–31, 易冒 32–44, 太乙人道命法 45–59,
+  奇门遁甲统宗 60–71, 撼龙经 72–87), each with position, received reading, this-round handling and check
   direction; plus the multi-scribe hypothesis (editorial voice in juan 10, Song-era
   additions, cross-juan system conflicts, copyist slips, recurring corrupted characters),
   the edition survey (Siku holdings, 古今图书集成, the 识典本 collations) and the juan 697–698
@@ -358,6 +391,12 @@ License: MIT. To cite, see `CITATION.cff` (GitHub's "Cite this repository" butto
   遁甲演义 (four juan), 存目 lists 黄帝奇门遁甲图 (one juan) and 奇门遁甲赋 — while the
   twelve-juan 奇门遁甲统宗大全 does print juan 4–9 charts (增补四库未收方术汇刊 19-2;
   故宫珍本丛刊 vol. 426), so the missing tables are an e-text omission, not scribal.
+  v24 (2026-12-24): 撼龙经 line, sixteen issues — three star orders (72), 贪狼's unglossed
+  「岩」 (73), the 作穴 table lacking 右弼 (74), 破军's seven of nine transformations (75),
+  「四垣」 vs 「三垣」 (76), 36 ghost forms but five exemplars (77), five 剥换 forms (78),
+  间星 lacking 左辅 (79), 六曜星 with seven names (80), 缠护 one-tier two readings (81),
+  品字 three peaks with three owners (82), 高水一寸 山/阿 (83), 罗星 shape lacking 文曲 (84),
+  「尖」 good and bad (85), sixteen base-text defects (86), 垣局 八九重 ambiguous (87).
 - `data/` — the base texts the modules were checked against:
   - `Zhouyi.txt` — the received Zhouyi, all ten wings: 彖 象 文言 系辞 说卦 序卦 杂卦
     (说卦/杂卦 collated against the Daizhi repository copy; the rest from the user's source).
@@ -371,12 +410,15 @@ License: MIT. To cite, see `CITATION.cff` (GitHub's "Cite this repository" butto
   - `QiMenTongZong.txt` — 奇门遁甲统宗, twelve juan (849 lines, 46,483 non-space chars);
     juan 4–9, the 72-ju tables, are marked 「（略）」 in the base text, so only the ju
     numbers survive, through the 72-ju song of juan 1.
+  - `HanLongJing.txt` — 撼龙经, one juan, seven-character verse (68 lines, 35 paragraphs,
+    798 sentences, 12,766 non-space chars), converted from the user's GB18030 file.
   - `BuShiZhengZong.txt` — 卜筮正宗 base text; `BuShiZhengZong_full.txt` — the filled-in
     working text (seven blocks restored from 识典 HY0057 and a collated reference, one
     misnumbered heading corrected, every insertion marked 【补自…】/【补文完】).
 - `docs/` — the reading reports (HTML): 太乙金镜式经卷一至五对勘报告,
   太乙人道命法通读与形式化候选, 遁甲演义通读与形式化候选, 易冒通读与形式化候选,
-  卜筮正宗通读报告, 卜筮正宗底层四律, 四部古籍底层规律对照, 奇门遁甲统宗通读与形式化候选.
+  卜筮正宗通读报告, 卜筮正宗底层四律, 四部古籍底层规律对照, 奇门遁甲统宗通读与形式化候选,
+  撼龙经通读与形式化候选.
 
 Calibration run for a pipeline: propose, dedup, pin. This one is pinned and known —
 exactly what a calibration should catch.

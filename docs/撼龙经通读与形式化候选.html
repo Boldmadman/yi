@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>撼龙经通读与形式化候选</title>
+<!--
+本页规范（knowledge-technology）：
+1. 页面任务=通读报告与形式化候选：把《撼龙经》一卷七言八百句压成骨架，核出九星八张表，点出十六处疑点。
+2. 阅读问题=读者读完能回答：这本书属哪一路、九星表哪几张能整表复算、哪几张缺角、下一轮先做哪个模块。
+3. 视觉风格=青绿山水的纸本与朱笔：底取旧纸米白，字取墨绿黑，朱只给缺角与疑点，青绿给「有」的格。
+4. 视觉锚点=首屏 9×8 九星矩阵：九星作行，八张表作列，缺角用朱框空字标出——一眼看见「表表都缺一条」。
+5. 配色推演=材料是形法地理歌诀（纸本、墨、朱笔圈点、青绿设色）：--bg #f1efe6 旧纸，--soft #e4e0d0 同族深一档，--ink #1f2a24 墨绿黑，--ink-soft #52605a，--accent #a33d2a 朱砂，--accent-2 #2f6b5e 青绿，--line #cbc5b3，--warn #8a5a00、--good #2a6b50 只作标记；非品牌套复刻。
+6. 本页版式=首屏 9×8 矩阵＋编号模块（综述式眉标）＋六模块条文＋疑点词条＋页末口径句。
+7. 栏目标=撼龙经 · 通读与候选
+8. 开场媒介=关系示意（HTML 矩阵表）：九星 × 八表，缺角即证据；无真图需求，古籍表结构即证据。
+9. 图下主张=九星是全书骨架，可八张表每张都缺一两条，且缺的位置互不相同——不是同一手抄漏，是书本身没有写全。
+10. 本页附属=页末口径与限制句，挂在疑点词条之后。
+11. 首屏冒险=把一张九行八列的缺角矩阵直接摆在首屏，其余段落保持稳定版式。
+12. 示意角色=无真图（底本为七言歌诀，抽象关系用表）；矩阵承担「哪张表缺哪颗星」的对照。
+-->
+<style>
+:root{
+  --bg:#f1efe6; --soft:#e4e0d0; --ink:#1f2a24; --ink-soft:#52605a;
+  --accent:#a33d2a; --accent-2:#2f6b5e; --line:#cbc5b3;
+  --warn:#8a5a00; --good:#2a6b50;
+}
+*{box-sizing:border-box}
+html{background-color:var(--bg);color-scheme:light}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+  font-size:16px;line-height:1.75;-webkit-text-size-adjust:100%}
+.wrap{max-width:760px;margin:0 auto;padding:28px 22px 64px}
+.kicker{font-size:13px;letter-spacing:.08em;color:var(--accent);margin:0 0 6px}
+h1{font-family:"Songti SC","STSong","Noto Serif CJK SC",serif;
+  font-size:30px;line-height:1.35;margin:0 0 22px;font-weight:700;letter-spacing:.01em}
+h2{font-size:22px;line-height:1.4;margin:0 0 12px;font-weight:700}
+.eyebrow{font-size:13px;letter-spacing:.06em;color:var(--accent);margin:0 0 4px;font-weight:600}
+section{margin-top:46px}
+p{margin:0 0 12px}
+.lead{color:var(--ink-soft)}
+.claim{margin:12px 0 0;font-size:16px;font-weight:600;border-top:1px solid var(--line);padding-top:10px}
+
+.tablebox{overflow-x:auto;border:1px solid var(--line);border-radius:6px;background:var(--bg)}
+table{border-collapse:collapse;width:100%;min-width:520px;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid var(--line)}
+thead th{background:var(--soft);font-weight:700;font-size:14px;white-space:nowrap}
+tbody tr:last-child td{border-bottom:none}
+td.k{font-weight:700;white-space:nowrap}
+
+table.mx{min-width:700px;font-size:13px}
+table.mx th,table.mx td{padding:5px 6px;text-align:center;white-space:nowrap;border-bottom:1px solid var(--line)}
+table.mx thead th{font-size:13px;padding:6px 6px;line-height:1.3}
+table.mx th.st{text-align:left;padding-left:10px;font-weight:700;background:var(--soft);position:sticky;left:0}
+table.mx td.y{background:#dbe7e0;color:#1e4d40}
+table.mx td.x{background:#e6d3cd;color:#7a2c1c;font-weight:700}
+table.mx td.q{background:var(--bg);color:var(--accent);border:1px dashed #c58a7a;font-weight:700}
+table.mx td.d{color:var(--ink-soft);background:#ece8da}
+.legend{display:flex;flex-wrap:wrap;gap:14px;margin:10px 0 0;font-size:14px;color:var(--ink-soft)}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:5px;vertical-align:-2px}
+.legend .ly{background:#dbe7e0;border:1px solid #9cbcae}
+.legend .lx{background:#e6d3cd;border:1px solid #c99b8e}
+.legend .lq{background:var(--bg);border:1px dashed #c58a7a}
+.legend .ld{background:#ece8da;border:1px solid #c4bfa9}
+
+.ok{color:var(--good);font-weight:700}
+.ng{color:var(--warn);font-weight:700}
+
+.mod{margin:0 0 22px}
+.mod .tag{display:block;color:var(--accent);font-size:13px;letter-spacing:.06em;font-weight:600;margin:0 0 2px}
+.mod h3{font-size:20px;line-height:1.4;margin:0 0 8px;font-weight:700}
+.mod p{margin:0 0 8px}
+.mod .cnt{font-size:13px;color:var(--ink-soft);font-weight:400;margin-left:6px}
+
+dl{margin:0}
+dt{font-weight:700;margin-top:14px}
+dd{margin:2px 0 0;color:var(--ink-soft);font-size:15px}
+.note{font-size:14px;color:var(--ink-soft);margin-top:10px}
+ul{margin:0 0 12px;padding-left:1.2em}
+li{margin:0 0 6px}
+code{font-family:"SFMono-Regular",Consolas,"Liberation Mono",monospace;font-size:14px;
+  background:var(--soft);padding:1px 5px;border-radius:3px;overflow-wrap:anywhere}
+.qlist li{margin:0 0 8px}
+.qlist b{color:var(--accent)}
+.small{font-size:14px;color:var(--ink-soft)}
+footer{margin-top:46px;border-top:1px solid var(--line);padding-top:14px;font-size:13px;color:var(--ink-soft)}
+@media (max-width:480px){
+  .wrap{padding:22px 16px 52px}
+  h1{font-size:25px}
+  h2{font-size:20px}
+}
+</style>
+</head>
+<body data-visualization-style="knowledge-technology">
+<div class="wrap">
+
+<p class="kicker">撼龙经 · 通读与候选</p>
+<h1>《撼龙经》通读：一卷七言八百句，九星八张表，表表缺一角</h1>
+
+<section style="margin-top:0">
+  <div class="tablebox">
+    <table class="mx">
+      <thead>
+        <tr>
+          <th class="st">九星</th>
+          <th>吉凶</th>
+          <th>形歌五行</th>
+          <th>罗星形</th>
+          <th>作穴形</th>
+          <th>剥换形</th>
+          <th>破军变</th>
+          <th>鬼形</th>
+          <th>垣内爵</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><th class="st">贪狼</th><td class="y">三吉</td><td class="y">木·一</td><td class="y">方尖</td><td class="y">乳头</td><td class="y">抛球</td><td class="y">天梯</td><td class="y">尖小</td><td class="y">帝星</td></tr>
+        <tr><th class="st">巨门</th><td class="y">三吉</td><td class="y">土·一</td><td class="y">方尖</td><td class="y">窝中</td><td class="q">缺</td><td class="y">裂十字</td><td class="y">坠珠玉枕</td><td class="y">极星</td></tr>
+        <tr><th class="st">禄存</th><td class="x">四凶</td><td class="y">土·一</td><td class="x">破碎</td><td class="x">梳齿犁铧</td><td class="y">蜈蚣节</td><td class="y">平顶</td><td class="d">不必问</td><td class="y">宿卫</td></tr>
+        <tr><th class="st">文曲</th><td class="x">四凶</td><td class="y">水·一</td><td class="q">缺</td><td class="y">坪里·掌心</td><td class="y">梭带线</td><td class="q">缺</td><td class="d">不必问</td><td class="y">后宫</td></tr>
+        <tr><th class="st">廉贞</th><td class="x">四凶</td><td class="y">火·一</td><td class="x">破碎</td><td class="x">梳齿犁铧</td><td class="y">梳齿</td><td class="y">高崔嵬</td><td class="d">不必问</td><td class="y">次将</td></tr>
+        <tr><th class="st">武曲</th><td class="y">三吉</td><td class="y">金·一</td><td class="y">圆匾</td><td class="y">钗钳</td><td class="q">缺</td><td class="y">破橱柜</td><td class="y">枝叶少</td><td class="y">帝星</td></tr>
+        <tr><th class="st">破军</th><td class="x">四凶</td><td class="y">金·二</td><td class="x">尖破</td><td class="y">戈矛</td><td class="y">夹两枪</td><td class="q">缺</td><td class="d">不必问</td><td class="y">宿卫</td></tr>
+        <tr><th class="st">左辅</th><td class="y">五吉</td><td class="d">—</td><td class="y">圆匾</td><td class="y">燕巢</td><td class="d">—</td><td class="y">幞头</td><td class="y">独节鬼</td><td class="y">上相</td></tr>
+        <tr><th class="st">右弼</th><td class="y">五吉</td><td class="d">—</td><td class="y">圆匾</td><td class="q">缺</td><td class="d">—</td><td class="y">鲤跃</td><td class="y">围屏</td><td class="y">次相</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="legend" aria-hidden="true">
+    <span><i class="ly"></i>书有明文</span>
+    <span><i class="lx"></i>书有明文（凶类）</span>
+    <span><i class="lq"></i>表缺（书未列）</span>
+    <span><i class="ld"></i>不属此表</span>
+  </div>
+  <p class="claim">九星是全书骨架，可八张表每张都缺一两条：罗星形缺文曲，作穴形缺右弼，剥换形缺巨门、武曲，破军变缺文曲与破军本变，鬼形只实举五条而廉文破禄明言「不必问」。缺的位置互不相同——不像一手抄漏，更像书本身没有写全。</p>
+</section>
+
+<section>
+  <p class="eyebrow">01 · 体量账</p>
+  <h2>一卷七言，798 句、12,766 字，首尾完具</h2>
+  <p class="lead">底本一卷，题唐杨筠松撰，七言歌诀 35 段，无卷次、无序跋、无注。起「须弥山是天地骨」，止「此是神仙真法则」。与前面五部（太乙、遁甲、易冒、太乙人道、统宗）不同，这本书<strong>没有起例、没有时间参数、没有循环盘式</strong>——它是一部形法分类手册：看山形，归九星，判吉凶。所以能形式化的只有名单、数表、次第与形类判语。</p>
+  <div class="tablebox">
+    <table>
+      <thead><tr><th>段</th><th>内容</th><th>本轮核验</th></tr></thead>
+      <tbody>
+        <tr><td class="k">总论</td><td>须弥山为天地骨，四肢分四世界，南龙入中国；高山认星峰，平洋看水势；外山百里作罗城</td><td>平洋五法入模</td></tr>
+        <tr><td class="k">九星序</td><td>北辰一星、上相上将居四垣；「贪巨武星并辅弼，禄文廉破地中行」；九星三吉，三吉之余有辅弼</td><td>九星、三吉、五吉、四凶入模</td></tr>
+        <tr><td class="k">贪狼</td><td>笋生峰、乘龙、带剑；十二样（正五、变七）；廉贞生贪狼；帐幕、剥换</td><td>十二样入模（「岩」无释）</td></tr>
+        <tr><td class="k">禄存</td><td>九形（顿鼓、覆釜、鹤爪、肋扇、悬鹑、平洋、长蛇、高顶、落花）；五岳真龙半是禄破；巨门尊星</td><td>禄存九形九条入模</td></tr>
+        <tr><td class="k">廉贞</td><td>独火；石骨棱层；不生吉星峰则隔江河作应龙；顾祖龙；罗星真假</td><td>罗星形、罗星真假入模</td></tr>
+        <tr><td class="k">破军</td><td>「破军皆受九星变」逐位生峰；禄存破军平顶、武曲破橱柜、破军廉贞、辅星破军、弼星破军</td><td>破军变七条入模（缺二）</td></tr>
+        <tr><td class="k">左辅 · 右弼</td><td>左辅幞头；入垣为近侍；右弼本无形，名隐曜星；弼星似巨辅似文</td><td>辅弼入垣入模</td></tr>
+        <tr><td class="k">垣局</td><td>三垣各有垣内星；辅上相弼次相、破禄宿卫、廉次将、文昌后宫、武曲贪狼帝星、巨门极星；三垣门户；四兽；执法二兵卫；御沟</td><td>垣局七组入模</td></tr>
+        <tr><td class="k">穴法</td><td>明堂三形、四水归位；官鬼二名；空亡；赐带鬼四重；缠护；鬼龙二形；九星作穴表</td><td>明堂、官鬼、缠护入模</td></tr>
+        <tr><td class="k">罗城 · 水口</td><td>罗星正形四；九星罗星形；罗星六位；关阑；水口三峰；十阑十锁</td><td>罗星、罗城、水口入模</td></tr>
+        <tr><td class="k">平洋</td><td>两水夹处是真龙；高水一寸即是山；水缠便是山缠样；水抱应知山来抱；穴在坪中贵无敌</td><td>平洋五法入模</td></tr>
+        <tr><td class="k">收尾</td><td>七星形歌（贪木、巨土、武金、禄土、文水、廉火、破金）；三盖吉星；四维八干十二枝；本自二源</td><td>五行配数、二十四山入模</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">底本讹脱十六处（半句缺一字十二处、偏旁拆字三处、空框一处），不足全书 798 句的 2%，不影响可点数的断言；逐处句序见疑 86。</p>
+</section>
+
+<section>
+  <p class="eyebrow">02 · 硬表六组</p>
+  <h2>六模块、八十六条定理：能整表复算的部分</h2>
+  <p class="lead">每一条名单、数表、次第都先用脚本点数，再写成 Lean 定理（<code>decide</code> 判定），纯 core 4.36、零 sorry、公理面在 <code>propext</code>／<code>Classical.choice</code>／<code>Quot.sound</code> 内。</p>
+
+  <div class="mod">
+    <span class="tag">01 · 九星名号与形类</span>
+    <h3>九星九名，五行不定吉凶，次序三版并存<span class="cnt">HanLongXing · 22 定理</span></h3>
+    <p>九星九名不重不漏；三吉＝贪狼、巨门、武曲；「三吉之余有辅弼」→ 五吉五名；五吉 ∪ 四凶（禄文廉破）恰分九星。</p>
+    <p>七星形歌配五行：木一（贪）、土二（巨、禄）、金二（武、破）、水一（文）、火一（廉）——共七条。金、土各跨吉凶（武曲金吉／破军金凶，巨门土吉／禄存土凶），<strong>五行不决定吉凶</strong>；配数也不齐（金作「一金」「二金」，土两见皆「一土」）。</p>
+    <p>九星次序三版并存：卷首「贪巨武星并辅弼，禄文廉破地中行」；「六曜星」七名（贪巨禄文廉武辅）；剥换次第（贪巨禄文廉武破）。前两版互异，第二版与第三版前五位相同、末二位互异。贪狼十二样＝正形五（尖圆平直小）＋变七（欹斜侧岩倒破空），数自洽，但七变释文只六条（「岩」无释）。禄存九形九条，逐条形制与用途齐备。</p>
+    <p>缺角四处：九星作穴表只八条（右弼无穴形，且禄存、廉贞同作「梳齿犁铧头」）；破军九变只七条（缺文曲破军与破军本变，且「破军廉贞」倒作、武曲排在廉贞前）；鬼形「四九三十六」而实举五条（廉文破禄明言「不必问他穴后尾」）；「九星皆有破禄文」9×3＝27 为另一数。</p>
+  </div>
+
+  <div class="mod">
+    <span class="tag">02 · 剥换与变星</span>
+    <h3>剥换七曜循环，变星看谁票多<span class="cnt">HanLongBian · 15 定理</span></h3>
+    <p>「证出贪巨禄文廉，武破周而复始定」：剥换七曜循环 贪→巨→禄→文→廉→武→破→贪，七步回原；倒序六对相邻星，无一是顺次后继——正合「自贪至破为次第，颠倒乱行龙失序」。</p>
+    <p>变星取主：「变星便看何星多，多者为主分恶善」——多数决；两星各一票时无定主。间星四对（贪—廉、文—弼、武—破、禄—巨）覆盖八星，独缺左辅。三台＝三阶×两星＝六星，双尖出贪狼、双圆出武曲；三台六星、文昌六星、穿星六星皆六，唯独「六曜星」列七名。剥换形只举五（贪抛球、禄蜈蚣节、文梭带线、廉梳齿、破夹两枪），缺巨门、武曲。雌雄二判：低肥为雌、高瘠为雄，雌为龙则雄作应、雄为龙则雌听命。「博龙换处有九段」与七曜次第不同数。</p>
+  </div>
+
+  <div class="mod">
+    <span class="tag">03 · 垣局</span>
+    <h3>三垣九爵，卷首却写「四垣」<span class="cnt">HanLongYuan · 11 定理</span></h3>
+    <p>三垣：紫微、太微、天市，「三垣各有垣内星」；可卷首「上相上将居四垣」作四垣，且「上将」在垣内爵位九条中无所属。</p>
+    <p>垣内爵位九条恰覆九星不重不漏：辅上相、弼次相、破禄宿卫（二名）、廉次将、文昌（＝文曲）后宫、武曲贪狼帝星（二名）、巨门极星。垣星七名（北辰一星、上相、上将、天乙、太乙、华盖、三台）；三垣门户各别（太微方正、天市四门、紫微外前后门）；四兽四名（青龙白虎朱雀玄武），四兽聚处方为龙聚星；执法星分左右二兵卫；垣前过水名御沟；帝垣「南北虽短东西长」；辅弼入垣为近侍，右弼本无形、名隐曜星；三吉去作龙，贪狼品字三峰（中峰正面、两傍夹者为辅星）。</p>
+  </div>
+
+  <div class="mod">
+    <span class="tag">04 · 罗城罗星水口</span>
+    <h3>罗星四正形，九星罗星形独缺文曲<span class="cnt">HanLongLuo · 12 定理</span></h3>
+    <p>罗星正形四：尖、圆、方、匾（「只有尖圆方匾星，此是罗星得正形」）。九星罗星形八条：贪巨方尖、辅弼武曲圆匾、禄存廉贞破碎、破军尖破——独缺文曲。四正形分配：方尖出贪巨，圆匾出辅弼武曲，破碎与尖破为害。</p>
+    <p>罗星六位（在罗城外、不居内、罗城口、水口山、一边枕水一边田、旁水便生石）；关阑二名（禄存无禄只为关，破军不破只为阑）；罗星真假二判（真假天然非人力）；水口三峰；罗城四说（外山百里、城廓弯环、城墙势、城阙间）；罗星与火星（廉贞）常作案。</p>
+  </div>
+
+  <div class="mod">
+    <span class="tag">05 · 穴法</span>
+    <h3>明堂三形、官鬼二名、缠护一重两说<span class="cnt">HanLongXue · 13 定理</span></h3>
+    <p>明堂三形（横金船、直天心、曲御阶）；贵格二（横为贵，其次关锁；直去不回头者不入贵格）；四水归位（左、右、中三途）；官鬼二名（官＝朝山背后逆拖山，鬼＝主山背后撑者；官在前、鬼在后；官要回头、鬼要就；龙家不论五行）；空亡一形（仰瓦势）；赐带鬼四重；缠护四重（一重护卫一代富／一重只出丞簿尉两说并存；两重典砖城；十里宰相地；三重五重福绵延）；鬼龙二形（覆箕仰掌、覆杓）；龙虎二山；四花穴。</p>
+  </div>
+
+  <div class="mod">
+    <span class="tag">06 · 平洋与底本账</span>
+    <h3>平洋五法，十六处讹脱<span class="cnt">HanLongShui · 13 定理</span></h3>
+    <p>平洋五法：两水夹处是真龙；高水一寸即是山，低水一寸水回环；水缠便是山缠样；水抱应知山来抱；穴在坪中贵无敌。同句两见而一字之异：「高水一寸即是山」与「高水一寸即是阿」。</p>
+    <p>数表：四维＋八干＋十二枝＝二十四山；四世界分四派；六气变而生六秀（六出六）；五岳五名；龙楼宝殿二形；聚讲山；「本自二源分派」。底本讹脱：半句缺一字十二处（句序 98、170、265、444、446、469、490、563、621、750、775、787），偏旁拆字三处（纟番、衤贵、钅辟），空框一处（名□枪）——共十六处，缺字率不足 2%。</p>
+  </div>
+</section>
+
+<section>
+  <p class="eyebrow">03 · 疑点账</p>
+  <h2>十六处疑点（疑 72–87）</h2>
+  <p class="lead">已入疑点清单 v24；每条都是传文与点数不符或全书前后自相矛盾，底本一字未改。</p>
+  <ul class="qlist">
+    <li><b>疑 72</b>九星次序三版并存：卷首「贪巨武星并辅弼，禄文廉破地中行」、六曜「贪巨禄文廉武辅」、剥换「贪巨禄文廉武破」；首尾互异，后二版前五位相同。</li>
+    <li><b>疑 73</b>贪狼十二样＝正五＋变七，七变释文只六条，「岩」无释。</li>
+    <li><b>疑 74</b>九星作穴表只八条，右弼无穴形；禄存、廉贞同作「梳齿犁铧头」。</li>
+    <li><b>疑 75</b>破军九变只列七条（缺文曲破军、破军本变）；「破军廉贞」倒作；武曲排在廉贞前。</li>
+    <li><b>疑 76</b>卷首「四垣」与垣局「三垣」不同数；「上相上将居四垣」之「上将」在垣内九爵中无所属。</li>
+    <li><b>疑 77</b>鬼形「四九三十六」，实举只五条（贪武巨弼辅）；廉文破禄明言「本是鬼，不必问他穴后尾」。</li>
+    <li><b>疑 78</b>九星剥换形只举五（贪禄文廉破），缺巨门、武曲。</li>
+    <li><b>疑 79</b>间星四对（贪廉、文弼、武破、禄巨）覆八星，独缺左辅；「禄存或有巨武力」句读两可。</li>
+    <li><b>疑 80</b>「六曜星」列七名（贪巨禄文廉武辅），而三台六星、文昌六星、穿星六星皆六。</li>
+    <li><b>疑 81</b>缠护一重两说：「一重护卫一代富」与「一重只出丞簿尉」；「护卫十里宰相地」与「两重亦作典砖城」对应不明。</li>
+    <li><b>疑 82</b>品字三峰三见异属：华盖三峰品字立、贪狼品字立（三吉去作龙）、尖圆品字立「世人误作三台求」。</li>
+    <li><b>疑 83</b>「高水一寸即是山」与「高水一寸即是阿」同句两见，一字之异。</li>
+    <li><b>疑 84</b>九星罗星形举八星，独缺文曲。</li>
+    <li><b>疑 85</b>罗星「尖」为正形四之一，破军罗星「尖破最为害」——同字吉凶两属。</li>
+    <li><b>疑 86</b>底本讹脱十六处（缺字十二、拆字三、空框一），不足 798 句的 2%。</li>
+    <li><b>疑 87</b>垣局重数「八九重，九重之外九重复」读两可（八至九重／七十二重／十八重），未入模。</li>
+  </ul>
+</section>
+
+<section>
+  <p class="eyebrow">04 · 口径</p>
+  <h2>核验口径与限制</h2>
+  <ul>
+    <li>底本：用户提供的《撼龙经》电子本（GB18030），转码后 68 行、35 段、798 句、12,766 字（去空白），未作版本对勘。</li>
+    <li>Lean：yi 仓库六个纯 core 模块 <code>HanLongXing</code>／<code>HanLongBian</code>／<code>HanLongYuan</code>／<code>HanLongLuo</code>／<code>HanLongXue</code>／<code>HanLongShui</code>，86 条定理，零 sorry，公理面在 <code>propext</code>／<code>Classical.choice</code>／<code>Quot.sound</code> 内。</li>
+    <li>流程：每条先按底本点数、再写 <code>decide</code> 定理；「缺」「只 N 条」均为全枚举判定，不是抽样。</li>
+    <li>未做：断辞（某形主某贵、某凶）属判断语，不入模；平洋水法与形法判语只录名单与数表，不建推理规则；本书无起例，故无「可复算盘式」一类结论。</li>
+  </ul>
+</section>
+
+<footer>底本一卷；六模块 86 条定理，零 sorry。疑点清单 v24（疑 72–87）。</footer>
+
+</div>
+</body>
+</html>
