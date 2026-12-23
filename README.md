@@ -82,6 +82,20 @@ License: MIT. To cite, see `CITATION.cff` (GitHub's "Cite this repository" butto
   of the sacrifice direction; provision count = palace number for 4/6/7/8/9
   (palaces 1–2 read three, flagged); the 28 mansions in four groups of seven;
   the taisui-ge union exactly the six branches 午~亥.
+- `TaiYiZhanLi.lean` — hourly-chart regression: the four juan-9 worked examples
+  verified item by item (palace, heaven-eye, count-god, shiji, guest count,
+  generals) with zero exceptions. Full hourly rules pinned: ju = hour index within
+  a ji (jiazi midnight = 1); taiyi moves one palace per three hours, yang dun from
+  palace 1 forward, yin dun from palace 9 backward, continuous across ji (20 moves
+  per ji); count-god one step per hour backward from yin (yang) / shen (yin);
+  heaven-eye via the 18-slot cycle forward (yang) / backward (yin); shiji =
+  (eye − count-god + 2) mod 16 with the count-god branch mapped onto the
+  16-position circle; zhu/ke counts = deduped palace-number sum walking the
+  16-god circle to the taiyi palace, zheng gods include home, jian gods start
+  one later plus one — matching the juan-2 rule text verbatim. Cross-checked
+  against the seven-arts examples and the juan-2 example (12 layouts, zero
+  exceptions; the juan-6 "second ju" example is self-consistent as ju 1, same
+  off-by-one family as E306).
 - `TaiYiJuan10.lean` — juan 10, the final juan: twelve-state ganzhi table; cross-juan
   comparison — the gan-fenye agrees with juan 8 exactly at 甲乙丙庚壬 (wu-ji swapped,
   yi/man/rong/di variants), the zhi-fenye differs at all twelve positions: two
