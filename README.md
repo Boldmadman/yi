@@ -204,6 +204,76 @@ License: MIT. To cite, see `CITATION.cff` (GitHub's "Cite this repository" butto
   names resolve to the 64-hexagram order, palace distribution 21/14/19/13/18/15/12/18,
   129 of 130 headers agree with the eight-palace rule (one flagged: 水风井之风泽中孚
   labelled 兑金), void column 127 entries all in the six-xun table.
+- `YiMaoJiaZi.lean` — 易冒 juan 1 (甲子/成爻): stem/branch constants 9−(s mod 5), 9−(b mod 6);
+  the 49−sum nayin rule reproduces all 30 received nayin groups (each phase six times);
+  note 「三十有国」 reads as 三十有四 (9+9+8+8 = 34, 49−34 = 15, 15−10 = 5, earth→metal);
+  coin casting: odd 3 even 2, sums 6/7/8/9 in 1:3:3:1, old lines flip 6→7, 9→8.
+- `YiMaoNaJia.lean` — 纳甲: eight trigrams × inner/outer stems and branches; outer branch =
+  inner + 6; yang trigram forward ±2, yin backward; the 二老时迁 pair (夏至 乾 壬/甲,
+  冬至 坤 癸/乙); all 384 branch cells hold each of the 60 jiazi, twelve branches 32 each;
+  the six children's 36 cells all distinct.
+- `YiMaoShiYing.lean` — 世应: positions (6,1,2,3,4,5,4,3), 应 three apart, 3rd/4th 世 absorb
+  游魂/归魂 (16 each); five stars k = 8·gong + rank, star = k mod 5 (镇太白太阴岁星荧惑),
+  nine book examples, distribution 13/13/13/13/12; 28 经星 by k mod 28.
+- `YiMaoShenFa.lean` — 卦身/世身/间爻: 卦身 = 世位−1 (+6 if 世 is yin), 乾 巳 坤 亥, 八纯
+  alternating [5,11,…], 小畜 0; 世身 = 世爻支 mod 6 + 1, 小畜 1, 大畜 3 (book case);
+  间爻 brackets 世应 exactly (乾 [4,5], 姤 [2,3], 恒 in 2..5).
+- `YiMaoLiuShen.lean` — 六神: day-stem starts (甲乙青龙 … 壬癸玄武), 五子遁 hour stems,
+  60×12 and 60×12 tables; 阳贵/阴贵 tables (丙亥丁酉 corrected, text variant kept as issue 36),
+  the 阳贵 sweep gives 60 per branch, 司月 six branches with six missing (issue 40),
+  the 大六神 起支 龙寅虎申雀巳武亥勾丑蛇辰.
+- `YiMaoBianHua.lean` — 变互伏: change = XOR; 互 inner (b/2) mod 8, outer (b/4) mod 8,
+  晋's 互 outer = 坎; 飞伏 by rank (纯 → complement; 1–5 世 → 本宫; 游魂 → (本宫, 五世外);
+  归魂 → (错本宫, 本宫)); 反吟/伏吟 trigram maps and the book's five worked changes
+  (乾→巽, 谦→剥, 归妹→随, 同人→涣, 师→贲); 内/外 反吟 examples 大有→鼎, 大过→恒; 豫 外伏吟→否.
+- `YiMaoJinTui.lean` — 进退: advance 亥→子 寅→卯 巳→午 申→酉 and earth +3 (丑辰未戌 cycle),
+  retreat the inverse; eight pairs each, every branch appears (earth branches twice);
+  three 进 (大进/不进/不能进) and three 退 (实退/不退/不及退) classified from 旺相/日月/空破,
+  six book examples pinned (未→戌 大进, 申→酉 不进, 寅→卯 不能进; 卯→寅 实退, 戌→未 不退,
+  酉→申 不及退).
+- `YiMaoShengJiang.lean` — 卦候 and 升降: eight-term trigram sequence 坎艮震巽离坤兑乾, 45 days
+  each = 360 = 72 候×5; 旺相胎没死囚休废 by cyclic offset (冬至 坎旺艮相…乾废, 立春/春分/
+  夏至/秋分 all pinned); the 60-hexagram 卦气 table (12 months × 5), all distinct, missing
+  exactly the four cardinal 震9 坎18 兑27 离45, 60×6 = 360 lines; twelve 辟卦 yang counts
+  [3,4,5,6,5,4,3,2,1,0,1,2] (36+36), 升爻 = yang count, 降爻 = 升−1 (二月 大壮 4/3).
+- `YiMaoChangSheng.lean` — 长生: 金巳 木亥 火寅 水土申; ten stems' starts (阳顺阴逆, 火土同宫
+  戊从丙 己从丁), yin starts sit at the yang 死位 (+7); twelve stages are a permutation for every
+  stem; 临官 = 天元禄 (甲寅…癸子) ten of ten; 帝旺 steps ±1; 墓 = 长生+8, 绝 = 长生+9;
+  eight-trigram transformation collapses to 4 (墓,绝) pairs because 水土 share 辰/巳;
+  震化坤 未/申, 离化乾 戌/亥; 将星 = 三合中神, four groups partition the twelve; 绝生 five,
+  不能生 three.
+- `YiMaoXingHai.lean` — 刑害冲合: 三刑 as twelve directed edges (寅→巳→申→寅, 丑→戌→未→丑,
+  子↔卯, 辰午酉亥 self), one out-edge per branch, each party punishes inside its own 党;
+  冲 = +6, 合 = (13−b) mod 12, 害 = (19−b) mod 12 = 冲∘合, all involutions without fixed
+  points, six pairs each, mutually distinct; 三合 {a,a+4,a+8} partitions the twelve, 中神 second.
+- `YiMaoKongPo.lean` — 旬空 and 月破: six-xun void table (戌亥,申酉,午未,辰巳,寅卯,子丑) equals
+  the two branches absent from the xun, day branch never void; thirteen void rules split
+  8 useful (建/动/填/旺相/半/援/安) + 5 guarded (破/绝/真/克/伤); 真空 = what the month phase
+  overcomes (spring earth … winter fire; earth months water); 日冲 four (暗动暗破实散) plus
+  four names (墓胎克绝) matching b mod 3 classes 4/4/4; 月破 = clash, three rules; six
+  can-void / six must-not-void cases.
+- `YiMaoGanHua.lean` — 干化: five combinations 甲己土 乙庚金 丙辛水 丁壬木 戊癸火 (s and s+5 agree);
+  五虎遁 丙/戊/庚/壬/甲寅, stem at 辰 = start+2 = the transforming stem (ten of ten, 逢辰则化);
+  all five transforming stems are yang; 化用 needs no 用神 in 飞伏, 独发, day-stem combination
+  and 生扶; book case 丙辛化水 (观之萃, XOR = 40).
+- `YiMaoShenSha.lean` — 诸星 (about forty month/stem stars recomputed): 天德 (正月亥, +1),
+  月德 (正月未, +1), 月德干, 天财/地财 (2m+2, 2m+3), 天马 (2m+4), 天喜 = 月建+8, 天医 five-day
+  cycle, 雷火 four-cycle, 丧门 = 三合墓, 吊客 = 冲, 孤寡 three apart, 天狱 = 三合绝,
+  天贼 +5 per month, 羊刃 禄±1 (阳顺阴逆, 乙寅辛申丁己巳癸亥), 咸池, 往亡, 归忌, 绝路空;
+  天乙 阳/阴贵 tables; 文昌 = 禄+3 except 辛 (戌, avoiding 子); 天厨 禄上生禄 holds for nine
+  stems, 癸 is the exception (issue 43); 将星 chain +1…+7 (攀鞍 驾马 六害 华盖 七煞).
+- `YiMaoPanFen.lean` — 类总 (downgraded to enumeration): the eighteen 用神法 graded 8 auspicious
+  / 3 half / 7 inauspicious (sum 18), 卦用 eight, 爻用 six, 世应 ten taboos, 刻期 six,
+  30 items in all.
+- `YiMaoGuaYan.lean` — 卦验 and 卦包 (downgraded): 卦包 ten = two pure (坎离) + four self-inverse
+  (颐大过中孚小过) + two pairs (咸恒, 损益), 非包 eight, 双胎 four (大有同人乾剥); the three
+  candidate criteria for 卦包 are each refuted in Lean — 初上同阴阳 holds for all 18 (谦 初六上六,
+  履 初九上九 counterexamples), 内外卦阴阳 takes all four values in both classes, 中四爻纯
+  selects only 大过/颐 among the ten (issue 41); the book's 卦验 lists enumerated (晴雨, 婚姻,
+  坟茔, 出师, 求财, 出行, 狱讼, 疾病, 后嗣, 四防, five historical cases).
+- `YiMaoZhanFa.lean` — juan 5–10 (downgraded to a lookup table): chapters 42–90 mapped to their
+  ruling spirit (财 10, 官 23, 父 9, 兄 1, 子 14, 世应 18, 卦象 1, 爻位 1, 用象 7), 49 rows,
+  27 multi-spirit, 22 single; 兄弟 appears only in 胎产 (母孕用兄弟).
 - `文本疑点清单.md` — the textual issues list: twenty flagged problems with positions,
   received readings, and check directions, plus the multi-scribe hypothesis
   (editorial voice in juan 10, Song-era additions, cross-juan system conflicts,
