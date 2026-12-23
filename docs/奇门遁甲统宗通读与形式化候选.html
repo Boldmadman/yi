@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>奇门遁甲统宗通读与形式化候选</title>
+<!--
+本页规范（knowledge-technology）：
+1. 页面任务=通读报告与形式化候选：把《奇门遁甲统宗》十二卷压成骨架，核出六组可复算硬表，点出三环不相容与十二处疑点。
+2. 阅读问题=读者读完能回答：这本书装了什么、哪几张表能整表复算、哪里前后打架、下一轮先做哪个模块。
+3. 视觉风格=蓝印刻本的白地青灰纸＋朱砂圈点：底取蓝印本纸面的冷灰白，字取墨青，朱只给「旺」字与栏目标，靛青只给对照表另一方表头。
+4. 视觉锚点=首屏 8×8 八节旺相带：八节八门六十四格，旺字逐节右移一格排成一条斜线，表里无例外。
+5. 配色推演=材料是明清坊刻奇门书（蓝印纸、墨、朱笔圈点）：--bg #eef2f2 为蓝印纸面浅淡化，--soft #dee7e8 同族深一档托块，--ink #15242b 墨青，--ink-soft #4d626a，--accent #a3392a 朱砂，--accent-2 #1f5b6e 靛青，--line #c2d0d3，--warn #8a5a00、--good #2a6b50 只作疑点与合验标记；非品牌套复刻。
+6. 本页版式=首屏 8×8 表＋编号模块（综述式眉标）＋三环对照表＋疑点词条＋页末口径句。
+7. 栏目标=奇门刻本 · 通读与候选
+8. 开场媒介=关系示意（HTML 表）：8×8 八节旺相表，证明「节 i 门 j 状态＝冬至行[(j−i) mod 8]」；无真图需求，古籍表格结构即证据。
+9. 图下主张=八节旺相是纯循环移位：每一节把上一行整体右移一格，旺门沿对角线走完休生伤杜景死惊开，64 格无一例外。
+10. 本页附属=页末口径与限制句，挂在疑点词条之后。
+11. 首屏冒险=把一张 8×8 的循环表直接摆在首屏，其余段落保持稳定版式。
+12. 示意角色=无真图（底本为文字与表格，抽象关系用表与轻量图）；三环对照表承担「哪条环通哪例」的对照。
+-->
+<style>
+:root{
+  --bg:#eef2f2; --soft:#dee7e8; --ink:#15242b; --ink-soft:#4d626a;
+  --accent:#a3392a; --accent-2:#1f5b6e; --line:#c2d0d3;
+  --warn:#8a5a00; --good:#2a6b50;
+}
+*{box-sizing:border-box}
+html{background-color:var(--bg);color-scheme:light}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+  font-size:16px;line-height:1.75;-webkit-text-size-adjust:100%}
+.wrap{max-width:760px;margin:0 auto;padding:28px 22px 64px}
+.kicker{font-size:13px;letter-spacing:.08em;color:var(--accent);margin:0 0 6px}
+h1{font-family:"Songti SC","STSong","Noto Serif CJK SC",serif;
+  font-size:30px;line-height:1.35;margin:0 0 22px;font-weight:700;letter-spacing:.01em}
+h2{font-size:22px;line-height:1.4;margin:0 0 12px;font-weight:700}
+.eyebrow{font-size:13px;letter-spacing:.06em;color:var(--accent);margin:0 0 4px;font-weight:600}
+section{margin-top:46px}
+p{margin:0 0 12px}
+.lead{color:var(--ink-soft)}
+.claim{margin:12px 0 0;font-size:16px;font-weight:600;border-top:1px solid var(--line);padding-top:10px}
+
+/* 8×8 旺相表 */
+.tablebox{overflow-x:auto;border:1px solid var(--line);border-radius:6px;background:var(--bg)}
+table{border-collapse:collapse;width:100%;min-width:520px;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid var(--line)}
+thead th{background:var(--soft);font-weight:700;font-size:14px;white-space:nowrap}
+tbody tr:last-child td{border-bottom:none}
+td.k{font-weight:700;white-space:nowrap}
+table.wx{min-width:600px;font-size:14px}
+table.wx th,table.wx td{padding:5px 6px;text-align:center;white-space:nowrap;border-bottom:1px solid var(--line)}
+table.wx thead th{font-size:13px;padding:6px 6px}
+table.wx th.st{text-align:left;padding-left:10px;font-weight:700;background:var(--soft);position:sticky;left:0}
+table.wx td.w{background:#f0cfc7;color:#7c2414;font-weight:700}
+table.wx td.r{background:#d8e6e9;color:#1c4b5c;font-weight:700}
+table.wx td.g{background:#e2e3dd;color:#5b625f}
+table.wx td.n{color:var(--ink-soft)}
+.legend{display:flex;flex-wrap:wrap;gap:14px;margin:10px 0 0;font-size:14px;color:var(--ink-soft)}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:5px;vertical-align:-2px}
+.legend .lw{background:#f0cfc7;border:1px solid #d2a096}
+.legend .lr{background:#d8e6e9;border:1px solid #9fbfc6}
+.legend .lg{background:#e2e3dd;border:1px solid #bfc2ba}
+.legend .ln{background:var(--bg);border:1px solid #c2d0d3}
+
+.ok{color:var(--good);font-weight:700}
+.ng{color:var(--warn);font-weight:700}
+
+/* 编号模块（综述式眉标） */
+.mod{margin:0 0 22px}
+.mod .tag{display:block;color:var(--accent);font-size:13px;letter-spacing:.06em;font-weight:600;margin:0 0 2px}
+.mod h3{font-size:20px;line-height:1.4;margin:0 0 8px;font-weight:700}
+.mod p{margin:0 0 8px}
+.mod .cnt{font-size:13px;color:var(--ink-soft);font-weight:400;margin-left:6px}
+
+dl{margin:0}
+dt{font-weight:700;margin-top:14px}
+dd{margin:2px 0 0;color:var(--ink-soft);font-size:15px}
+.note{font-size:14px;color:var(--ink-soft);margin-top:10px}
+ul{margin:0 0 12px;padding-left:1.2em}
+li{margin:4px 0}
+code{font-family:"SFMono-Regular",Consolas,"Liberation Mono",monospace;font-size:14px;
+  background:var(--soft);padding:1px 5px;border-radius:3px}
+.qlist{margin:0;padding:0;list-style:none}
+.qlist li{border-bottom:1px solid var(--line);padding:9px 0;margin:0}
+.qlist li:last-child{border-bottom:none}
+.qlist b{color:var(--accent);font-weight:700;margin-right:6px}
+@media (max-width:420px){
+  h1{font-size:26px}
+  .wrap{padding:22px 18px 52px}
+  h2{font-size:20px}
+  .mod h3{font-size:19px}
+}
+</style>
+</head>
+<body data-visualization-style="knowledge-technology">
+<div class="wrap">
+
+<p class="kicker">奇门刻本 · 通读与候选</p>
+<h1>《奇门遁甲统宗》通读：十二卷合抄的奇门手册，六组硬表，一处环法打架</h1>
+
+<section style="margin-top:0">
+  <div class="tablebox">
+    <table class="wx">
+      <thead><tr><th class="st">节 ＼ 门</th><th>休</th><th>生</th><th>伤</th><th>杜</th><th>景</th><th>死</th><th>惊</th><th>开</th></tr></thead>
+      <tbody>
+        <tr><th class="st">冬至</th><td class="w">旺</td><td class="n">绝</td><td class="n">胎</td><td class="n">沐</td><td class="g">死</td><td class="g">囚</td><td class="r">休</td><td class="g">废</td></tr>
+        <tr><th class="st">立春</th><td class="g">废</td><td class="w">旺</td><td class="n">绝</td><td class="n">胎</td><td class="n">沐</td><td class="g">死</td><td class="g">囚</td><td class="r">休</td></tr>
+        <tr><th class="st">春分</th><td class="r">休</td><td class="g">废</td><td class="w">旺</td><td class="n">绝</td><td class="n">胎</td><td class="n">沐</td><td class="g">死</td><td class="g">囚</td></tr>
+        <tr><th class="st">立夏</th><td class="g">囚</td><td class="r">休</td><td class="g">废</td><td class="w">旺</td><td class="n">绝</td><td class="n">胎</td><td class="n">沐</td><td class="g">死</td></tr>
+        <tr><th class="st">夏至</th><td class="g">死</td><td class="g">囚</td><td class="r">休</td><td class="g">废</td><td class="w">旺</td><td class="n">绝</td><td class="n">胎</td><td class="n">沐</td></tr>
+        <tr><th class="st">立秋</th><td class="n">沐</td><td class="g">死</td><td class="g">囚</td><td class="r">休</td><td class="g">废</td><td class="w">旺</td><td class="n">绝</td><td class="n">胎</td></tr>
+        <tr><th class="st">秋分</th><td class="n">胎</td><td class="n">沐</td><td class="g">死</td><td class="g">囚</td><td class="r">休</td><td class="g">废</td><td class="w">旺</td><td class="n">绝</td></tr>
+        <tr><th class="st">立冬</th><td class="n">绝</td><td class="n">胎</td><td class="n">沐</td><td class="g">死</td><td class="g">囚</td><td class="r">休</td><td class="g">废</td><td class="w">旺</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="legend" aria-hidden="true">
+    <span><i class="lw"></i>旺（8 格，一条斜线）</span>
+    <span><i class="lr"></i>休</span>
+    <span><i class="lg"></i>死 · 囚 · 废</span>
+    <span><i class="ln"></i>绝 · 胎 · 沐</span>
+  </div>
+  <p class="claim">八节应八门旺相是一张纯循环表：每一节把上一行整体右移一格，旺门沿对角线走完休生伤杜景死惊开，64 格无一例外；八门的本宫顺序（1·8·3·4·9·2·7·6）恰是转盘环。</p>
+</section>
+
+<section>
+  <p class="eyebrow">01 · 体量账</p>
+  <h2>十二卷，卷四至卷九整段标「略」</h2>
+  <p class="lead">底本 849 行、46,483 字（去空白），卷一至卷十二。前九卷是起例、类神、行兵杂法与阳九局、阴九局的七十二局表，后三卷是《玄机赋》上中下。底本卷四至卷九只留一句「奇门遁甲统宗卷之四～九（略）」——<strong>七十二局表全脱</strong>，但卷首的七十二局歌把二十四节气 × 上中下三元的局数全背了下来，表缺而数不缺。</p>
+  <div class="tablebox">
+    <table>
+      <thead><tr><th>卷</th><th>内容</th><th>本轮核验</th></tr></thead>
+      <tbody>
+        <tr><td class="k">卷一</td><td>总赋、遁甲起例、超神接气置闰、奇门四十格、八节应八门旺相、九星旺相、迫、八门执事歌、阴阳遁顺逆起例、九星值符图、八门值使图、值符值使诀、年家孤虚方位、三奇神咒、三奇加六仪诀</td><td>局歌、旺相、三元、格表、迫、孤虚入模</td></tr>
+        <tr><td class="k">卷二</td><td>八门、九星、六仪遁、八神、阴阳遁起例、三元法、八节法、八节定八卦图、旬首取符使、值符加时干、值使加时支、小值符加大值符、年／月／日奇门起例、遁年／月／日／门法、五符、青龙、德刑、宝和义制伏、五阳时五阴时、八门所主、九星所主、三奇喜怒、八卦／九星／八神类神</td><td>符使、八神、德刑、宝和、九星所主入模</td></tr>
+        <tr><td class="k">卷三</td><td>十干／十二支类神、兵事分主客、出兵方、背击、孤虚、雄雌、三胜地、五不击、趋三避五、天马方、旺相休囚、天目、地耳、旬中地丙日、诸方神煞、九星吉凶歌、行兵杂摘、奇门演卦法（值符值使／门外／节候）、主客雌雄、阵势得失、六亲／八卦／六神／十二支克应</td><td>演卦三例、旺相休囚、天目地耳入模</td></tr>
+        <tr><td class="k">卷四～九</td><td>阳局一～九、阴局一～九，七十二局表</td><td>底本标「（略）」，全脱</td></tr>
+        <tr><td class="k">卷十</td><td>玄机赋上：八将 × 八门六十四格，每格一赋一注</td><td>赋诀 60、注文 62，入模</td></tr>
+        <tr><td class="k">卷十一</td><td>玄机赋中：三奇入墓作「乙丙乾」，十干迫制五组</td><td>入模</td></tr>
+        <tr><td class="k">卷十二</td><td>玄机赋下：三奇入墓作「乙坤」</td><td>入模</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">全书是抄合本：卷一与卷二起例两套并存（如年／月奇门与「又法」日奇门），卷十至十二的赋与卷一的表格时有出入——本轮十二处疑点里，有六处是同一本书前后两说。</p>
+</section>
+
+<section>
+  <p class="eyebrow">02 · 硬表六组</p>
+  <h2>六模块、六十九条定理：能整表复算的部分</h2>
+  <p class="lead">每一条数值断言先用脚本复算，再写成 Lean 定理（<code>decide</code> 判定），纯 core 4.36、零 sorry、公理面仅 <code>propext</code>／<code>Classical.choice</code>／<code>Quot.sound</code>。</p>
+
+  <div class="mod">
+    <span class="tag">01 · 局数与三元</span>
+    <h3>七十二局歌 24/24 对表，定三元只看符头支模 3<span class="cnt">TongZongJu · 14 定理</span></h3>
+    <p>局歌 24 条三元局数与《奇门枢要》七十二局表逐项相同；与《遁甲演义》局表唯小暑一条相异（演义 8·5·2，统宗 8·2·5）。九星值符图、八门值使图、值符值使诀与演义星门配宫全同。</p>
+    <p>定三元：符头支序为 子巳戌卯申丑午亥辰酉寅未（子 +5k mod 12），其支组（四仲／四孟／四季）恰按上、中、下循环——符头支模 3 的余数唯一决定三元，不必再查表。</p>
+    <p>日奇门：局数只依日支（子午 2、丑未 6、寅申 1、卯酉 8、辰戌 4、巳亥 9，六冲同局）；休门三日一宫走「去中五环」1·2·3·4·6·7·8·9，前十五日逐一吻合；天蓬甲子起艮八，一日顺移九宫。年／月奇门三元局阴遁 1·4·7；「又法」日奇门冬至 1·7·4 阳、夏至 9·2·6 阴。</p>
+  </div>
+
+  <div class="mod">
+    <span class="tag">02 · 符使与八神</span>
+    <h3>值符加时干、值使加时支，八神走转盘不走九宫<span class="cnt">TongZongQiLi · 11 定理</span></h3>
+    <p>阳一局六旬符使 蓬休／芮死／冲伤／辅杜／禽死／心开，与演义逐项相同。值符加时干：乙丑→九、丙寅→八、丁卯→七；值使加时支：阳一局丑二、寅三、卯四，阴九局甲子九、丑八、寅七。阳二局甲戌旬：值符在宫三（天冲），时干戊泊二宫，戊寅时伤门加七。</p>
+    <p>八神阳遁序 值符·腾蛇·太阴·六合·勾陈·朱雀·九地·九天，阴遁序 值符·九天·九地·朱雀·勾陈·六合·太阴·腾蛇，恰为阳序去值符后的倒序；与演义唯第五、六位异（勾陈代白虎、朱雀代玄武，原注「朱雀下有玄武，勾陈下又白虎」）。八神按转盘环走：阳二局戊寅时值符二宫、腾蛇七宫（环上一步）；若走九宫飞得三宫，不合。</p>
+  </div>
+
+  <div class="mod">
+    <span class="tag">03 · 演卦三例</span>
+    <h3>三个例子，三条环，凑不出一套规则<span class="cnt">TongZongYanGua · 10 定理</span></h3>
+    <p>卷三「奇门演卦法」给了三个算例：门方演卦（阳一局丁卯时）、值符值使演卦（阳一局甲戌旬辛巳时）、节候（阳一局乙未时）。拿三条候选环法（九宫飞、去中五环、转盘环）逐一去套，没有一个能同时通过三例。</p>
+  </div>
+
+  <div class="tablebox">
+    <table>
+      <thead><tr><th>例（阳一局）</th><th>九宫飞</th><th>去中五环</th><th>转盘环</th></tr></thead>
+      <tbody>
+        <tr><td class="k">门方演卦 · 丁卯时（+3 步，八门全盘）</td><td class="ng">5/8</td><td class="ok">8/8</td><td class="ng">1/8</td></tr>
+        <tr><td class="k">值符值使 · 辛巳时（死门 2 +7 → 离九）</td><td class="ok">9</td><td class="ng">1</td><td class="ok">9</td></tr>
+        <tr><td class="k">节候 · 乙未时（死门 2 +1 → 震三）</td><td class="ok">3</td><td class="ok">3</td><td class="ng">7</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">卦名本身全对：八门之上卦（休坎、生艮、伤震、杜巽、景离、死坤、惊兑、开乾）配八方之下卦（坎1、坤2、震3、巽4、乾6、兑7、艮8、离9），八例得井、泰、归妹、渐、同人、困、剥、噬嗑；值符值使例离上坤下为晋，节候例震上坤下为豫。错的是移宫规则，不是卦。</p>
+
+  <div class="mod">
+    <span class="tag">04 · 格表与神煞</span>
+    <h3>四十格实列三十九，迫表少两条<span class="cnt">TongZongGe · 12 定理</span></h3>
+    <p>「奇门四十格」题四十而实列 39 条。迫表书列 11 条，皆门克宫；八门 × 八宫（去中五）门克宫实有 13 条，缺的恰是伤临二、景临七。六仪受制 8 条里 7 条在迫表内，唯「生加兑」（宫 8 门 7）不是门克宫而是土生金；迫表另 6 条未收入受制。</p>
+    <p>三奇入墓（乙坤、丙乾、丁艮）、六仪击刑（3·2·8·9·4·4）、三奇得使六对，与演义三表逐项相同。玉女守门统宗作 5 组（甲己时丙、乙庚时辛、丙辛时乙、丁壬时己、戊癸时壬），演义作 6 旬时干（庚、己、戊、丁、丙、乙），时干只有丙、乙、己三个相重。五不遇：时干克日干且同阴阳恰 10 对（甲日忌庚……癸日忌己），书举其前五。</p>
+  </div>
+
+  <div class="mod">
+    <span class="tag">05 · 九星与孤虚</span>
+    <h3>九星所主由五行定，两套「旺相」换了两格名<span class="cnt">TongZongXing · 17 定理</span></h3>
+    <p>九星所主：主宫恰为宫克星之宫、客宫恰为星克宫之宫（九星全合，含中五）；月令律 主 ⊆ 我克∪克我、客 ⊆ 生我∪同我，冲、辅、英、柱、心五星全等，蓬主缺巳午、蓬客缺酉、任／禽／芮客缺巳午，四处有缺。</p>
+    <p>两套旺相并存：卷一「九星旺相」旺＝我生、相＝同我、死＝生我、囚＝克我、废＝我克；卷三「旺相休囚」旺＝我生、相＝同我、废＝生我、囚＝克我、休＝我克。数值分档全同，只在「生我」「我克」两格换了名字（死↔废、废↔休）；天蓬例与春木行（木相火旺水废金囚土休）全合。</p>
+    <p>天目、地耳、旬中地丙日三表各按支 −2 递推（天目＝地耳＋2，地耳＝地丙＋2）。德刑：八节八德 辰午未酉戌子丑卯，刑支恰为德支之冲（8/8）。宝和义制伏：六十甲子五类各 12 日，书举十例全合。年、月、日三表 孤＝位前一位、虚＝孤之冲（各 12/12）；时位、时孤、时虚三行只用东南西北四字，时虚＝冲（时孤）12/12，时孤与时位差四处（第七至十位），时孤亦非位前一位（仅 7/12 合）。</p>
+  </div>
+
+  <div class="mod">
+    <span class="tag">06 · 玄机赋与十干迫制</span>
+    <h3>六十四格缺四赋、两注，三奇入墓两说<span class="cnt">TongZongXuanJi · 5 定理</span></h3>
+    <p>卷十「玄机赋上」以八将（值符、腾蛇、太阴、六合、白虎、玄武、九地、九天）配八门为六十四格，每格一赋一注：赋诀实存 60 格，缺太阴景、太阴死、九地伤、九地杜；注文实存 62 格，缺太阴景、九地伤。故「赋缺而注存」恰两格（太阴死、九地杜），与书里两处「注缺」标注之后又重出注文正好对上。</p>
+    <p>三奇入墓同书两说：卷十与卷十二作乙坤（与演义同），卷十一赋「入墓丁艮乙丙乾」并自注（乙阴木长生在午、墓于戌）作乙乾——两说唯乙一格相异。玄机赋下十干迫制五组：甲乙→乾兑、丙丁→坎、戊己→震巽、庚辛→离、壬癸→坤艮，恰是「宫克干五行」去中五之后的全部十干。</p>
+  </div>
+</section>
+
+<section>
+  <p class="eyebrow">03 · 疑点账</p>
+  <h2>十二处疑点（疑 60–71）</h2>
+  <p class="lead">已入疑点清单 v22；每条都是传文与复算不符或全书前后自相矛盾，底本一字未改。</p>
+  <ul class="qlist">
+    <li><b>疑 60</b>「奇门四十格」题四十而实列 39 条。</li>
+    <li><b>疑 61</b>玉女守门统宗 5 组（日干五合）与演义 6 旬时干不合，时干仅丙、乙、己三个相重；统宗多辛壬，演义多丁戊庚。</li>
+    <li><b>疑 62</b>迫表书列 11 条，八门 × 八宫门克宫实有 13 条，缺伤临二、景临七。</li>
+    <li><b>疑 63</b>六仪受制 8 条中「生加兑」非门克宫（土生金），余 7 条合迫；迫表另有 6 条未收入受制。</li>
+    <li><b>疑 64</b>九星所主月令缺巳午四处（蓬主、任／禽／芮客），蓬客另缺酉；其余五星月令与五行律全等。</li>
+    <li><b>疑 65</b>卷一「九星旺相」与卷三「旺相休囚」同名异义：分档相同，「生我」「我克」两格换名（死／废、废／休）。</li>
+    <li><b>疑 66</b>三奇入墓乙墓两说：卷十、卷十二作乙坤，卷十一赋与注作乙丙乾。</li>
+    <li><b>疑 67</b>演卦三例环法不相容：门方例唯去中五环通，值符值使例唯九宫飞与转盘通，节候例去中五环与九宫飞通、转盘不通。</li>
+    <li><b>疑 68</b>玄机赋上 64 格缺 4 赋、缺 2 注；两处「注缺」标注之后又重出太阴死门、九地杜门注文。</li>
+    <li><b>疑 69</b>时位、时孤、时虚三行只用东南西北四字；时孤与时位差四处；时孤非时位前一位（仅 7/12 合）。</li>
+    <li><b>疑 70</b>日奇门原书自注「皆不解，姑存」——书家自己存疑的一段。</li>
+    <li><b>疑 71</b>卷四至卷九七十二局表底本标「（略）」，全脱；卷一局歌可补回局数，但局内盘法缺。</li>
+  </ul>
+</section>
+
+<section>
+  <p class="eyebrow">04 · 口径</p>
+  <h2>核验口径与限制</h2>
+  <ul>
+    <li>底本：用户提供的《奇门遁甲统宗》电子本（849 行、46,483 字，去空白），未作版本对勘；卷四至卷九局表底本即标「（略）」。</li>
+    <li>Lean：yi 仓库六个纯 core 模块 <code>TongZongJu</code>／<code>TongZongQiLi</code>／<code>TongZongYanGua</code>／<code>TongZongGe</code>／<code>TongZongXing</code>／<code>TongZongXuanJi</code>，69 条定理，零 sorry，公理面仅 <code>propext</code>／<code>Classical.choice</code>／<code>Quot.sound</code>。</li>
+    <li>流程：每个数值先脚本复算、再写 <code>decide</code> 定理；凡「全合」「N/N」均为全枚举判定，不是抽样。</li>
+    <li>未做：卷四至九局表复原（缺盘法）、类神与行兵杂法段（属断法，未形式化）、卷三克应段。</li>
+  </ul>
+</section>
+
+</div>
+</body>
+</html>

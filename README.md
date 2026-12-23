@@ -305,13 +305,55 @@ License: MIT. To cite, see `CITATION.cff` (GitHub's "Cite this repository" butto
   (stem/branch numbers + 纳音 + 55 mod 60): the 辛未/庚寅 example sums to 111 → 51,
   forward lands on 壬戌 (as printed) while backward lands on 庚辰 — the example
   contradicts 「退一位逆數」 (issue 59).
-- `文本疑点清单.md` — the textual issues list (v21): fifty-nine flagged problems across
-  four books (太乙金镜式经 1–21, 遁甲演义 22–31, 易冒 32–44, 太乙人道命法 45–59), each with
-  position, received reading, this-round handling and check direction; plus the multi-scribe
-  hypothesis (editorial voice in juan 10, Song-era additions, cross-juan system conflicts,
-  copyist slips, recurring corrupted characters), the edition survey (Siku holdings, 古今图书集成,
-  the 识典本 collations) and the juan 697–698 retrieval record. Every machine-checked claim is
-  reproducible in this repository.
+- `TongZongJu.lean` — 奇门遁甲统宗 juan 1: the 72-ju song against the 奇门枢要 table
+  (24/24 identical; differs from 演义 at 小暑 only, 8,2,5 vs 8,5,2), the 九星值符图 /
+  八门值使图 / 值符值使诀 (= 演义), 八节应八门旺相 as a pure cyclic shift (state(i,j) =
+  winter-solstice row[(j−i) mod 8]; the 旺 door moves one step per term; the home order of
+  the eight doors is the 转盘 ring [1,8,3,4,9,2,7,6]), 定三元 (符头 branch = 子+5k mod 12,
+  its 仲/孟/季 group is exactly k mod 3, so the branch mod 3 alone fixes the yuan), and the
+  day qimen (branch-paired ju numbers, 休门 three days per palace on the no-center ring,
+  天蓬 one day per palace on the flying ring; first fifteen days match).
+- `TongZongQiLi.lean` — juan 2: yang-1 six-xun fu-shi table (= 演义), 值符加时干 (乙丑→9,
+  丙寅→8, 丁卯→7), 值使加时支 (yang-1 丑2寅3卯4; yin-9 甲子9丑8寅7), yang-2 甲戌 xun
+  (fu palace 3 天冲, 戊 on palace 2, 戊寅 hour 伤门 at 7); the 八神 order for yang and yin
+  (yin is yang reversed after 值符; differs from 演义 at slots 5–6: 勾陈 for 白虎, 朱雀
+  for 玄武) and its walk on the 转盘 ring (yang-2 戊寅 hour 腾蛇 at 7 = 伤门 — the
+  八将会门 example closes).
+- `TongZongYanGua.lean` — juan 3 奇门演卦: three examples against three candidate rings.
+  门方 (丁卯 hour, +3) passes only on the no-center ring (8/8; flying 5/8, 转盘 1/8);
+  值符值使 (死门 2+7→9) passes on flying and 转盘 but gives 1 on the no-center ring;
+  节候 (死门 2+1→3) passes on no-center and flying, 转盘 gives 7. No single shift rule
+  serves both the 门方 and the 值符值使 example; all eight hexagram names are correct
+  (井 泰 归妹 渐 同人 困 剥 噬嗑; 值符值使 example 晋, 节候 example 豫).
+- `TongZongGe.lean` — juan 1 tables: 四十格 lists 39 entries under a title of forty; the
+  迫 table has 11 rows, all door-over-palace, while the full enumeration (8 doors × 8
+  palaces, no center) has 13 — missing 伤临二 and 景临七; 六仪受制 has 8 rows, 7 of them
+  in 迫, but 生加兑 (8,7) is earth-generating-metal, not a clash, and 6 of the 13 迫 rows
+  are not listed; 三奇入墓 / 六仪击刑 / 三奇得使 = 演义; 玉女守门 as 5 day-stem pairs vs
+  演义's 6 xun stems (only 丙 乙 己 overlap); 五不遇 as all 10 same-parity stem clashes
+  (the book lists the first five).
+- `TongZongXing.lean` — juan 1–3: 九星所主 (host palace = palace over star, guest = star
+  over palace, 9/9); the month rule (host ⊆ what-it-controls ∪ what-controls-it, guest ⊆
+  what-generates-it ∪ same; 冲 辅 英 柱 心 complete, 蓬 host lacks 巳午, 蓬 guest lacks 酉,
+  任/禽/芮 guest lack 巳午); two 旺相 systems with the same five grades but two renamed
+  slots (juan 1 死/废, juan 3 废/休); 天目 / 地耳 / 地丙 stepping back two branches each;
+  德刑 (刑 = clash of 德, 8/8); 宝和义制伏 (five classes of 12 days each, ten examples);
+  the year/month/day 孤虚 tables (孤 = 位 one step back, 虚 = its clash, 12/12) and the
+  hour rows, which use only the four compass words: 时虚 = clash of 时孤 (12/12), 时孤
+  differs from 时位 in four places (7th–10th), and is not 位 one step back (7/12).
+- `TongZongXuanJi.lean` — juan 10–12 玄机赋: the 8-spirit × 8-door grid has 60 verses
+  (missing 太阴景, 太阴死, 九地伤, 九地杜) and 62 commentaries (missing 太阴景, 九地伤) —
+  two cells keep a commentary without a verse, matching the two 「注缺」 notes after which
+  the commentary is printed again; 三奇入墓 is given twice (乙坤 in juan 10/12 vs 乙丙乾
+  in juan 11 with its own 十二长生 note) — only 乙 differs; the 十干迫制 groups are
+  exactly the palaces whose element controls the stem (no center).
+- `文本疑点清单.md` — the textual issues list (v22): seventy-one flagged problems across
+  five books (太乙金镜式经 1–21, 遁甲演义 22–31, 易冒 32–44, 太乙人道命法 45–59,
+  奇门遁甲统宗 60–71), each with position, received reading, this-round handling and check
+  direction; plus the multi-scribe hypothesis (editorial voice in juan 10, Song-era
+  additions, cross-juan system conflicts, copyist slips, recurring corrupted characters),
+  the edition survey (Siku holdings, 古今图书集成, the 识典本 collations) and the juan 697–698
+  retrieval record. Every machine-checked claim is reproducible in this repository.
 - `data/` — the base texts the modules were checked against:
   - `Zhouyi.txt` — the received Zhouyi, all ten wings: 彖 象 文言 系辞 说卦 序卦 杂卦
     (说卦/杂卦 collated against the Daizhi repository copy; the rest from the user's source).
@@ -322,12 +364,15 @@ License: MIT. To cite, see `CITATION.cff` (GitHub's "Cite this repository" butto
   - `DunJiaYanYi.txt` — 遁甲演义, four juan.
   - `YiMao.txt` — 易冒 base text; `YiMao_shidian.txt` — the 识典本 (康熙三年蟾溪草堂刻本),
     which keeps 占诫章第九十一 and the 动变/子属 blocks dropped from the base text.
+  - `QiMenTongZong.txt` — 奇门遁甲统宗, twelve juan (849 lines, 46,483 non-space chars);
+    juan 4–9, the 72-ju tables, are marked 「（略）」 in the base text, so only the ju
+    numbers survive, through the 72-ju song of juan 1.
   - `BuShiZhengZong.txt` — 卜筮正宗 base text; `BuShiZhengZong_full.txt` — the filled-in
     working text (seven blocks restored from 识典 HY0057 and a collated reference, one
     misnumbered heading corrected, every insertion marked 【补自…】/【补文完】).
 - `docs/` — the reading reports (HTML): 太乙金镜式经卷一至五对勘报告,
   太乙人道命法通读与形式化候选, 遁甲演义通读与形式化候选, 易冒通读与形式化候选,
-  卜筮正宗通读报告, 卜筮正宗底层四律, 四部古籍底层规律对照.
+  卜筮正宗通读报告, 卜筮正宗底层四律, 四部古籍底层规律对照, 奇门遁甲统宗通读与形式化候选.
 
 Calibration run for a pipeline: propose, dedup, pin. This one is pinned and known —
 exactly what a calibration should catch.
