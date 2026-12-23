@@ -45,6 +45,61 @@ License: MIT. To cite, see `CITATION.cff` (GitHub's "Cite this repository" butto
   fill on the 10th and 11th day after the xun head — always a 甲 or 乙 day;
   transformation is a step function: the four corner palaces hold two elements a year,
   the four cardinal palaces and the center hold one.
+- `DunJiaCount.lean` — the 遁甲演义 count layer: 4320 = 24·3·5·12 = 72·60 = 4·1080 =
+  360·12, 1080 = 2·540 = 18·60, 540 = 9·60; the three-layer scheme checked.
+- `DunJiaJu.lean` — the 演义 solar-term three-yuan ju table against QiMenJu: differs at
+  one index only (小暑's yin triple inverted), the fixed table equals juTable; the
+  yin-dun wrap rule fails at one index after drop12; yang clean; 72 ju uniform.
+- `DunJiaDi.lean` — 演义 ground plate: all 18 plates (162 cells) identical to QiMenDi;
+  yang-1 / yin-9 verses checked; forward and reverse yi-order laws.
+- `DunJiaZhuanPan.lean` — the rotating ring [1,8,3,4,9,2,7,6]: four steps = the mirror
+  10−g (反吟), the eight gods start from the zhi-fu star's landing palace (yang forward,
+  yin reverse), the yang/yin god songs, 16 positions, two 人遁 examples; shifts and the
+  heaven-plate stem/star lookup used by the later modules.
+- `DunJiaZhiFu.lean` — 值符值使 six-xun tables for yang 1 and yin 9 match the QiMenFu
+  closed forms; six star names distinct; the center lodges in 坤 with 死门.
+- `DunJiaSuanLi.lean` — hour-by-hour shifting plus the two full worked examples of
+  juan 3 (yang 2 丙午时, yin 3 丙申时) verified plate by plate (ground plate, zhi-fu,
+  heaven stars, three wonders, zhi-shi palace).
+- `DunJiaSanDun.lean` — 天/地/人 three-dun same-palace conditions; five worked examples
+  each yield exactly one palace.
+- `DunJiaYuNv.lean` — 玉女守门 h = 6−f: all 108 cases (9 ju × 2 dun × 6 xun), h unique
+  mod 12, six anchors; the 值使 palace equals the ground 丁 palace.
+- `DunJiaDeShi.lean` — 三奇得使 six (qi, yi, xun) pairs; each qi serves two xun; the
+  three overlaps with the inauspicious patterns listed.
+- `DunJiaWuBuYu.lean` — 五不遇时: hour stem = day stem + 6, hour branch = 6 − day stem;
+  ten cases, same parity, five-phase clash derived.
+- `DunJiaRuMu.lean` — 三奇入墓 (乙→坤2, 丙→乾6, 丁→艮8) and the six 时干入墓 cases;
+  the mixed burial rule made explicit: 乙 uses 未 (wood), 丁 uses 丑 (yin stem), 丙 both.
+- `DunJiaJiXing.lean` — 六仪击刑 [3,2,8,9,4,4] = QiMenXing; the strike palace is the
+  unique palace holding the branch the xun head punishes; the four 三合 ju are the four
+  mod-4 residue classes; the six xun heads fall only in the water/fire ju.
+- `DunJiaMenPo.lean` — 门迫 = gate over palace: the nine book examples all clash; 15
+  gate-palace clashes in all, 13 without the center; 伏吟 = zero ring step, 反吟 = four
+  steps = mirror; the 天网 high/low readings (赋 / juan 2 / 大全) proved mutually
+  inconsistent; the 天网 palace = where the heaven-plate 癸 lands.
+- `DunJiaNianJia.lean` — year/month/day 起例: year ju [1,4,7] sixty years each (180-year
+  cycle); month ju by 孟/仲/季 branches → [1,7,4], five years a yuan; day ju three days
+  per palace skipping the center, the book's 60-day table matched 60/60; flagged: day
+  61 would fall on 乾6 but the book restarts at 坎1.
+- `DunJiaTianMa.lean` — 月将加时盘: twelve month-generals, 天马 = (4+m+h) mod 12 (144
+  checks), 三门 = 天马+{0,4,6}, 地四户 = hour+{1,4,7,10}; 阳贵/阴贵 ten-entry tables
+  (戊庚 same palace, yin≠yang); twelve gods forward 亥→辰, backward 巳→戌; five 地私门
+  examples verified.
+- `DunJiaKeYing.lean` — the ten-stem response table, 20 patterns; four swap pairs
+  (白入荧↔荧入白 etc.), nine 庚-on-top patterns, three 伏/飞 swap pairs; the two
+  auspicious 丙+戊 / 戊+丙 entries.
+- `DunJiaChaoShen.lean` — 超神接气置闰 in integer units (1/3 刻): 2 qi = 9131 units
+  (30d5h2k), 24 qi = 109572 = 365.24 d, three-yuan year = 108000 = 360 d; drift 1572 =
+  5.24 d; 3 years 4716 > 4500 (15 d), remainder 216 = 0.72 d; threshold 9 days = 2700;
+  intercalation only at 芒种 (11) and 大雪 (23); 超/接/正授 by sign of the difference.
+- `DunJiaWangXiang.lean` — nine-star 旺相休囚: all 60 table cells derived from the
+  definition; header has 9 names for 5 columns and its 4th label 囚 is really 死
+  (flagged); the five-phase prose table matches the common rule only in the wood row
+  and contradicts the nine-star definition on 相/休 (flagged).
+- `DunJiaFenYe.lean` — 演义 nine-palace fenye: each palace with zhou/guo/degree;
+  compared with TaiYi juan 8 gongZhou: four exact matches (1,7,8,9), one same-region
+  pair (6 周秦/雍州), four different (2–5); center 蔡宋 lodged in 坤2.
 - `TaiYiPalace.lean` — the taiyi nine palaces: the one-step offset mapping to Luoshu
   (九宫在巽, the 冀 in the received text is a corruption), 中五 fixed, the eight-palace
   walk skipping the center, yin/yang halves aligned with the NE/SW Luoshu halves.
