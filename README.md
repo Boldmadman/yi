@@ -347,13 +347,17 @@ License: MIT. To cite, see `CITATION.cff` (GitHub's "Cite this repository" butto
   the commentary is printed again; 三奇入墓 is given twice (乙坤 in juan 10/12 vs 乙丙乾
   in juan 11 with its own 十二长生 note) — only 乙 differs; the 十干迫制 groups are
   exactly the palaces whose element controls the stem (no center).
-- `文本疑点清单.md` — the textual issues list (v22): seventy-one flagged problems across
+- `文本疑点清单.md` — the textual issues list (v23): seventy-one flagged problems across
   five books (太乙金镜式经 1–21, 遁甲演义 22–31, 易冒 32–44, 太乙人道命法 45–59,
   奇门遁甲统宗 60–71), each with position, received reading, this-round handling and check
   direction; plus the multi-scribe hypothesis (editorial voice in juan 10, Song-era
   additions, cross-juan system conflicts, copyist slips, recurring corrupted characters),
   the edition survey (Siku holdings, 古今图书集成, the 识典本 collations) and the juan 697–698
   retrieval record. Every machine-checked claim is reproducible in this repository.
+  v23 (2026-12-24): issue 71 records that the 统宗 is not in the Siku — 术数类 holds only
+  遁甲演义 (four juan), 存目 lists 黄帝奇门遁甲图 (one juan) and 奇门遁甲赋 — while the
+  twelve-juan 奇门遁甲统宗大全 does print juan 4–9 charts (增补四库未收方术汇刊 19-2;
+  故宫珍本丛刊 vol. 426), so the missing tables are an e-text omission, not scribal.
 - `data/` — the base texts the modules were checked against:
   - `Zhouyi.txt` — the received Zhouyi, all ten wings: 彖 象 文言 系辞 说卦 序卦 杂卦
     (说卦/杂卦 collated against the Daizhi repository copy; the rest from the user's source).
