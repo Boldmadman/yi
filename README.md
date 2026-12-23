@@ -380,7 +380,7 @@ License: MIT. To cite, see `CITATION.cff` (GitHub's "Cite this repository" butto
   five 岳; 楼/殿; 聚讲山; sixteen base-text defects (12 missing characters at line indexes
   98 170 265 444 446 469 490 563 621 750 775 787, 3 split characters at 150 442 713, one
   empty box at 171), under 2% of the 798 lines.
-- `文本疑点清单.md` — the textual issues list (v24): eighty-seven flagged problems across
+- `文本疑点清单.md` — the textual issues list (v25): eighty-seven flagged problems across
   six books (太乙金镜式经 1–21, 遁甲演义 22–31, 易冒 32–44, 太乙人道命法 45–59,
   奇门遁甲统宗 60–71, 撼龙经 72–87), each with position, received reading, this-round handling and check
   direction; plus the multi-scribe hypothesis (editorial voice in juan 10, Song-era
@@ -397,6 +397,17 @@ License: MIT. To cite, see `CITATION.cff` (GitHub's "Cite this repository" butto
   间星 lacking 左辅 (79), 六曜星 with seven names (80), 缠护 one-tier two readings (81),
   品字 three peaks with three owners (82), 高水一寸 山/阿 (83), 罗星 shape lacking 文曲 (84),
   「尖」 good and bad (85), sixteen base-text defects (86), 垣局 八九重 ambiguous (87).
+  v25 (2026-12-24): download-block hypothesis assessment (section 18) — user recalled that the
+  .txt downloads may have been intercepted by a web page. Checked per base text: 统宗 line 538
+  is a plain 「（略）」 omission mark written by the e-text editor (the lines before and after
+  run on; truncation would drop lines, not insert a mark) so the hypothesis is excluded there;
+  太乙人道命法 starts at 高寿格 in the middle of juan 698 — missing head, complete tail, the
+  opposite of a truncated download, so it stays open as a source/retrieval-layer candidate
+  alongside the residual-copy layer (juan 697–698 already recovered from 识典本); 易冒 and
+  卜筮正宗 are complete head and tail with block omissions in the middle (占诫章 + 胎产 two
+  methods; seven blocks in 卜筮正宗), i.e. e-text layer, not interception; 演义, 金镜式经,
+  撼龙经 have no block omissions. Also four checks for future .txt downloads (head, tail,
+  grep for （略）/（缺）/未完/待续, character count against the catalogue).
 - `data/` — the base texts the modules were checked against:
   - `Zhouyi.txt` — the received Zhouyi, all ten wings: 彖 象 文言 系辞 说卦 序卦 杂卦
     (说卦/杂卦 collated against the Daizhi repository copy; the rest from the user's source).
