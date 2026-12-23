@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>卜筮正宗底层四律</title>
+<style>
+:root{
+  --bg:#F7F4EC;
+  --soft:#EFE8DA;
+  --ink:#241F18;
+  --ink-soft:#6B6154;
+  --line:#D8CFBE;
+  --accent:#9A3B22;
+  --accent-2:#3F6B57;
+  --warn:#B4531F;
+  --good:#3F6B57;
+}
+*{box-sizing:border-box;}
+html{background-color:var(--bg);}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+  font-size:16px;
+  line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+}
+.page{max-width:720px;margin:0 auto;padding:26px 22px 56px;}
+.kicker{
+  font-size:13px;letter-spacing:.12em;color:var(--accent);
+  margin:0 0 6px;font-weight:400;
+}
+h1{
+  font-family:"Songti SC","STSong","SimSun",serif;
+  font-size:32px;line-height:1.25;margin:0 0 20px;font-weight:700;letter-spacing:.01em;
+}
+figure{margin:0 0 6px;}
+figure svg{display:block;width:100%;height:auto;}
+figcaption{font-size:15px;line-height:1.7;color:var(--ink);margin:10px 0 0;}
+figcaption .cap-src{display:block;font-size:13px;color:var(--ink-soft);margin-top:4px;}
+section{margin-top:42px;}
+.sec-head{display:flex;align-items:baseline;gap:12px;margin:0 0 14px;}
+.sec-num{
+  font-size:19px;color:var(--accent);font-weight:400;
+  border-bottom:1px solid var(--accent);padding-bottom:1px;line-height:1.2;
+}
+h2{
+  font-size:22px;line-height:1.35;margin:0;font-weight:700;
+}
+p{margin:0 0 14px;}
+ul{margin:0 0 14px;padding-left:1.25em;}
+li{margin:0 0 8px;}
+.chain{
+  background:var(--soft);border-radius:6px;padding:14px 16px;margin:6px 0 8px;
+  font-size:16px;line-height:1.9;
+}
+.chain .row{display:block;}
+.chain .lab{color:var(--accent);margin-right:6px;}
+.chain .sub{display:block;font-size:13px;color:var(--ink-soft);margin-top:2px;}
+.tbl-wrap{overflow-x:auto;margin:8px 0 6px;}
+table{border-collapse:collapse;width:100%;min-width:300px;font-size:15px;}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;}
+th{background:var(--soft);font-weight:700;}
+td.num{white-space:nowrap;font-variant-numeric:tabular-nums;}
+.note{font-size:13px;color:var(--ink-soft);margin:6px 0 0;}
+.ending{background:var(--soft);border-radius:6px;padding:16px 18px;margin-top:10px;}
+.ending p:last-child{margin-bottom:0;}
+.foot{margin-top:34px;font-size:13px;color:var(--ink-soft);line-height:1.8;}
+@media (max-width:400px){
+  .page{padding:22px 20px 48px;}
+  h1{font-size:28px;}
+  h2{font-size:20px;}
+}
+</style>
+</head>
+<body data-visualization-style="knowledge-technology">
+<!--
+本页规范
+1. 页面任务=机制拆解：《卜筮正宗》的表面表格由哪几条生成规则产出。
+2. 阅读问题=一个不懂占卜的读者读完，能否说出这本书底层靠哪四台「发动机」运转、每台产出哪些内容、以及这套骨架的证据强度。
+3. 视觉风格=古籍纸面与墨线的低噪纸色底（#F7F4EC 由纸墨材料浅淡化），朱砂红只作编号与箭头，青绿作次级标注，像一页可核对的校勘笔记。
+4. 视觉锚点=开场四行生成骨架示意：四台发动机各自指向它产出的卦理内容。
+5. 配色推演=材料为古籍纸面与墨迹，大底取纸色浅淡化 #F7F4EC，浅托 #EFE8DA 同族略深，墨色 #241F18、次墨 #6B6154，线 #D8CFBE；强调色朱砂红 #9A3B22 用于栏目标、序号与箭头，辅色青绿 #3F6B57 用于次级与通过项；非品牌套复刻。
+6. 本页版式=首屏骨架示意 + 编号模块（01–04）+ 浅底算式块 + 对照表 + 页末浅底收束段。
+7. 栏目标=卦理底层四律
+8. 开场媒介=关系示意（SVG）：四台发动机 → 产出；SVG 失败时正文 01–04 仍完整可读。
+9. 图下主张=书里绝大多数表格不是独立知识，而是这四台发动机的输出。
+10. 本页附属=页末限制与来源句（挂在对照表之后）；无真图（主题为抽象生成结构，无实物需辨）。
+11. 首屏冒险=开场四行骨架示意的信息密度。
+12. 示意角色=开场 SVG 证明「四类内容各有唯一来源」；01 段浅底算式块证明「克＝生走两步」。
+-->
+<div class="page">
+
+  <p class="kicker">卦理底层四律</p>
+  <h1>卜筮正宗的底子：四台发动机，一百多条口诀的皮</h1>
+
+  <figure>
+    <svg viewBox="0 0 340 292" role="img" aria-label="四台发动机与它们产出的内容：五行循环生出六亲，地支模十二生出冲合刑害破，六位翻爻生出八宫世应变卦，日干与卦查表生出六兽贵人与卦例">
+      <defs>
+        <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="#9A3B22"/>
+        </marker>
+      </defs>
+      <g font-family="PingFang SC, Microsoft YaHei, sans-serif">
+        <!-- row 1 -->
+        <rect x="4" y="4" width="102" height="62" rx="6" fill="#EFE8DA" stroke="#D8CFBE"/>
+        <text x="55" y="30" font-size="13" font-weight="700" fill="#241F18" text-anchor="middle">五行 5-循环</text>
+        <text x="55" y="50" font-size="12" fill="#6B6154" text-anchor="middle">克＝生走两步</text>
+        <line x1="110" y1="35" x2="128" y2="35" stroke="#9A3B22" stroke-width="1.5" marker-end="url(#ah)"/>
+        <text x="136" y="29" font-size="13" fill="#241F18">六亲生克</text>
+        <text x="136" y="49" font-size="12" fill="#6B6154">原神 · 忌神 · 仇神</text>
+        <!-- row 2 -->
+        <rect x="4" y="74" width="102" height="62" rx="6" fill="#EFE8DA" stroke="#D8CFBE"/>
+        <text x="55" y="100" font-size="13" font-weight="700" fill="#241F18" text-anchor="middle">地支模 12</text>
+        <text x="55" y="120" font-size="12" fill="#6B6154" text-anchor="middle">序号做加法</text>
+        <line x1="110" y1="105" x2="128" y2="105" stroke="#9A3B22" stroke-width="1.5" marker-end="url(#ah)"/>
+        <text x="136" y="99" font-size="13" fill="#241F18">冲合刑害破</text>
+        <text x="136" y="119" font-size="12" fill="#6B6154">三合 · 旬空 · 月破</text>
+        <!-- row 3 -->
+        <rect x="4" y="144" width="102" height="62" rx="6" fill="#EFE8DA" stroke="#D8CFBE"/>
+        <text x="55" y="170" font-size="13" font-weight="700" fill="#241F18" text-anchor="middle">六位翻爻</text>
+        <text x="55" y="190" font-size="12" fill="#6B6154" text-anchor="middle">卦＝六位比特串</text>
+        <line x1="110" y1="175" x2="128" y2="175" stroke="#9A3B22" stroke-width="1.5" marker-end="url(#ah)"/>
+        <text x="136" y="169" font-size="13" fill="#241F18">八宫 · 世应 · 变卦</text>
+        <text x="136" y="189" font-size="12" fill="#6B6154">64 卦名 · 卦身</text>
+        <!-- row 4 -->
+        <rect x="4" y="214" width="102" height="62" rx="6" fill="#EFE8DA" stroke="#D8CFBE"/>
+        <text x="55" y="240" font-size="13" font-weight="700" fill="#241F18" text-anchor="middle">日干与卦表</text>
+        <text x="55" y="260" font-size="12" fill="#6B6154" text-anchor="middle">剩下的小表</text>
+        <line x1="110" y1="245" x2="128" y2="245" stroke="#9A3B22" stroke-width="1.5" marker-end="url(#ah)"/>
+        <text x="136" y="239" font-size="13" fill="#241F18">六兽 · 贵人</text>
+        <text x="136" y="259" font-size="12" fill="#6B6154">130 卦例</text>
+      </g>
+    </svg>
+    <figcaption>书里绝大多数表格不是独立知识，而是这四台发动机的输出。<span class="cap-src">箭头左为生成规则，右为书上对应的内容。</span></figcaption>
+  </figure>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">01</span><h2>五行只有一条规则：生；克是它自己走两步</h2></div>
+    <p>五行生克看着是两条并列的规则，其实不是。把相生写成一个轮转，相克恰好等于相生做两次——因为 5 是素数，任何非平凡的轮转都是同一个 5-循环。</p>
+    <div class="chain">
+      <span class="row"><span class="lab">生</span>金 → 水 → 木 → 火 → 土 → 金</span>
+      <span class="row"><span class="lab">克</span>金 → 木 → 土 → 水 → 火 → 金<span class="sub">隔一位取，正好是生走两步；五行只此一条公理。</span></span>
+    </div>
+    <p>所以整本书的五行部分只需要「生」一条公理，「克」是推出来的，连带着六亲的生我、我生、克我、我克、同我，也全是这一条循环上的五个位置。</p>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">02</span><h2>天干是标签，地支是几何</h2></div>
+    <p>十干基本只用来定性（定五行、定六亲、六兽起例看日干）；十二支才是关系发生的地方，而且几乎全是模 12 的算术：</p>
+    <ul>
+      <li>六冲就是加 6，月破也是加 6；</li>
+      <li>六合是配对镜像，六害、六破也是配对，都写成没有不动点的对合；</li>
+      <li>三合看着玄，实际就是按支的序号模 4 分成四组三元组（步长 4 和 8），局首那支的五行就是局的五行；</li>
+      <li>三刑是一个置换：两个 3-循环、一个 2-循环、四个自刑（辰午酉亥），加起来正好十二支；</li>
+      <li>旬空是「这一旬里缺的两个支」，所以每支十年空两次，月破和旬空能对上同一套坐标。</li>
+    </ul>
+    <p>换句话说，地支这一层不是 12 条口诀，是 12 个位置上的一个循环在起作用，冲合刑害破全是它的不同陪集和置换。</p>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">03</span><h2>卦是六位比特串，装卦是位运算加查表</h2></div>
+    <p>八宫翻爻、世应位置、变卦、卦名，四件事拆开看全是比特操作：</p>
+    <ul>
+      <li>八宫是从八纯卦出发，按固定次序翻爻得到的 64 个六位串，正好不重不漏；游魂是五世翻回第四爻，归魂再翻第五爻；</li>
+      <li>世位只由「这是本宫第几卦」决定（6、1、2、3、4、5、4、3），应位永远是世位差三；</li>
+      <li>变卦就是本卦异或上动爻掩码，4096 种组合全核过；</li>
+      <li>卦名就是上象下象拼起来，八纯卦写成「某为某」。</li>
+    </ul>
+    <p>纳甲那一层是半规则半表：外三爻的支等于内三爻加 6，阳卦配阳干，阳卦支顺行两步、阴卦逆行两步。六亲更彻底——它就是「宫五行 × 爻支五行」的二元关系。64 卦 384 格，380 格合，差的 4 格正好是那四个传抄讹误（离宫四卦初爻把父抄成官），这反过来证明六亲是算出来的，不是另有一张独立表。</p>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">04</span><h2>反吟伏吟也是方位对称，不是另立门户</h2></div>
+    <p>卦反吟就是后天方位上正对的四对卦（乾巽、坎离、艮坤、震兑），64 卦两两配对正好 32 对，书里举的四个例子全中；爻反吟在八卦里只有坤和巽这一对（六爻的支全冲）。伏吟按纳甲支同来推得 18 对，书里只列 14 对，多出来的 4 对全挤在乾震那一组里——夹注里本来就有异说，两种数字并存记着。</p>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">05</span><h2>能核对的数字</h2></div>
+    <div class="tbl-wrap">
+      <table>
+        <tr><th>检验项</th><th>结果</th><th>说明</th></tr>
+        <tr><td>六亲表 64 卦 × 6 爻</td><td class="num">380 / 384 合</td><td>差的 4 格为传抄讹误</td></tr>
+        <tr><td>变卦＝异或掩码</td><td class="num">4096 对全合</td><td>静卦不变</td></tr>
+        <tr><td>世位序列</td><td class="num">8 个位置</td><td>应位恒去三，64 卦全核</td></tr>
+        <tr><td>卦反吟配对</td><td class="num">32 对</td><td>无不动点，书四例全中</td></tr>
+        <tr><td>旬空分布</td><td class="num">每支空 10 日</td><td>60 日全核</td></tr>
+        <tr><td>130 卦例表头</td><td class="num">129 / 130 合</td><td>差 1 例，判为表头之讹</td></tr>
+      </table>
+    </div>
+    <p class="note">以上数字来自 2026 年 12 月 23 日对全书卦理部分的形式化核验。</p>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">06</span><h2>说句实话</h2></div>
+    <div class="ending">
+      <p>这不是王维德自己写明的体系。他的写法是「口诀 + 表 + 例子」，表之间重复、夹注互相打架、抄本还有错字，说明它是经验汇编，不是从公理演绎出来的。</p>
+      <p>上面这套骨架是形式化的时候被逼出来的：当你要把每条口诀都证一遍，就不得不去找它们共用的那几个参数，找着找着发现只剩 5、12、6 三个数在转。所谓「底层规律」，是这么浮出来的。</p>
+      <p>所以这本书的真相大概是：一台很小的生成语法（五行循环、十二支模 12、六位翻爻、查表装填），外面披了一百多条口诀的皮。</p>
+    </div>
+  </section>
+
+  <p class="foot">成文于 2026 年 12 月 23 日。依据：《卜筮正宗》通读与卦理部分的逐条形式化核验；书与规则不合处（02 表离宫四卦初爻官/父、02 宫行干支、130 卦例第 29 例表头）只记疑点，不改口径。</p>
+
+</div>
+</body>
+</html>

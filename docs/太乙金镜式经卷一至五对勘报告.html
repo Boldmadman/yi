@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>太乙金镜式经卷一至五对勘报告</title>
+<!--
+设计判断：
+1. 视觉锚点：古籍批校传统——朱笔勘记落在纸墨之上，档案纪实气质。
+2. 主色相来源：朱砂批注（勘书朱色），派生纸底与墨字。
+3. 色系：朱砂 #9E2F28（强调/批注）、深墨 #2A241E（正文）、纸底 #F4EDDF 与相邻深纸 #ECE2CE（两种页面底色）、淡朱 #F3E2DC（浅底条目）。
+4. 底色节奏：主底 #F4EDDF 用于全页；换底 #ECE2CE 仅用于「提要摘录」与「尾声」两章，同为纸色相邻明度。
+5. 封面：无图，超尺度标题锁合——「卷一至五」四字以朱砂大字与墨色「对勘划账」错行锁合，开场句一句收束。
+6. 编辑标记：内联 SVG 朱砂「勘」字方印，贯穿章节眉标。
+-->
+<style>
+  :root{
+    --ink:#2A241E;
+    --ink-soft:#5C5348;
+    --cinnabar:#9E2F28;
+    --cinnabar-deep:#7C211C;
+    --paper:#F4EDDF;
+    --paper-deep:#ECE2CE;
+    --wash:#F3E2DC;
+    --line:rgba(42,36,30,.22);
+  }
+  html{background:var(--paper);color-scheme:light;}
+  body{
+    margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Songti SC","Noto Serif CJK SC",serif;
+    font-size:17px;line-height:1.75;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{padding-left:22px;padding-right:22px;max-width:720px;margin:0 auto;}
+  /* ---------- 封面 ---------- */
+  .cover{padding-top:64px;padding-bottom:40px;}
+  .kicker{
+    font-family:"PingFang SC","Noto Sans CJK SC",sans-serif;
+    font-size:12px;letter-spacing:.35em;color:var(--cinnabar);
+    margin:0 0 18px;
+  }
+  .cover h1{
+    margin:0;font-weight:700;line-height:1.14;
+    font-size:56px;letter-spacing:.02em;
+  }
+  .cover h1 .red{color:var(--cinnabar);}
+  .cover h1 .block{display:block;}
+  .cover .lede{margin:26px 0 0;font-size:17px;color:var(--ink-soft);max-width:34em;}
+  .cover .meta{
+    margin-top:30px;padding-top:14px;border-top:1px solid var(--line);
+    font-family:"PingFang SC","Noto Sans CJK SC",sans-serif;
+    font-size:13px;color:var(--ink-soft);line-height:1.9;
+  }
+  .seal{display:inline-block;vertical-align:-4px;margin-right:8px;}
+  /* ---------- 章节 ---------- */
+  section{padding-top:52px;padding-bottom:8px;}
+  .eyebrow{
+    font-family:"PingFang SC","Noto Sans CJK SC",sans-serif;
+    font-size:12px;letter-spacing:.3em;color:var(--cinnabar);
+    margin:0 0 10px;
+  }
+  h2{margin:0 0 20px;font-size:27px;line-height:1.3;font-weight:700;}
+  h3{margin:30px 0 10px;font-size:19px;line-height:1.5;}
+  p{margin:0 0 14px;}
+  .note{color:var(--ink-soft);font-size:15px;}
+  .zhu{color:var(--cinnabar-deep);}
+  hr.thin{border:none;border-top:1px solid var(--line);margin:44px 0 0;}
+  /* ---------- 数字行 ---------- */
+  .ledger{margin:26px 0 6px;border-top:1px solid var(--line);}
+  .ledger .row{
+    display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:16px;
+    align-items:baseline;padding:12px 0;border-bottom:1px solid var(--line);
+  }
+  .ledger .label{font-size:16px;}
+  .ledger .num{
+    font-family:"PingFang SC","Noto Sans CJK SC",sans-serif;
+    font-size:22px;font-weight:600;color:var(--cinnabar);white-space:nowrap;
+  }
+  /* ---------- 浅底条目 ---------- */
+  .item{
+    background:var(--wash);border-radius:4px;
+    padding:14px 16px;margin:0 0 12px;
+  }
+  .item b{font-weight:700;}
+  .item .tag{
+    font-family:"PingFang SC","Noto Sans CJK SC",sans-serif;
+    font-size:12px;letter-spacing:.12em;color:var(--cinnabar);
+    display:block;margin-bottom:6px;
+  }
+  .item p{margin:0 0 6px;}
+  .item p:last-child{margin-bottom:0;}
+  /* ---------- 对照表 ---------- */
+  table{width:100%;border-collapse:collapse;margin:14px 0 18px;font-size:15px;}
+  th,td{text-align:left;padding:9px 10px 9px 0;border-bottom:1px solid var(--line);vertical-align:top;}
+  th{
+    font-family:"PingFang SC","Noto Sans CJK SC",sans-serif;
+    font-size:13px;letter-spacing:.08em;color:var(--cinnabar);font-weight:600;
+  }
+  td.mono{font-family:"PingFang SC","Noto Sans CJK SC",sans-serif;font-size:14px;}
+  /* ---------- 引文 ---------- */
+  blockquote{
+    margin:18px 0;padding:2px 0 2px 16px;border-left:3px solid var(--cinnabar);
+    color:var(--ink);font-size:16px;
+  }
+  blockquote .who{
+    display:block;margin-top:8px;font-family:"PingFang SC","Noto Sans CJK SC",sans-serif;
+    font-size:13px;color:var(--ink-soft);
+  }
+  /* ---------- 换底章 ---------- */
+  .deep{
+    background:var(--paper-deep);
+    margin-top:52px;padding:44px 22px 36px;
+  }
+  .deep-in{max-width:720px;margin:0 auto;}
+  /* ---------- 划账文案块 ---------- */
+  pre.zhang{
+    background:var(--wash);border-radius:4px;padding:12px 14px;margin:10px 0 18px;
+    font-family:"Songti SC","Noto Serif CJK SC",serif;font-size:14.5px;line-height:1.7;
+    white-space:pre-wrap;overflow-wrap:anywhere;color:var(--ink);
+  }
+  /* ---------- 尾注 ---------- */
+  ul.src{margin:8px 0 0;padding-left:1.2em;}
+  ul.src li{margin-bottom:8px;}
+  @media (max-width:390px){
+    .cover h1{font-size:44px;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none!important;transition:none!important;}
+  }
+</style>
+</head>
+<body data-visualization-style="general-editorial">
+
+<header class="wrap cover">
+  <p class="kicker">太乙金镜式经 · 四库本 × 识典本</p>
+  <h1><span class="block"><span class="red">卷一至五</span></span><span class="block">对勘划账</span></h1>
+  <p class="lede">识典本的「𡈼」坏字不止两处，是全书十五处的系统性录入讹误；四库本独有的双行夹注，识典本整批脱去——卷一至五的对勘，把「电子本录入层」从两条孤证变成一整层。</p>
+  <p class="meta">对勘底本：殆知阁影四库本（juan01–05，含卷首提要、王希明自序）× 识典本（卷一–十）<br>对勘日期：2026 年 12 月 23 日 · 承卷六至十对勘（3 划账 / 8 升级 / 疑 8 部分划账）</p>
+</header>
+
+<section class="wrap">
+  <p class="eyebrow"><svg class="seal" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><rect x="1" y="1" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="4" y="4" width="6" height="6" fill="currentColor"/></svg>壹 · 结论概览</p>
+  <h2>这一轮对勘做了什么</h2>
+  <p>疑点清单二十条中，<b>位于卷一至五正文的只有疑 9（卷五抄本 E306 关联）与疑 10（卷一积年）</b>两条，其余十八条均在卷六至十，上一轮已处理。因此本轮的重心不是划账旧疑，而是逐字通读两本卷一至五，清点新差异。结果如下：</p>
+  <div class="ledger">
+    <div class="row"><span class="label">划账（识典电子本录入讹误，四库本正字/正数）</span><span class="num">19 处字级</span></div>
+    <div class="row"><span class="label">识典本脱双行夹注与小注（四库本有、识典本无）</span><span class="num">约 53 处</span></div>
+    <div class="row"><span class="label">识典本脱阙／缺文标记</span><span class="num">6 处</span></div>
+    <div class="row"><span class="label">升级底本层（两本同文同讹的新例）</span><span class="num">12 条</span></div>
+    <div class="row"><span class="label">旧疑点划账（疑 10 补证）／维持（疑 9）</span><span class="num">1 + 1</span></div>
+  </div>
+  <p class="note">卷一至五<b>没有</b>发现「四库本有而识典本无的整段正文」——两本正文段落完整对应，差异全部集中在夹注、小标题、阙文标记与字级讹误上。这与卷七「若考往古每年减一下」式的整句脱文不同，是录入层而非传抄层的典型指纹。</p>
+</section>
+
+<section class="wrap">
+  <p class="eyebrow"><svg class="seal" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><rect x="1" y="1" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="4" y="4" width="6" height="6" fill="currentColor"/></svg>贰 · 疑点清单卷一至五部分</p>
+  <h2>疑 9 与疑 10 的对勘结论</h2>
+
+  <h3>疑 9 · 卷六「第二局」例差一（卷五关联部分）</h3>
+  <p><b>现状</b>：卷六天目例「第二局」差一，与 E306（卷五抄本）同差一，两本同象已判「系日计算例或原文讹，非模型差」。</p>
+  <p><b>四库本证据</b>：四库本卷五全卷为君基、臣基、民基、五福、大游、小游、四神、天乙、地乙、直符诸法，<b>无「第 X 局」式日计算例</b>；识典本卷五同。E306 为抄本，不在两电子本范围内。</p>
+  <p><b>结论</b>：维持原判。卷一至五对勘无法为疑 9 提供新证，E306 待取得该抄本后对勘。</p>
+
+  <h3>疑 10 · 两套上元并存（卷一部分）</h3>
+  <p><b>现状</b>：卷一积年 1,937,281（上元甲子）与卷七 13,331（上元甲寅）不同起，卷七又自记上元甲子至景祐，三套数字关系未明。</p>
+  <p><b>四库本证据</b>：卷一「自上元混沌甲子之岁，至今大唐开元十二年甲子岁，积得一百九十三万七千二百八十一筭」，四库本与识典本<b>全同</b>。且同段上文「今从上元甲子到唐开元十五年甲子岁，通前计四万八百一筭」两本亦同——<b>同一段落两套积年并出（40,081 对 1,937,281），一称开元十五年、一称开元十二年</b>，龃龉系底本固有。卷五再添两套：上元甲寅至开元十二年「积得二十八万五千一十一」（与卷七甲寅积年 13,331 相差 271,680 年，非 4320／4560／288 任一元法的整倍数）、小游「上元甲子三千三百六十一」；卷三五子元又出「上元甲子至开元十二年积三万一」。</p>
+  <p><b>结论</b>：多套积年并存上溯四库底本，升级为底本层问题。疑 10 维持，补入卷一、卷五证据。</p>
+  <pre class="zhang">〔对勘补证 2026-12-23：卷一「四万八百一筭」与「一百九十三万七千二百八十一筭」两套积年同段并出、十五年／十二年龃龉，卷五甲寅积年 285011 与卷七甲寅积年 13331 并存（差 271680，非元法整倍数），四库本与识典本全同——多纪元并存系底本固有，非电子本之误。〕</pre>
+</section>
+
+<section class="wrap">
+  <p class="eyebrow"><svg class="seal" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><rect x="1" y="1" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="4" y="4" width="6" height="6" fill="currentColor"/></svg>叁 · 新发现甲</p>
+  <h2>「𡈼」坏字是全书十五处<br>的系统性录入讹误</h2>
+  <p>卷六至十对勘时，「𡈼」坏字仅见两处（疑 14、疑 20），已划归电子本录入层。本轮卷一至五通读发现同一坏字继续成批出现，<b>连四库提要和王希明自序也被波及</b>。四库本对应位置全部作正字「壬」：</p>
+  <table>
+    <thead><tr><th>位置</th><th>识典本</th><th>四库本</th></tr></thead>
+    <tbody>
+      <tr><td>四库提要</td><td class="mono">如星平𡈼遁之类</td><td class="mono">如星平壬遯之类</td></tr>
+      <tr><td>王希明自序</td><td class="mono">𫄙六𡈼附时计之谬</td><td class="mono">糺六壬附时计之谬</td></tr>
+      <tr><td>卷一 ×3</td><td class="mono">𡈼日反是／六𡈼式／𡈼子元二十七局</td><td class="mono">壬日反是／六壬式／壬子元</td></tr>
+      <tr><td>卷四 ×2</td><td class="mono">𡈼癸日弥佳／𡈼癸弥恶</td><td class="mono">壬癸日弥佳／壬癸弥恶</td></tr>
+      <tr><td>卷五 ×1</td><td class="mono">第四𡈼子</td><td class="mono">第四壬子</td></tr>
+      <tr><td>卷七 ×5</td><td class="mono">夏王相四年𡈼寅 等阳九百六列表</td><td class="mono">均作壬寅</td></tr>
+      <tr><td>卷八 ×1</td><td class="mono">𡈼燕</td><td class="mono">壬燕</td></tr>
+      <tr><td>卷十 ×1</td><td class="mono">交州，𡈼申</td><td class="mono">交州壬申</td></tr>
+    </tbody>
+  </table>
+  <p>关键旁证：识典本卷五立成表内的「壬申、壬午、壬辰、壬子、壬戌」<b>仍作正字壬</b>，卷十「又曰」行的「壬燕」亦作正字——同一卷内同一个字，散文处坏、表内不坏，可见是录入层的随机讹字，不是底本异文。</p>
+  <p><b>划账文案（可并入疑 14／疑 20 的坏字条目）</b>：</p>
+  <pre class="zhang">〔对勘扩展 2026-12-23：卷一至五对勘发现「壬→𡈼」坏字系识典本全书系统性录入讹误，共 15 处（提要 1、自序 1、卷一 3、卷四 2、卷五 1、卷七 5、卷八 1、卷十 1），四库本对应处均作正字「壬」；识典本同卷表内壬字仍作正字，可证非底本异文。原「坏字两处」之判扩大为全书十五处，均属电子本录入层。〕</pre>
+</section>
+
+<section class="wrap">
+  <p class="eyebrow"><svg class="seal" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><rect x="1" y="1" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="4" y="4" width="6" height="6" fill="currentColor"/></svg>肆 · 新发现乙</p>
+  <h2>识典本整批脱去<br>四库本的双行夹注</h2>
+  <p>四库本影印中的双行小字夹注，识典本<b>整批脱去，约 53 处</b>。重灾区有两处：</p>
+  <div class="item">
+    <span class="tag">卷三 · 三门五将胜败钤 + 阳局立成（约 38 处）</span>
+    <p>胜败钤十六神行几乎每行都有动注，识典本全部脱去，如武德行【天目内迫　天目外迫大将迫　参将内迫】、太蔟行【八门杜　天目格先起败　参将囚】、阳德行【小将囚客小胜】等；阳局立成首行【单阳不和】【囚】【不和】【格巽】、三十七【和】、四十九【絶阴】【和】【击】【不和】亦全脱。另识典本脱阴局首行残行「九　七……申」。</p>
+  </div>
+  <div class="item">
+    <span class="tag">卷五 · 大游纪法与立成（13 处）</span>
+    <p>纪法七百二十【以六纪通周得纪法也】、元法四千三百二十【是六纪数亦名元纪也】、小周二百八十八【以八乘三十六得行率】、行宫三十六【以三乘十二也】、周率二百一十六【以十二乘十八】、大游【三十六年一移宫】、小游标题【与四神天乙地乙直符同用】、立成【天乙地乙直符同】、表头【四神上元】【天乙上元】【地乙上元】【直符上元】——<b>表头四注全脱后，识典本的立成表连「哪一列是谁」都读不出来了</b>。</p>
+  </div>
+  <p>零星处：卷一黄道立成虚宿度注【二十五分半四分度之一】（识典本作「虚危十八」，虚宿度数凭空消失）；提要中馆臣夹注【宋史刘黻传……福何在也】整条脱去。另有正文小标题成批脱落：卷三「推击法／推迫法／推囚法／推关法／推格法／推对法／四郭杜法／推执提法／推提挟法」九条仅存目录，卷四「推五将发不发」「推主客」「推太乙在天外地内法」、卷五「推大游太乙入纪年及天目法」「推小游太乙积年法」正文标题亦脱。</p>
+  <p class="note">这些夹注不是装饰：【以六纪通周得纪法也】解释了纪法 720 的来源，【三十六年一移宫】是大游行宫的关键参数。整理当从四库本。</p>
+</section>
+
+<section class="wrap">
+  <p class="eyebrow"><svg class="seal" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><rect x="1" y="1" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="4" y="4" width="6" height="6" fill="currentColor"/></svg>伍 · 新发现丙</p>
+  <h2>阙文标记与「翔」字</h2>
+  <h3>识典本遇阙文不标记（6 处）</h3>
+  <p>四库本以【缺】【阙】标示底本阙文，识典本一律径自连读或留空：卷一「推月计【缺】」「全数二十六万【阙】千八百四十三」「此皆非【缺】得气」「门数【阙】」，卷三「客大【缺】」，自序「笑他人之【阙】未忘已拙」。四库本的阙文标记是全书仅有的阙文线索。</p>
+  <h3>卷一「翔」四见皆当作「朔」（划账）</h3>
+  <p>识典本卷一「推积日并<b>翔</b>法」（目录）、「月法二千四百四十七，<b>翔</b>策二十九」、「推积月<b>翔</b>法」、「天正十一月经<b>翔</b>日辰」。四库本对应处作「推积日幷法」「防二十九」「推积月法」「经日辰」——四库 OCR 的「防」与脱字，正是「朔」字（朔策二十九、经朔日辰、积月朔法皆推步术语，历法语境唯一可通）。<b>结论：划账，「翔」系「朔」之形讹，属电子本录入层；四库影印原文亦当作「朔」，待核影印。</b></p>
+</section>
+
+<section class="wrap">
+  <p class="eyebrow"><svg class="seal" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><rect x="1" y="1" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="4" y="4" width="6" height="6" fill="currentColor"/></svg>陆 · 新发现丁</p>
+  <h2>两本同文的底本层新例<br>（卷一至五）</h2>
+  <p>以下诸条四库本与识典本<b>同文同同讹</b>，讹误上溯四库底本或更早，逐条升级底本层：</p>
+  <table>
+    <thead><tr><th>位置</th><th>两本同文</th><th>问题</th></tr></thead>
+    <tbody>
+      <tr><td>卷二末</td><td class="mono">大唐高祖龙翔四年甲子入第二纪</td><td>高祖朝无甲子年；按纪序第二纪甲子当为 664 年（高宗麟德元年），年号与世系俱疑（四库 OCR 作「龙四年」，翔字待核影印）</td></tr>
+      <tr><td>卷二</td><td class="mono">以知未米之道</td><td>「未米」为「未来」之讹</td></tr>
+      <tr><td>卷二</td><td class="mono">凡六四为绝气</td><td>文义未通，两本同</td></tr>
+      <tr><td>卷三</td><td class="mono">文昌将囚大乙宫</td><td>「大乙」当作「太乙」</td></tr>
+      <tr><td>卷三阳局表</td><td class="mono">戊四十二</td><td>位次四十二当为戌，干支误作戊</td></tr>
+      <tr><td>卷三</td><td class="mono">客主二目临问神</td><td>文义未通，两本同</td></tr>
+      <tr><td>卷四</td><td class="mono">此弓努之地也</td><td>「努」当作「弩」（同段上文「弓弩三不当一」作弩）</td></tr>
+      <tr><td>卷四</td><td class="mono">背山邑火光耀耀焦之地</td><td>「耀耀」疑有重文或讹字</td></tr>
+      <tr><td>卷四</td><td class="mono">中不无至妙令世之言</td><td>句疑有脱讹</td></tr>
+      <tr><td>卷一同段</td><td class="mono">四万八百一筭 对 一百九十三万七千二百八十一筭</td><td>两套积年并出，且一系开元十五年、一系开元十二年</td></tr>
+      <tr><td>自序</td><td class="mono">名曰太乙金境式经</td><td>书名「金境」与通行「金镜」异，两本自序同</td></tr>
+      <tr><td>自序</td><td class="mono">闭杜十精防（㬋）交较</td><td>疑难句，两本同（四库 OCR「防」、识典「㬋」，均非通字）</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="wrap">
+  <p class="eyebrow"><svg class="seal" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><rect x="1" y="1" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="4" y="4" width="6" height="6" fill="currentColor"/></svg>柒 · 备忘</p>
+  <h2>四库影印 OCR 自身也有脱字</h2>
+  <p>殆知阁四库本的 OCR 存在系统性脱字，引用四库本证据时以下各处须以影印复核，<b>不据此划账</b>：卷一「合神在丑行十二辰」「起巽而行」「阳遁命起寅行十二辰」疑均脱「逆」字（识典本皆作「逆行」）；「属州交州」疑脱「揚」；「暮治送」疑脱一字（识典本作「参送」）；「主死丧埋」疑脱「葬」；「能使风雨不其」疑脱「愆其候」；卷三「胃毕主赵」疑脱「昴」。四库 OCR 亦常以「防」充任微、幼、旨、会、戟、等、丧诸字，属机器识别噪声。</p>
+</section>
+
+<section class="deep">
+  <div class="deep-in">
+    <p class="eyebrow"><svg class="seal" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><rect x="1" y="1" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="4" y="4" width="6" height="6" fill="currentColor"/></svg>捌 · 四库提要要点</p>
+    <h2>馆臣看到了什么</h2>
+    <blockquote>「其间推太乙积年，有至宋景祐元年者，则后人已有所增入，非尽希明之旧也。」<span class="who">—— 四库提要 · 增补判断（疑 8 的直接文献支撑）</span></blockquote>
+    <ul>
+      <li><b>成书</b>：王希明，开元时以方技为内供奉、待诏翰林，奉敕编修，见《新唐书·艺文志》，书中多自称臣。</li>
+      <li><b>九宫差一</b>：并录三说——希明「太乙知未来，故圣人为之蹉一位」、郭璞「地缺东南，故蹉九以填之」、乐产「后王得之以统天下，故蹉一以就乾」，馆臣评「其说颇参差，而皆近于附会」。</li>
+      <li><b>源流</b>：太乙之名战国已有（《九歌》东皇太乙）；《汉志》太乙阴阳二十三卷已佚；《乾凿度》载太乙行九宫法；《汉书》已见阳九百六之语；《南齐书》引太乙九宫占。</li>
+      <li><b>批判</b>：征应「实多错谬」——东周逢阳九而不及夏癸、商辛；成、宣、唐太宗与秦始皇同逢百六「殊不可通」；分野「割裂牵配，尤为渺茫无据」，并引刘黻疏为证。</li>
+      <li><b>定位</b>：「是书所列，乃秦汉间纬书之遗，禨祥小数之曲说」；「特以其术为三式之一，所传尚古，其书亦出自唐人，故附着于录而详加辨正」。乾隆四十六年十月恭校上。</li>
+    </ul>
+    <p class="note">另按：卷首王希明自序自述「校之以元纪，又精之以日时」「或义通而即流，或理僻而便削」——王氏自称曾加校削，与卷十「臣等今删而不取」的整理者口吻呼应；而自序书名作「金境」、卷末作「金镜」，书名本身即有异文层。</p>
+  </div>
+</section>
+
+<section class="wrap">
+  <p class="eyebrow"><svg class="seal" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><rect x="1" y="1" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="4" y="4" width="6" height="6" fill="currentColor"/></svg>玖 · 对照异手传抄假设</p>
+  <h2>分层修正</h2>
+  <p>卷一至五的对勘把四层结构钉得更实：</p>
+  <div class="item">
+    <span class="tag">电子本录入层（仅识典本有）——本轮最大增量</span>
+    <p>坏字「𡈼」15 处（提要、自序、卷一、四、五、七、八、十）＋「翔（朔）」4 处＋双行夹注约 53 处＋阙文标记 6 处。讹误类型高度集中：<b>小字、生僻字、符号、标题</b>——正是 OCR 最弱的部分。</p>
+  </div>
+  <div class="item">
+    <span class="tag">四库底本传抄层（两本同文）</span>
+    <p>卷一至五新增 12 条：龙翔四年、未米、大乙、戊四十二、弓努、耀耀、四万八百一与 1937281 并出等。讹误类型集中在<b>年号、干支、数字、术语</b>——正是传抄最易错的部分。两类讹误的类型学分工，反过来支持分层判断。</p>
+  </div>
+  <div class="item">
+    <span class="tag">整理者层与原本层</span>
+    <p>提要明言积年「后人已有所增入」（宋人增订层获直接文献支持）；馆臣已指出阳九百六列表的体系性矛盾（东周逢阳九不及夏癸商辛），与疑 4／5／6 的发现同源——但馆臣归咎于术数本身，未疑传抄。</p>
+  </div>
+  <p>一句话：<b>「前人偷懒」的偷懒发生在四库成书之前；识典电子本的「偷懒」则是机器录入的系统性失明。</b>卷六至十对勘的结论在卷一至五全部成立，且量级更大。</p>
+  <hr class="thin">
+  <p class="note" style="margin-top:20px;">来源与口径</p>
+  <ul class="src note">
+    <li>四库本：殆知阁影四库本《太乙金镜式经》卷首至卷五（含提要、自序），OCR 文本。</li>
+    <li>识典本：识典古籍平台《太乙金镜式经》卷一至十及提要、自序，OCR 文本。</li>
+    <li>疑点清单：《文本疑点清单》（2026-12-23 建册本）。</li>
+  </ul>
+</section>
+
+</body>
+</html>

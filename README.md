@@ -305,13 +305,27 @@ License: MIT. To cite, see `CITATION.cff` (GitHub's "Cite this repository" butto
   (stem/branch numbers + 纳音 + 55 mod 60): the 辛未/庚寅 example sums to 111 → 51,
   forward lands on 壬戌 (as printed) while backward lands on 庚辰 — the example
   contradicts 「退一位逆數」 (issue 59).
-- `文本疑点清单.md` — the textual issues list: twenty flagged problems with positions,
-  received readings, and check directions, plus the multi-scribe hypothesis
-  (editorial voice in juan 10, Song-era additions, cross-juan system conflicts,
-  copyist slips, recurring corrupted characters). Every machine-checked claim is
+- `文本疑点清单.md` — the textual issues list (v21): fifty-nine flagged problems across
+  four books (太乙金镜式经 1–21, 遁甲演义 22–31, 易冒 32–44, 太乙人道命法 45–59), each with
+  position, received reading, this-round handling and check direction; plus the multi-scribe
+  hypothesis (editorial voice in juan 10, Song-era additions, cross-juan system conflicts,
+  copyist slips, recurring corrupted characters), the edition survey (Siku holdings, 古今图书集成,
+  the 识典本 collations) and the juan 697–698 retrieval record. Every machine-checked claim is
   reproducible in this repository.
-- `data/Zhouyi.txt` — the received text, all ten wings: 彖 象 文言 系辞 说卦 序卦 杂卦.
-  说卦/杂卦 collated against the Daizhi repository copy; the rest from the user's source.
+- `data/` — the base texts the modules were checked against:
+  - `Zhouyi.txt` — the received Zhouyi, all ten wings: 彖 象 文言 系辞 说卦 序卦 杂卦
+    (说卦/杂卦 collated against the Daizhi repository copy; the rest from the user's source).
+  - `TaiYiJinJingShiJing_SK1615.txt` — 太乙金镜式经, ten juan, Siku text (识典古籍 SK1615).
+  - `TaiYiRenDao_697.txt`, `TaiYiRenDao_698.txt` — 太乙人道命法, 古今图书集成·艺术典
+    juan 697–698 (GJTS17), the two juan restored 2026-12-23: juan 697 noisy OCR (the
+    七十二局 tables unusable), juan 698 clean, 467 lines.
+  - `DunJiaYanYi.txt` — 遁甲演义, four juan.
+  - `YiMao.txt` — 易冒 base text; `YiMao_shidian.txt` — the 识典本 (康熙三年蟾溪草堂刻本),
+    which keeps 占诫章第九十一 and the 动变/子属 blocks dropped from the base text.
+  - `BuShiZhengZong.txt` — 卜筮正宗.
+- `docs/` — the reading reports (HTML): 太乙金镜式经卷一至五对勘报告,
+  太乙人道命法通读与形式化候选, 遁甲演义通读与形式化候选, 易冒通读与形式化候选,
+  卜筮正宗通读报告, 卜筮正宗底层四律, 四部古籍底层规律对照.
 
 Calibration run for a pipeline: propose, dedup, pin. This one is pinned and known —
 exactly what a calibration should catch.

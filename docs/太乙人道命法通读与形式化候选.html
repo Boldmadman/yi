@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>太乙人道命法通读与形式化候选</title>
+<!--
+本页规范（knowledge-technology）：
+1. 页面任务=通读报告与形式化候选：把《太乙人道命法》压成骨架，核出三张可复算硬表（旺陷表／化曜表／三等断），列出同宫格覆盖账、十干层、阴阳数归类、十二宫断账本，再给候选与疑点。
+2. 阅读问题=读者读完能回答：这本书管什么、哪几张表可以整表复算、哪些地方是残的、下一轮先做哪个模块。
+3. 视觉风格=明刻纸墨的暖灰纸底＋朱砂批点：大底取纸色浅淡化，朱色只做编号与栏目标，靛色只做对照表另一方表头。
+4. 视觉锚点=首屏 15×12 旺陷带：旺朱、福靛、陷灰斜纹，一格一字，十六星里始击整行留空。
+5. 配色推演=材料是明刻命法抄本（纸、墨、朱批）：--bg #f7f2e7 为纸色浅淡化，--soft #ece4d3 为同族深一档的托块，--ink #241f1a 为墨，--accent #a63a22 为朱砂，--accent-2 #2f4f6e 为靛，--warn #8a5a00、--good #2f6b4f 只作疑点与合验标记。
+6. 本页版式=首屏热力带＋编号模块＋对照表＋账本表。
+7. 栏目标=明刻命法 · 通读与候选
+8. 开场媒介=15×12 旺陷带（HTML 表）：十五星 × 十二支的三值表，一眼看出土旺四季、木位多陷、始击整行空。
+9. 图下主张=旺、福、陷三值两两不交，五行定旺集；十六星里唯始击脱了旺陷例，表上留空，靠总论与三等断补出旺位。
+10. 本页附属=页末限制/来源句（核验口径），挂在候选表之后。
+11. 首屏冒险=把一张 180 格的表直接摆在首屏（其余页面保持稳定版式）。
+12. 示意角色=无真图需求（古籍文本与表格结构为抽象关系），旺陷带与对照表承担全部信息。
+-->
+<style>
+:root{
+  --bg:#f7f2e7; --soft:#ece4d3; --ink:#241f1a; --ink-soft:#6b6255;
+  --accent:#a63a22; --accent-2:#2f4f6e; --line:#d8cdb8;
+  --warn:#8a5a00; --good:#2f6b4f;
+}
+*{box-sizing:border-box}
+html{background-color:var(--bg);color-scheme:light}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+  font-size:16px;line-height:1.75;-webkit-text-size-adjust:100%}
+.wrap{max-width:760px;margin:0 auto;padding:28px 22px 64px}
+.kicker{font-size:13px;letter-spacing:.08em;color:var(--accent);margin:0 0 6px}
+h1{font-family:"Songti SC","STSong","Noto Serif CJK SC",serif;
+  font-size:30px;line-height:1.35;margin:0 0 26px;font-weight:700;letter-spacing:.01em}
+h2{font-size:22px;line-height:1.4;margin:0 0 12px;font-weight:700}
+.eyebrow{font-size:13px;letter-spacing:.06em;color:var(--accent);margin:0 0 4px;font-weight:600}
+section{margin-top:44px}
+p{margin:0 0 12px}
+.lead{margin:0 0 14px;color:var(--ink-soft)}
+.claim{margin:10px 0 0;font-size:16px;font-weight:600;border-top:1px solid var(--line);padding-top:10px}
+
+/* 旺陷带 */
+.tablebox{overflow-x:auto;border:1px solid var(--line);border-radius:6px;background:var(--bg)}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid var(--line)}
+thead th{background:var(--soft);font-weight:700;font-size:14px;white-space:nowrap}
+thead th.a{color:var(--accent-2)}
+thead th.b{color:var(--accent)}
+tbody tr:last-child td{border-bottom:none}
+td.k{font-weight:700;white-space:nowrap}
+table.wx{min-width:620px;font-size:14px}
+table.wx th,table.wx td{padding:5px 6px;text-align:center;white-space:nowrap;border-bottom:1px solid var(--line)}
+table.wx thead th{font-size:13px;padding:6px 6px}
+table.wx th.st{text-align:left;padding-left:10px;font-weight:700;background:var(--soft);position:sticky;left:0}
+table.wx td.w{background:#f0d6cd;color:#7d2412;font-weight:700}
+table.wx td.f{background:#dde5ee;color:#23405c;font-weight:700}
+table.wx td.x{background:#e4ddcf;color:#6b6255;font-size:13px}
+.legend{display:flex;flex-wrap:wrap;gap:14px;margin:10px 0 0;font-size:14px;color:var(--ink-soft)}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:5px;vertical-align:-2px}
+.legend .lw{background:#f0d6cd;border:1px solid #cfa79a}
+.legend .lf{background:#dde5ee;border:1px solid #a9bdd2}
+.legend .lx{background:#e4ddcf;border:1px solid #c9bda4}
+.legend .le{background:var(--bg);border:1px dashed #c9bda4}
+
+.ok{color:var(--good);font-weight:700}
+.ng{color:var(--warn);font-weight:700}
+
+/* 编号模块 */
+.mod{display:flex;gap:12px;margin:0 0 12px}
+.mod .num{flex:0 0 34px;color:var(--accent);font-size:18px;font-weight:700;
+  border-bottom:2px solid var(--accent);height:1.5em;line-height:1.5}
+.mod .body{flex:1 1 auto;min-width:0}
+.mod .body b{font-weight:700}
+.mod .body span{display:block;font-size:15px;color:var(--ink-soft)}
+
+dl{margin:0}
+dt{font-weight:700;margin-top:14px}
+dd{margin:2px 0 0;color:var(--ink-soft);font-size:15px}
+.note{font-size:14px;color:var(--ink-soft);margin-top:10px}
+ul{margin:0 0 12px;padding-left:1.2em}
+li{margin:4px 0}
+code{font-family:"SFMono-Regular",Consolas,"Liberation Mono",monospace;font-size:14px;
+  background:var(--soft);padding:1px 5px;border-radius:3px}
+@media (max-width:420px){
+  h1{font-size:26px}
+  .wrap{padding:22px 18px 52px}
+  h2{font-size:20px}
+}
+</style>
+</head>
+<body data-visualization-style="knowledge-technology">
+<div class="wrap">
+
+<p class="kicker">明刻命法 · 通读与候选</p>
+<h1>《太乙人道命法》通读：十六星命法，三张硬表，一条 15×12 的旺陷带</h1>
+
+<section style="margin-top:0">
+  <div class="tablebox">
+    <table class="wx">
+      <thead><tr><th class="st">星</th><th>子</th><th>丑</th><th>寅</th><th>卯</th><th>辰</th><th>巳</th><th>午</th><th>未</th><th>申</th><th>酉</th><th>戌</th><th>亥</th></tr></thead>
+      <tbody>
+        <tr><th class="st">五福</th><td></td><td class="w">旺</td><td class="x">陷</td><td class="x">陷</td><td class="w">旺</td><td></td><td></td><td class="w">旺</td><td class="f">福</td><td></td><td class="w">旺</td><td class="f">福</td></tr>
+        <tr><th class="st">君基</th><td></td><td class="w">旺</td><td class="x">陷</td><td class="x">陷</td><td class="w">旺</td><td></td><td></td><td class="w">旺</td><td class="f">福</td><td></td><td class="w">旺</td><td class="f">福</td></tr>
+        <tr><th class="st">臣基</th><td></td><td class="w">旺</td><td class="x">陷</td><td class="x">陷</td><td class="w">旺</td><td></td><td></td><td class="w">旺</td><td class="f">福</td><td></td><td class="w">旺</td><td class="f">福</td></tr>
+        <tr><th class="st">民基</th><td class="w">旺</td><td class="w">旺</td><td class="x">陷</td><td class="x">陷</td><td class="w">旺</td><td></td><td></td><td class="w">旺</td><td class="w">旺</td><td class="x">陷</td><td></td><td></td></tr>
+        <tr><th class="st">文昌</th><td></td><td class="w">旺</td><td class="x">陷</td><td class="x">陷</td><td class="w">旺</td><td></td><td></td><td class="w">旺</td><td class="f">福</td><td class="x">陷</td><td class="w">旺</td><td class="f">福</td></tr>
+        <tr><th class="st">计神</th><td></td><td class="w">旺</td><td class="x">陷</td><td class="x">陷</td><td class="w">旺</td><td></td><td></td><td class="w">旺</td><td></td><td></td><td class="w">旺</td><td></td></tr>
+        <tr><th class="st">小游</th><td></td><td></td><td class="w">旺</td><td class="w">旺</td><td></td><td></td><td></td><td class="w">旺</td><td class="x">陷</td><td class="x">陷</td><td></td><td class="w">旺</td></tr>
+        <tr><th class="st">主大</th><td></td><td class="w">旺</td><td class="x">陷</td><td></td><td></td><td class="w">旺</td><td class="x">陷</td><td></td><td class="w">旺</td><td class="w">旺</td><td class="x">陷</td><td></td></tr>
+        <tr><th class="st">客大</th><td class="w">旺</td><td class="x">陷</td><td></td><td></td><td class="w">旺</td><td></td><td></td><td class="x">陷</td><td class="w">旺</td><td></td><td class="x">陷</td><td class="w">旺</td></tr>
+        <tr><th class="st">主参</th><td class="w">旺</td><td class="x">陷</td><td></td><td></td><td class="w">旺</td><td></td><td></td><td class="x">陷</td><td class="w">旺</td><td></td><td class="x">陷</td><td class="w">旺</td></tr>
+        <tr><th class="st">客参</th><td></td><td></td><td class="w">旺</td><td class="w">旺</td><td></td><td></td><td></td><td class="w">旺</td><td class="x">陷</td><td class="x">陷</td><td></td><td class="w">旺</td></tr>
+        <tr><th class="st">始击</th><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><th class="st">飞符</th><td class="x">陷</td><td></td><td class="w">旺</td><td></td><td></td><td class="w">旺</td><td class="w">旺</td><td></td><td></td><td></td><td class="w">旺</td><td class="x">陷</td></tr>
+        <tr><th class="st">四神</th><td class="w">旺</td><td class="x">陷</td><td></td><td></td><td class="w">旺</td><td></td><td></td><td class="x">陷</td><td class="w">旺</td><td></td><td class="x">陷</td><td class="w">旺</td></tr>
+        <tr><th class="st">天乙</th><td></td><td class="w">旺</td><td class="x">陷</td><td></td><td></td><td class="w">旺</td><td class="x">陷</td><td></td><td class="w">旺</td><td class="w">旺</td><td></td><td></td></tr>
+        <tr><th class="st">地乙</th><td class="w">旺</td><td class="w">旺</td><td class="x">陷</td><td class="x">陷</td><td class="w">旺</td><td></td><td></td><td class="w">旺</td><td class="w">旺</td><td class="x">陷</td><td></td><td></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="legend" aria-hidden="true">
+    <span><i class="lw"></i>旺（62 格）</span>
+    <span><i class="lf"></i>福（8 格）</span>
+    <span><i class="lx"></i>陷（37 格）</span>
+    <span><i class="le"></i>始击整行空：旺陷例脱节</span>
+  </div>
+  <p class="claim">十五星、十二支，旺、福、陷三值两两不交，107/180 格落字；五行定旺集，土旺四季或子丑辰未申。十六星里唯始击整节脱了旺陷例——表上留空，靠总论与三等断补出「旺寅午戌巳」，陷位仍无着落。</p>
+</section>
+
+<section>
+  <p class="eyebrow">01 · 体量账</p>
+  <h2>十六星命法，无卷首起例</h2>
+  <p class="lead">底本 2,571 行、62,862 字（去空白），开篇即「高寿格」，无目录、无序、无起例；命宫、身宫、十二宫怎么起，全书一句没写。<strong>【v20 补】</strong>四库未收此书；全本见《古今图书集成·博物汇编·艺术典》卷 697–702（题《太乙人道命法》一至六），卷首起例正在卷 698 前半——底本即自卷 698 中段「高寿格」起，缺的是卷 697 全卷＋卷 698 前半，非原书无卷首。<strong>【v21】</strong>卷 697–698 全文已从识典古籍取回（卷 698 干净 11,040 字、卷 697 OCR 噪声重），卷首起例／天盘／命宫身宫／飞禄飞马／黑符／五福三基／大游真限／阳九限／大运／百六限已入 Lean 六模块（60 定理、零 sorry）。</p>
+  <div class="tablebox">
+    <table>
+      <thead><tr><th>段</th><th>内容</th><th>量</th></tr></thead>
+      <tbody>
+        <tr><td class="k">命格</td><td>高寿格起，至宿秀格；「长生格」两出（身命在亥见小游客参／小游在亥谓之长生）</td><td>25 条</td></tr>
+        <tr><td class="k">十格</td><td>掩、囚、击、迫、格、对、关、四郭固、四郭杜、提挟、争衡；夹 72 局局例</td><td>11 名目 · 16 局例</td></tr>
+        <tr><td class="k">太乙阴阳数</td><td>纯阳／纯阴／重阳／重阴／阳中重阴／阴中重阳／杂重阴／杂重阳／上中下和 ＋ 三才</td><td>9 类 ＋ 3 谓词</td></tr>
+        <tr><td class="k">判命篇</td><td>论命要诀、身宫断、时日冲犯及衰败逢凶断</td><td>3 篇</td></tr>
+        <tr><td class="k">十干层</td><td>天元官星、干元、父母星、天元禄主、偏禄、官星、妻财、忌星、鬼星、日支化曜、鞭策星</td><td>11 条</td></tr>
+        <tr><td class="k">禄马空亡</td><td>论飞禄飞马、论空亡</td><td>2 篇</td></tr>
+        <tr><td class="k">十六神赋</td><td>十六神吉凶赋、十六神分合吉凶总断</td><td>2 篇</td></tr>
+        <tr><td class="k">十六星各节</td><td>总论／旺陷例／化曜／赋／临十二宫分歌／上中下三等断／杂论</td><td>16 星</td></tr>
+        <tr><td class="k">同宫格</td><td>二神 120、三神 112 条、四神 49 条、五神 14 条、六神 6 条、三基合拱 16 条</td><td>317 条</td></tr>
+        <tr><td class="k">十二宫断</td><td>命、兄弟、妻妾、子孙、财帛、田宅、官禄、奴仆、疾厄、福德、相貌、父母</td><td>192 条（实得 193）</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">十六星各节并不整齐：赋只有五福、君基、臣基、民基、文昌、小游六星有；始击连旺陷例、化曜、赋三节皆缺，只有总论、分歌、三等断与杂论。</p>
+</section>
+
+<section>
+  <p class="eyebrow">02 · 三张硬表</p>
+  <h2>旺陷、化曜、三等断，各是一张整表</h2>
+  <p class="lead">三张表都能整表复算：旺陷表 15 条、化曜表 15 星 55 名、三等断 16 条。对勘下来，旺陷表最干净，三等断有三处残。</p>
+  <dl>
+    <dt>旺陷表 · 五行定旺集</dt>
+    <dd>土星（五福、君基、臣基、文昌、计神）旺辰戌丑未，民基、地乙旺子丑辰未申；金旺巳酉丑申；木旺亥卯未寅；水旺申子辰亥；火旺寅午戌巳。同五行的旺集完全一致，五行一栏可当定理用。旺频：辰 10、丑 9、未 9、申 7、戌 6；陷频：寅 9、卯 7、酉 5。午只有飞符一星旺。</dd>
+    <dt>化曜表 · 十五星五十五名</dt>
+    <dd>四神 8 名最多（天厄、天哭、白衣、孤星、沐浴、贯索、呻吟、水星），天乙 6 名，五福与飞符各 5 名；多作「天某」。始击无化曜节（其化曜只从「戊癸天元禄主」侧见）。</dd>
+    <dt>三等断 · 十三星恰好划完十二宫</dt>
+    <dd>上中下三等把十二支分净的有 13/16 星；五福缺酉（上 4＋中 5＋下 2＝11），四神把卯未戌酉同时列在中、下两等，地乙把午亥同时列在中、下两等。上等＝旺例的有 11/15（始击无例，其「上巳寅午戌」与总论「寅午戌巳旺宫」合）；不符的四星是五福、民基、文昌、地乙。陷例⊆下等的有 13/15，客大与四神不合；下等恰好等于陷例的只有五星：五福、民基、文昌、计神、主大。</dd>
+  </dl>
+</section>
+
+<section>
+  <p class="eyebrow">03 · 同宫格覆盖账</p>
+  <h2>二神一对不缺，往上越写越省</h2>
+  <div class="tablebox">
+    <table>
+      <thead><tr><th>层级</th><th>条数</th><th>唯一</th><th>组合总数</th><th>覆盖</th></tr></thead>
+      <tbody>
+        <tr><td class="k">二神</td><td>120（119 标题＋1 内嵌）</td><td>120</td><td>C(16,2)=120</td><td class="ok">120/120</td></tr>
+        <tr><td class="k">三神</td><td>112</td><td>110</td><td>C(16,3)=560</td><td>19.6%</td></tr>
+        <tr><td class="k">四神</td><td>49</td><td>47</td><td>C(16,4)=1820</td><td>2.6%</td></tr>
+        <tr><td class="k">五神</td><td>14</td><td>14</td><td>C(16,5)=4368</td><td>0.3%</td></tr>
+        <tr><td class="k">六神</td><td>6</td><td>6</td><td>C(16,6)=8008</td><td>0.1%</td></tr>
+        <tr><td class="k">三基合拱</td><td>16</td><td>16</td><td>—</td><td>「三基」含君臣民</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">二神的「主大、客大」一对有文无题：标题脱行，嵌在上一条「小游 地乙」的歌诀末尾（「……终身衣食苦难求。 主大将　客大将」），正文「同加亥子申酉……二大同宫，谓之关」完整。三神重出两组（四神·始击·飞符、天乙·始击·飞符），四神重出两组（五福·君基·臣基·计神、主大·君基·文昌·臣基）。三神里出现最多的是始击与君基（各 32 条），最少的是客参（5 条）、主参（6 条）。</p>
+</section>
+
+<section>
+  <p class="eyebrow">04 · 十干层</p>
+  <h2>禄主同五行，忌星克五行，五对十干全合</h2>
+  <div class="tablebox">
+    <table>
+      <thead><tr><th>化气</th><th class="a">天元禄主（同五行）</th><th class="b">忌星（克五行）</th></tr></thead>
+      <tbody>
+        <tr><td class="k">甲己 土</td><td>君基（土）</td><td>小游（木）</td></tr>
+        <tr><td class="k">乙庚 金</td><td>主大（金）</td><td>始击（火）</td></tr>
+        <tr><td class="k">丙辛 水</td><td>客大（水）</td><td>地乙（土）</td></tr>
+        <tr><td class="k">丁壬 木</td><td>小游（木）</td><td>天乙（金）</td></tr>
+        <tr><td class="k">戊癸 火</td><td>始击（火）</td><td>四神（水）</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">两表各五对十干，与五运化气、星之五行 5/5 全合：禄主取化气同五行之正星，忌星取克化气之凶星。天元官星则十干出现 11 次（戊两见：戊臣、戊癸伐星），未齐。日支化曜按三合局分：申子辰（润下）→ 客大、客参、五福；寅午戌（炎上）→ 君基、文昌；巳酉丑（从革）→ 民基、主大；亥卯未（曲直）→ 君基、臣基、始击（君基两见）。干元、父母星、官星、妻财、鬼星五条只剩半句，接不上十干。</p>
+</section>
+
+<section>
+  <p class="eyebrow">05 · 太乙阴阳数</p>
+  <h2>三十二个两位算，文列二十五，二十七重出</h2>
+  <p class="lead">算取两位数，十位 1–4、个位 1–9 除 5。数位按宫分四组：阳宫奇 {3,9}、阳宫偶 {4,8}、阴宫偶 {2,6}、阴宫奇 {1,7}，合起来阳宫 {3,4,8,9}、阴宫 {1,2,6,7}。</p>
+  <div class="tablebox">
+    <table>
+      <thead><tr><th>类</th><th>文列之算</th><th>规则</th></tr></thead>
+      <tbody>
+        <tr><td class="k">重阳</td><td>33、39</td><td>阳宫奇自临</td></tr>
+        <tr><td class="k">重阴</td><td>22、26</td><td>阴宫偶自临</td></tr>
+        <tr><td class="k">阳中重阴</td><td>44、48</td><td>阳宫偶自临</td></tr>
+        <tr><td class="k">阴中重阳</td><td>11、17</td><td>阴宫奇自临</td></tr>
+        <tr><td class="k">杂重阴</td><td>24、28</td><td>阳宫偶＋阴宫偶</td></tr>
+        <tr><td class="k">杂重阳</td><td>13、19、31、27</td><td>阳宫奇＋阴宫奇；按律当为 37</td></tr>
+        <tr><td class="k">上和</td><td>14、18</td><td>自和＋自和（自和＝1、4、8）</td></tr>
+        <tr><td class="k">中和</td><td>23、29、32、36</td><td>独立＋独立（独立＝2、3、6、9）</td></tr>
+        <tr><td class="k">下和</td><td>12、16、21、27、34、38</td><td>自和＋独立</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">32 个两位算里文列 25 个不同值，未列 37 与 41–49（除 44、48）；「27」两见（杂重阳、下和），而 7 既不在自和 {1,4,8} 也不在独立 {2,6,3,9}。三才算：无天＝1–9（无十）；无人＝10、20、30、40（无一）；无地＝各位皆小于五，规则得 16 个（1–4、11–14、21–24、31–34），文列 12 个（单一、单四、十一、十四、二十一至二十四、三十一至三十四），缺 2、3、12、13，疑为省文。</p>
+</section>
+
+<section>
+  <p class="eyebrow">06 · 十二宫断</p>
+  <h2>十二宫乘十六星，应一百九十二，实得一百九十三</h2>
+  <p class="lead">命、兄弟、妻妾、子孙、财帛、田宅、官禄、奴仆、疾厄、福德、相貌、父母，十二宫每宫十六星各一条断辞。</p>
+  <dl>
+    <dt>相貌宫缺「主大」</dt>
+    <dd>其文串进上一条小游：「小游主大主体正，刚烈魁伟，威仪服众，容貌尊严非俗格。」一句顶两星，故总数多一条。</dd>
+    <dt>妻妾宫「始击」双条</dt>
+    <dd>「始击主妨三四妻……」与「始击飞符会四凶……」并列，后者为歌诀体，故该宫得 17 条。</dd>
+    <dt>其余十宫</dt>
+    <dd>每宫 16 条齐全，断辞皆「某星主……」体，可与星名、宫名建 192 格索引表。</dd>
+  </dl>
+</section>
+
+<section>
+  <p class="eyebrow">07 · 文本疑点</p>
+  <h2>十三条，编号续 疑 45–57</h2>
+  <dl>
+    <dt>疑 45 · 卷首全脱</dt>
+    <dd>文本自「高寿格」起，无序、无起例、无命宫身宫起法、无十二宫定法、无空亡起法；命盘算不出，全书断辞无从落宫。<strong>【v20 补】</strong>已查明：全本见《古今图书集成·艺术典》卷 697–702，底本＝卷 698 中段（「高寿格」＝卷 698「诸星在身命合格断」首条）起至卷 702，缺卷 697 全卷＋卷 698 前半（起例、定天盘／定命宫／定身宫、定飞禄飞马、定黑符、五福三基局数、大游真限、大运、阳九／百六限、小运、十干化曜表等），可补。<strong>【v21】</strong>缺文已取回并入 Lean（六模块）；七十二局表与十干化曜表因 OCR 压扁仍不可用。</dd>
+    <dt>疑 46 · 始击缺旺陷例与化曜</dt>
+    <dd>十五星皆有两节，唯始击无；旺可由总论与三等断补（寅午戌巳），陷无着落。<strong>【v20 划账】</strong>图书集成本卷 700 始击节同样无旺陷例、无化曜，「赋」只六星——属原书体例，非残脱。</dd>
+    <dt>疑 47 · 天乙陷例脱「戌」</dt>
+    <dd>天乙陷「寅午」，主大（同金，旺集全同）陷「寅午戌」，天乙三等断下等亦作「寅午戌」。三处对看，疑脱戌字。</dd>
+    <dt>疑 48 · 客大陷例与三等断不合</dt>
+    <dd>客大陷「戌未丑」，三等断却把丑未列中等、午卯戌巳列下等；同段夹注「（巳午戌宫存北未卯寅酉乃下）」错乱不可读。</dd>
+    <dt>疑 49 · 三等断三处残</dt>
+    <dd>五福缺酉（只划十一宫）；四神把卯未戌酉重列中下两等；地乙把午亥重列中下两等。</dd>
+    <dt>疑 50 · 「十格」列十一目</dt>
+    <dd>掩、囚、击、迫、格、对、关、四郭固、四郭杜、提挟、争衡共十一目，且「关」两见（始击同主大小将、文昌同客大小将），末又云「此正十格之所以立也」。</dd>
+    <dt>疑 51 · 阴阳数「二十七」两见</dt>
+    <dd>杂重阳与下和同列 27；按数位律杂重阳当为 37（阳奇三＋阴奇七），而 37 正未列；7 不入自和、独立两组，下和之 27 亦无着落。</dd>
+    <dt>疑 52 · 无地算列举缺四</dt>
+    <dd>文列单一、单四、十一、十四、二十一至二十四、三十一至三十四共 12 个；按「各位皆小于五」应得 16 个，缺 2、3、12、13，疑「单一至单四」「十一至十四」省文。</dd>
+    <dt>疑 53 · 相貌宫主大条串入小游</dt>
+    <dd>「小游主大主体正……」；十二宫断应 192 条，实得 193 条（妻妾宫始击双条）。</dd>
+    <dt>疑 54 · 天元官星戊字两见</dt>
+    <dd>「戊臣」与「戊癸伐星」重戊，十干出现 11 次；天元禄主、忌星皆五对整齐，官星独重。</dd>
+    <dt>疑 55 · 臣基「扬土」</dt>
+    <dd>旺陷例「臣基扬土星」，十五星例皆作「阳土／阴土」，扬当为阳。</dd>
+    <dt>疑 56 · 君基旺宫注与旺陷例不合</dt>
+    <dd>杂论「旺宫谓四季及亥子宫也」，旺陷例作旺四季、福申亥：子无着落，申脱。</dd>
+    <dt>疑 57 · 二神「主大、客大」标题脱行</dt>
+    <dd>标题嵌在上一条「小游 地乙」歌诀末（「……终身衣食苦难求。 主大将　客大将」），正文完好；补题后二神 120 对不缺。</dd>
+  </dl>
+</section>
+
+<section>
+  <p class="eyebrow">08 · 形式化候选</p>
+  <h2>十条主线，三条备选</h2>
+  <p class="lead">按老规矩做：纯 core Lean、零 sorry、公理面核对。每条给硬锚与量级。</p>
+  <div class="tablebox">
+    <table>
+      <thead><tr><th>#</th><th>候选</th><th>硬锚 · 量级</th></tr>
+      <tbody>
+        <tr><td class="k">1</td><td>旺陷表</td><td>15 星 × 12 支三值，107/180 格；旺／福／陷两两不交；同五行旺集一致；含疑 47、48 读法；小</td></tr>
+        <tr><td class="k">2</td><td>三等断与旺陷对勘</td><td>16 条；13/16 恰好划十二宫；上＝旺 11/15；陷⊆下 13/15；三处残表显式标注；小</td></tr>
+        <tr><td class="k">3</td><td>同宫格覆盖账</td><td>二神 120/120、三神 110/560、四神 47/1820、五神 14、六神 6、三基 16；名单枚举＋覆盖定理；小</td></tr>
+        <tr><td class="k">4</td><td>化曜表</td><td>15 星 55 名，四神 8 名最多；名单枚举；小</td></tr>
+        <tr><td class="k">5</td><td>天元禄主·忌星双表</td><td>五运化气 × 星五行：禄主＝同五行正星、忌星＝克五行凶星，各 5/5；小</td></tr>
+        <tr><td class="k">6</td><td>天元官星·日支化曜</td><td>官星十干 11 次（戊重）；日支四局 10 项（君基两见）；中，需外部对勘</td></tr>
+        <tr><td class="k">7</td><td>太乙阴阳数分类</td><td>32 个两位算 → 9 类判定函数；25 值逐条核对、27 重出、37 缺；中</td></tr>
+        <tr><td class="k">8</td><td>三才算</td><td>无天／无地／无人三谓词；16 vs 12 的省文读法；三才俱无＝得一算而带囚；小</td></tr>
+        <tr><td class="k">9</td><td>十格关系</td><td>十二宫环上同宫／邻宫／对宫／挟四关系，11 名目判定函数，关双列；中</td></tr>
+        <tr><td class="k">10</td><td>十二宫断索引</td><td>12×16＝192 条应有、193 实得、1 缺 1 串；名单枚举；小</td></tr>
+        <tr><td class="k">备</td><td>命法判命层级</td><td>命宫→对照三方→身元→时元四层优先级，要诀五条；小</td></tr>
+        <tr><td class="k">备</td><td>十六神赋星对判词</td><td>约四十对星组判词，需人工极性标注；中</td></tr>
+        <tr><td class="k">备</td><td>十二宫分歌索引</td><td>16 星 × 12 宫歌诀，体例一律，可作宫名映射表；小</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <p class="eyebrow">09 · 不做形式化</p>
+  <h2>断辞、赋、杂论留在纸上</h2>
+  <ul>
+    <li>十六星总论、赋、杂论、十二宫分歌、十二宫吉凶断——占验断辞，可编索引不可判真假。</li>
+    <li>干元、父母星、官星、妻财、鬼星五条半句残诀——接不上十干；<strong>【v20】</strong>卷 698 有年干／日干化曜表，同源可补（表文尚未取）。</li>
+    <li>飞禄飞马、空亡、鞭策星——起法在卷首，已随疑 45 一并脱去，只入文本档；<strong>【v20】</strong>卷 698 有「定飞禄飞马」「论空亡」「鞭策星」，可补。<strong>【v21】</strong>「定飞禄飞马」已入 Lean（飞禄起年干长生、飞马起时干长生，顺逆以日干阴阳定）。</li>
+  </ul>
+  <p class="note">核验口径：底本为《太乙人道命法（已用）》电子本（GB18030 转 UTF-8，2,571 行、62,862 字去空白），全部数字由本轮核验脚本重算：旺陷 15 条 107 格、三等断 16 条、同宫格 317 条、阴阳数 32 值、十二宫断 193 条。<strong>【v20】</strong>四库未收；全本见《古今图书集成·艺术典》卷 697–702，底本＝卷 698 中段至卷 702（残本，缺卷 697＋卷 698 前半）；疑 46 已划账为原书体例，疑 45 缺文已定位可补，其余疑点 47–57 仍待他本对勘。<strong>【v21】</strong>卷 697–698 取回后新增疑 58（起例算例「後八日」差二日、小满表多 1000 分，改「後六日」则 188/44/8 全合）与疑 59（百六限「退一位逆數」得庚辰而原文作壬戌）。</p>
+</section>
+
+</div>
+</body>
+</html>

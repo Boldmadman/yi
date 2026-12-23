@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>卜筮正宗通读报告</title>
+<style>
+:root{
+  --bg:#F6F3EA; --soft:#EFE9DA; --ink:#20241F; --ink-soft:#5C6157; --line:#D8D0BD;
+  --accent:#9A2E1F; --accent-2:#2E5D4F; --warn:#A8501F; --good:#2F6B4F;
+}
+*{box-sizing:border-box}
+html{background-color:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Source Han Sans SC",sans-serif;
+  font-size:16px;line-height:1.75;-webkit-font-smoothing:antialiased}
+.page{max-width:760px;margin:0 auto;padding:28px 20px 56px}
+.eyebrow{font-size:13px;letter-spacing:.12em;color:var(--accent);margin:0 0 6px}
+h1{font-family:"Songti SC","STSong","SimSun",serif;font-size:30px;line-height:1.28;
+  margin:0 0 20px;font-weight:700;letter-spacing:.01em}
+h2{font-size:21px;line-height:1.4;margin:0;font-weight:700}
+h3{font-size:16px;margin:0 0 4px;font-weight:700;line-height:1.5}
+p{margin:0 0 10px}
+.meta{font-size:13px;color:var(--ink-soft);font-weight:400}
+.fig{margin:0 0 6px}
+.figcap{font-size:14px;color:var(--ink);margin:10px 0 0;line-height:1.7}
+.bars{margin:0}
+.bar{padding:9px 0;border-bottom:1px solid var(--line)}
+.bar:last-child{border-bottom:0}
+.brow{display:flex;justify-content:space-between;gap:12px;font-size:14px;line-height:1.5}
+.bv{color:var(--ink-soft);font-variant-numeric:tabular-nums;white-space:nowrap}
+.track{height:9px;background:var(--soft);border-radius:5px;margin-top:6px;overflow:hidden}
+.track i{display:block;height:100%;border-radius:5px}
+.i-rule{background:var(--accent)}
+.i-corpus{background:var(--accent-2)}
+.i-mid{background:#9A9C90}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--ink-soft);margin-top:8px}
+.legend span::before{content:"";display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.lg-rule::before{background:var(--accent)}
+.lg-corpus::before{background:var(--accent-2)}
+.lg-mid::before{background:#9A9C90}
+
+section{margin-top:40px}
+.modhead{display:flex;align-items:baseline;gap:10px;margin-bottom:14px}
+.num{font-size:19px;color:var(--accent);font-weight:400;letter-spacing:.04em;
+  border-bottom:2px solid var(--accent);padding-bottom:1px;font-variant-numeric:tabular-nums}
+.lead{font-size:15px;color:var(--ink-soft);margin:0 0 14px}
+
+.tw{overflow-x:auto;margin:0 0 6px;border:1px solid var(--line);border-radius:4px;background:var(--bg)}
+table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.6;min-width:0}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--soft);font-weight:700;font-size:13.5px;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td.k{white-space:nowrap;color:var(--ink);font-weight:600}
+.tot td{background:var(--soft);font-weight:700}
+.tnote{font-size:12.5px;color:var(--ink-soft);margin:8px 0 0}
+
+.entry{padding:14px 0;border-bottom:1px solid var(--line)}
+.entry:last-child{border-bottom:0}
+.entry p{font-size:14.5px;margin:0 0 6px;color:var(--ink)}
+.entry p.lst{font-size:13px;color:var(--ink-soft);line-height:1.7}
+.entry p.lst b{color:var(--ink);font-weight:600}
+
+ol.items,ul.items{margin:0;padding-left:0;list-style:none;counter-reset:it}
+ol.items li{counter-increment:it;padding:12px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+ol.items li:last-child{border-bottom:0}
+ol.items li::before{content:counter(it,decimal-leading-zero);color:var(--accent);
+  font-size:13px;margin-right:10px;font-variant-numeric:tabular-nums}
+ul.items li{padding:11px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+ul.items li:last-child{border-bottom:0}
+.tag{display:inline-block;font-size:11.5px;line-height:1.6;padding:0 6px;border-radius:2px;
+  margin-right:8px;vertical-align:1px;white-space:nowrap}
+.t-warn{background:#F3E1D3;color:var(--warn)}
+.t-good{background:#DCEAE0;color:var(--good)}
+.t-mid{background:var(--soft);color:var(--ink-soft)}
+.t-acc{background:#EFDCD6;color:var(--accent)}
+.lbl{font-size:12.5px;color:var(--accent);letter-spacing:.06em;margin:18px 0 6px;font-weight:600}
+.lbl:first-child{margin-top:0}
+.foot{margin-top:44px;font-size:13px;color:var(--ink-soft);line-height:1.8}
+.foot p{margin:0 0 8px}
+@media (min-width:700px){
+  .page{padding:44px 28px 72px}
+  h1{font-size:36px}
+}
+</style>
+</head>
+<body data-visualization-style="knowledge-technology">
+<!--
+本页规范
+页面任务=结构底账：交代《卜筮正宗》七板块的体量、规则层结构、可形式化候选、卦例统计与文本疑点。
+阅读问题=这本书由哪些可机器化的规则层构成、哪些能直接进纯 core Lean、文本自身有哪些硬伤。
+视觉风格=纸本墨色＋朱批：浅米白纸底、深墨正文，朱砂只点在编号、表头身份与关键标记，细线表格承重。
+视觉锚点=开场七板块体量横条图：规则层与语料层的比例一眼分明。
+配色推演=材料是古籍纸墨与朱批：大底取纸色浅淡化 #F6F3EA；--soft #EFE9DA 作表头与托块；墨色 #20241F 承正文，辅助墨 #5C6157 承图注与限制句；朱砂 #9A2E1F 标规则层与编号；青灰 #2E5D4F 标语料层与第二身份；--warn #A8501F 标缺文与重出；--good #2F6B4F 标可纯 Lean 化。全页单一暖纸＋朱青主色系，非品牌套复刻。
+本页版式=编号模块（01–07 段首，序号＋标题横排）＋横条图（开场与卦例分布）＋对照表（体量、候选、十八论、辟谬、问答统计）＋细线词条（板块要点、锚点卦例、疑点、crux）。
+栏目标=古籍通读 · 结构底账
+开场媒介=关系示意（HTML/CSS 横条图）：七板块字符量对比，证明「规则层小、语料层大」；无图时正文表 1 同数据可读。
+图下主张=七板块共 100,189 字符（汉字 67,973），黄金策直解与十八问答占验合计占 62%，可机器化的规则层集中在启蒙节要（8,205 字）与通玄赋歌诀（16,460 字）。
+本页附属=页末统计口径与来源句（挂第 07 段末）。
+首屏冒险=开场横条图的尺度对比（37,013 字对 575 字，共用一条坐标轴）。
+示意角色=抽象结构（板块体量、卦宫与空亡分布）用 HTML/CSS 横条；本页无实物照片需求。
+-->
+
+<div class="page">
+
+<p class="eyebrow">古籍通读 · 结构底账</p>
+<h1>《卜筮正宗》七板块通读报告</h1>
+
+<div class="fig">
+  <div class="bars">
+    <div class="bar">
+      <div class="brow"><span class="bl">06 十八问答附占验</span><span class="bv">37,013 字符</span></div>
+      <div class="track"><i class="i-corpus" style="width:100%"></i></div>
+    </div>
+    <div class="bar">
+      <div class="brow"><span class="bl">05 黄金策总断千金赋直解</span><span class="bv">25,353 字符</span></div>
+      <div class="track"><i class="i-corpus" style="width:68.5%"></i></div>
+    </div>
+    <div class="bar">
+      <div class="brow"><span class="bl">03 通玄赋 · 碎金赋 · 诸歌诀</span><span class="bv">16,460 字符</span></div>
+      <div class="track"><i class="i-rule" style="width:44.5%"></i></div>
+    </div>
+    <div class="bar">
+      <div class="brow"><span class="bl">04 十八论 · 辟谬</span><span class="bv">10,352 字符</span></div>
+      <div class="track"><i class="i-mid" style="width:28%"></i></div>
+    </div>
+    <div class="bar">
+      <div class="brow"><span class="bl">02 启蒙节要</span><span class="bv">8,205 字符</span></div>
+      <div class="track"><i class="i-rule" style="width:22.2%"></i></div>
+    </div>
+    <div class="bar">
+      <div class="brow"><span class="bl">00 凡例 · 目录</span><span class="bv">2,231 字符</span></div>
+      <div class="track"><i class="i-mid" style="width:6%"></i></div>
+    </div>
+    <div class="bar">
+      <div class="brow"><span class="bl">01 卜筮格言</span><span class="bv">575 字符</span></div>
+      <div class="track"><i class="i-mid" style="width:1.6%"></i></div>
+    </div>
+  </div>
+  <div class="legend">
+    <span class="lg-rule">规则层（可直接机器化）</span>
+    <span class="lg-corpus">语料层（赋解与卦例）</span>
+    <span class="lg-mid">凡例、论说与格言</span>
+  </div>
+  <p class="figcap">七板块共 100,189 字符（汉字 67,973），黄金策直解与十八问答占验合计占 62%，可机器化的规则层集中在启蒙节要（8,205 字）与通玄赋歌诀（16,460 字）。</p>
+</div>
+
+<section>
+  <div class="modhead"><span class="num">01</span><h2>体量：七板块账本</h2></div>
+  <p class="lead">按板块切分的电子全文共 7 个文件、3,668 行。两块最大：十八问答（卦例语料）与黄金策直解（注疏语料）；规则条文只在 02、03 两板块，且体量不足全书三分之一。</p>
+  <div class="tw">
+    <table>
+      <thead>
+        <tr><th>板块</th><th class="n">行</th><th class="n">字符</th><th class="n">汉字</th><th>内容重心</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="k">00 凡例 · 目录</td><td class="n">61</td><td class="n">2,231</td><td class="n">1,460</td><td>六条凡例立宗趣；全书目录并标十八问卦数</td></tr>
+        <tr><td class="k">01 卜筮格言</td><td class="n">2</td><td class="n">575</td><td class="n">500</td><td>一篇，论「诚」为卜筮之本，斥串通僧道、医生骗财</td></tr>
+        <tr><td class="k">02 启蒙节要</td><td class="n">240</td><td class="n">8,205</td><td class="n">4,242</td><td>纳音、干支五行、刑冲合害、六亲、纳甲装卦、世应、六兽、卦身、旬空月破</td></tr>
+        <tr><td class="k">03 通玄赋 · 碎金赋 · 诸歌诀</td><td class="n">703</td><td class="n">16,460</td><td class="n">9,546</td><td>赋二篇、歌诀二十余首、六十四卦飞伏卦身全表</td></tr>
+        <tr><td class="k">04 十八论 · 辟谬</td><td class="n">213</td><td class="n">10,352</td><td class="n">8,687</td><td>十八论（实存 14 论）、辟谬 15 篇、占例 3 卦</td></tr>
+        <tr><td class="k">05 黄金策总断千金赋直解</td><td class="n">1,143</td><td class="n">25,353</td><td class="n">21,400</td><td>总断千金赋注，分章 34 章（目录 36 章）</td></tr>
+        <tr><td class="k">06 十八问答附占验</td><td class="n">1,306</td><td class="n">37,013</td><td class="n">22,138</td><td>十八问答，附占验卦例 130 卦</td></tr>
+        <tr class="tot"><td>合计</td><td class="n">3,668</td><td class="n">100,189</td><td class="n">67,973</td><td>—</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="tnote">口径：字符含标点与拉丁、数字，不含换行；汉字只计 CJK 基本区。同一内容在两板块重出者（见 06 段）按实际出现计数，未去重。</p>
+</section>
+
+<section>
+  <div class="modhead"><span class="num">02</span><h2>逐板块要点与章节清单</h2></div>
+  <p class="lead">以下按 00 至 06 逐块给篇幅、章节与体例。凡正文与目录不合者，只在第 06 段集中列出，此处不重复。</p>
+
+  <div class="entry">
+    <h3>00 凡例 · 目录 <span class="meta">61 行 / 2,231 字符</span></h3>
+    <p>六条凡例定全书宗趣：一宗正理；二立十八论为纲领（用神、原神、忌神、仇神、飞伏神、进退神、反吟、伏吟、旬空、月破）；三斥「爻爻有伏」之说，改为逐卦定飞伏；四斥天玄赋、易林补遗、易隐易冒、增删卜易，独尊刘诚意《黄金策》千金赋，并订正姚际隆注；五述师承新安杨广含，并自陈十三、十四卷十八问「皆吾师所授及余所占验」；六自述卖卜与著书。</p>
+    <p class="lst"><b>章节</b>　凡例六条；目录（启蒙节要 29 目、歌诀与赋 23 目、十八论 18 论、辟谬 15 篇、黄金策 36 章、十八问答 18 问，逐问标「计答占验 N 卦」）。</p>
+  </div>
+
+  <div class="entry">
+    <h3>01 卜筮格言 <span class="meta">2 行 / 575 字符</span></h3>
+    <p>一长篇，以「不诚不格、妄断不灵」为定论：斥问卜者饮酒茹荤、临时祷告、托人代卜；斥卜者串通僧尼道观按年规节礼妄断，又串通庸医荐举。末句自誓「一一照卦细断，无不响应」。</p>
+    <p class="lst"><b>章节</b>　无分章。</p>
+  </div>
+
+  <div class="entry">
+    <h3>02 启蒙节要 <span class="meta">240 行 / 8,205 字符</span></h3>
+    <p>全书的规则层核心，歌诀与表格混排。两套纳音口诀并行（5×12 分组法与 30 句名目法）；五行属性表十四行（相生相克、干支、方位、季节、颜色、味觉、气候、五脏五腑、身体、津液、五官、五音）；地支论给十二支属性与藏干；刑冲破穿合表给四组关系；六亲定义句、五行次序、八卦次序、八卦象例、八宫所属；以钱代蓍法（三钱掷：一背单、二背拆、三背重「0」、三字交「X」，自下装上，重变拆、交变单）；六十四卦名装卦表；纳甲装卦歌与纳甲表；安世应诀；六兽歌、六兽起例、六兽象义表；安月卦身诀；三合会局歌；长生掌诀；禄马羊刃歌；贵人歌诀；三刑六害歌；八宫诸身两见；定间爻歌；年上起月法；日上起时法；定寅时法。</p>
+    <p class="lst"><b>章节</b>　六十花甲纳音歌、五行属性表、地支论、刑冲破穿合表、六亲相生相克、五行次序、八卦次序、八卦象例、八宫所属、以钱代蓍法、六十四卦名装卦表、纳甲装卦歌、安世应诀、六兽歌、六兽起例、六兽象义表、安月卦身诀、三合会局歌、长生掌诀、禄马羊刃歌、贵人歌诀、三刑六害歌、八宫诸身（两见）、定间爻歌、年上起月法、日上起时法、定寅时法。</p>
+  </div>
+
+  <div class="entry">
+    <h3>03 通玄赋 · 碎金赋 · 诸歌诀 <span class="meta">703 行 / 16,460 字符</span></h3>
+    <p>通玄赋为七言长歌（「易爻不妄成，神爻岂乱发」起）；碎金赋给生克乘制歌诀并附注，专讲贪生忘克、制化相抵；其后二十余首歌诀覆盖持世、世应、卦身、飞伏、六爻安静与乱动、忌神、原神、用神不上卦与空亡发动、六亲发动与变化、日辰、六兽歌断、日月建传符、八卦相配、六甲旬空起例、月破定例。压卷为「卦爻呈象并飞伏神卦身定例」：八宫 64 卦逐卦给卦宫、缺爻、世应、六亲干支、伏神、卦身，并逐卦注飞伏生克（飞来生伏、伏去生飞、飞来克伏、伏克飞神、伏神入墓、伏神绝于飞爻）。</p>
+    <p class="lst"><b>章节</b>　通玄赋、碎金赋（附注）、诸爻持世诀、世应生克空亡动静诀、卦身喜忌诀、飞伏生克吉凶歌、断易勿泥神煞、六爻安静诀、六爻乱动诀、忌神歌、原神歌、用神不上卦诀、用神空亡诀、用神发动诀、六亲发动诀、日辰诀、六亲变化歌、六兽歌断、日月建传符、八卦相配、六甲旬空起例、月破定例、卦爻呈象并飞伏神卦身定例。</p>
+  </div>
+
+  <div class="entry">
+    <h3>04 十八论 · 辟谬 <span class="meta">213 行 / 10,352 字符</span></h3>
+    <p>十八论是全书理论骨干，正文实存 14 论（缺 4 论，详见第 06 段）；篇首立用神分类定例、世应论用神、用神问答，次及原忌仇神、飞神、伏神、六兽、四生逐位、月破、旬空、反吟、绝处逢生、进退神、卦有验不验。辟谬 15 篇逐条驳张星元《易林补遗》、李文辉《增删卜易》、卜筮全书、天玄赋，兼辨天医星、本命、贵人禄马、互卦、六爻定例诸说；篇内夹 3 个占例（自己终身成败、父为女择婿、父为子择媳）。</p>
+    <p class="lst"><b>章节</b>　十八论 18 论（存 14 论）；辟谬 15 篇；占例 3 卦。</p>
+  </div>
+
+  <div class="entry">
+    <h3>05 黄金策总断千金赋直解 <span class="meta">1,143 行 / 25,353 字符</span></h3>
+    <p>王洪绪注刘诚意《黄金策》，卷首为总断千金赋直解（「动静阴阳，反复迁变」起），其后按占事分章：天时、年时、国朝、征战、身命、婚姻、产育、进人口、病症、病体、医药、鬼神、种作、蚕桑、六畜、求名、仕宦、求财、家宅、新增家宅搜精分别六爻断法、坟墓、求师、学馆、词讼、避乱、逃亡、失脱（附盗贼、捕盗、捉贼）、新增痘疹、出行、行人、舟船、娼家、船家宅章、何知章。体例为韵语正文加小字注，正文句末多作句读「?」。</p>
+    <p class="lst"><b>章节</b>　总断千金赋直解；正文标题 45 个、唯一 35 个（含总断），实有 34 章；其中求名、仕宦、求财、词讼、避乱、逃亡、出行、行人、舟船、娼家 10 章整章重出，妖孽赋、搜鬼论 2 章有目无文（详见第 06 段）。</p>
+  </div>
+
+  <div class="entry">
+    <h3>06 十八问答附占验 <span class="meta">1,306 行 / 37,013 字符</span></h3>
+    <p>十八问各以「答曰」起，问答后附占验。卦例格式高度统一：占事、卦名（本卦之变卦）、卦宫、空亡、缺爻，继以六兽世应六亲干支两栏表，末以「断曰」出结论与应期。十八问主题依次为：三传克用与贪生忘克、回头克、原神生用吉中凶、三合成局、反吟轻重、伏吟、旬空、月破、用神不现伏神、进退神、冲中逢合与合处逢冲、四生墓绝、六冲六合、三刑六害、独静独发、尽静尽发、用神多现、卜者诚心与断者精明亦有不验。</p>
+    <p class="lst"><b>章节</b>　第一问至第十八问；卦例 130 卦（逐问计数见第 05 段）。</p>
+  </div>
+</section>
+
+<section>
+  <div class="modhead"><span class="num">03</span><h2>形式化候选清单</h2></div>
+  <p class="lead">16 条候选中 14 条可纯 core Lean 化：规则皆为 60 甲子、12 支、8 卦、64 卦上的有限函数或有限关系，且书内自带逐项表作锚点。2 条（用神取法、应期规则）须先裁断模糊谓词。</p>
+  <div class="tw">
+    <table style="min-width:640px">
+      <thead>
+        <tr><th>候选</th><th>原文出处</th><th>规则形式</th><th>core Lean</th><th>算例锚点</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="k">六十甲子纳音</td><td>02 纳音歌</td><td>60 甲子 → 30 名＋五行；两套口诀</td><td>可</td><td>法一 5×12 分组；法二 30 句名目</td></tr>
+        <tr><td class="k">干支五行 · 地支藏干</td><td>02 五行属性表、地支论</td><td>5×14 属性表；12 支藏干</td><td>可</td><td>属性表 14 行</td></tr>
+        <tr><td class="k">六亲生克</td><td>02 六亲相生相克；04 论一</td><td>五行生克 → 六亲五值</td><td>可</td><td>六亲定义句＋用神分类表</td></tr>
+        <tr><td class="k">八卦 · 八宫所属</td><td>02 八卦象例、八宫所属</td><td>8 卦 → 宫、五行、象</td><td>可</td><td>八宫所属句</td></tr>
+        <tr><td class="k">以钱代蓍</td><td>02 以钱代蓍法</td><td>三钱 8 态 → 单拆重交 → 爻；自下装上</td><td>可</td><td>掷钱规则＋重变拆、交变单</td></tr>
+        <tr><td class="k">纳甲装卦</td><td>02 纳甲歌与纳甲表</td><td>8 卦内外 12 位干支</td><td>可</td><td>纳甲表 8×6</td></tr>
+        <tr><td class="k">安世应</td><td>02 安世应诀</td><td>64 卦 → 世应位（世六、游魂四、归魂三）</td><td>可</td><td>四句诀＋64 卦表世应列</td></tr>
+        <tr><td class="k">六兽起例</td><td>02 六兽歌、六兽起例</td><td>日干 5 组 → 六神序列</td><td>可</td><td>甲乙日例、丙丁日例</td></tr>
+        <tr><td class="k">安月卦身</td><td>02 安月卦身诀</td><td>世爻阴阳×世位 → 卦身支</td><td>可</td><td>诀＋64 卦表卦身列</td></tr>
+        <tr><td class="k">旬空 · 月破</td><td>03 六甲旬空起例、月破定例</td><td>日干支 → 空 2 支；月建 → 冲支</td><td>可</td><td>六旬表；十二月破</td></tr>
+        <tr><td class="k">三合 · 六冲 · 六合 · 刑害破</td><td>02 关系表、三合会局歌</td><td>12 支上有限关系</td><td>可</td><td>六合/六冲/六破/六穿/六刑表</td></tr>
+        <tr><td class="k">长生十二宫 · 禄马贵人</td><td>02 长生掌诀、禄马羊刃歌、贵人歌诀</td><td>五行 → 12 位；干 → 禄；支 → 马；干 → 贵人</td><td>可（长生句有缺字，用 04 论八补）</td><td>四生逐位论</td></tr>
+        <tr><td class="k">反吟</td><td>04 反吟卦定例第十一</td><td>8 卦 4 对；12 支 6 对</td><td>可</td><td>乾巽、坎离、艮坤、震兑</td></tr>
+        <tr><td class="k">进退神</td><td>04 变出进退神论第十七</td><td>12 支 → 变支（8 进 8 退）</td><td>可</td><td>亥→子、丑→辰、戌→丑</td></tr>
+        <tr><td class="k">用神取法</td><td>04 论一、论二、论三</td><td>占事 → 六亲类（表驱动）</td><td>半可（分类边界需裁断）</td><td>五类所主清单</td></tr>
+        <tr><td class="k">应期规则</td><td>06 十八问答</td><td>病爻 → 应期（冲空、出空、填实、冲起、合待冲）</td><td>可子集化</td><td>七问风雷益、十七问风天小畜</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="tnote">「可」指规则可写成有限函数或枚举关系，可用 decide/rfl 级证明完成全表核验；「半可」「可子集化」指须先把旺相休囚、宜忌等谓词裁成有限判定，否则只能做表驱动映射。</p>
+</section>
+
+<section>
+  <div class="modhead"><span class="num">04</span><h2>十八论与辟谬</h2></div>
+  <p class="lead">十八论是全书唯一以理论序号立篇的部分：目录列 18 论，正文实存 14 论，第十二至第十五论连标题带正文全缺，而第十六论之后编号照旧，缺口正在中段。</p>
+  <div class="tw">
+    <table style="min-width:560px">
+      <thead>
+        <tr><th class="n">序</th><th>篇名</th><th>状态</th><th>要点</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="n">1</td><td class="k">用神分类定例</td><td>存</td><td>父母、官鬼、兄弟、妻财、子孙各列所主；以五类统万事</td></tr>
+        <tr><td class="n">2</td><td class="k">世应论用神</td><td>存</td><td>世为己、应作他人；自占以世，占人以应；造坟世为穴场、应为对案</td></tr>
+        <tr><td class="n">3</td><td class="k">用神问答</td><td>存</td><td>仆占主、主占仆、兄弟之妻、夫之兄弟、顺风逆风之辨</td></tr>
+        <tr><td class="n">4</td><td class="k">原忌仇神论</td><td>存</td><td>生用为原、克用为忌、克原扶忌为仇；贪生忘克则根蒂深固</td></tr>
+        <tr><td class="n">5</td><td class="k">飞神正论</td><td>存</td><td>飞神有六：伏上之飞、六兽五类、他宫赘入、内静外兴、外静内兴、内外皆兴</td></tr>
+        <tr><td class="n">6</td><td class="k">伏神正传</td><td>存</td><td>八纯卦六亲备全，本宫七卦缺者以首卦为伏；空要值日、破要填合、伏待出露</td></tr>
+        <tr><td class="n">7</td><td class="k">六兽评论</td><td>存</td><td>青龙喜、白虎凶、朱雀口舌、勾陈田土、螣蛇虚惊、玄武盗贼；莫将六兽推尊</td></tr>
+        <tr><td class="n">8</td><td class="k">四生逐位论</td><td>存（误标「第六」）</td><td>火生寅、金生巳、水土生申、木生亥；火库戌绝亥，金库丑绝寅，水土库辰绝巳，木库未绝申</td></tr>
+        <tr><td class="n">9</td><td class="k">月破论</td><td>存</td><td>月破动者能生克他爻，出月不破、值日不破、逢合填实；休囚静而受克为真破</td></tr>
+        <tr><td class="n">10</td><td class="k">旬空论</td><td>存</td><td>旺相旬空、休囚发动者到底有用；休囚安静受克者为真空</td></tr>
+        <tr><td class="n">11</td><td class="k">反吟卦定例</td><td>存</td><td>卦之反吟四对（乾巽、坎离、艮坤、震兑）；爻之反吟惟坤变巽、巽变坤</td></tr>
+        <tr><td class="n">12</td><td class="k">伏吟卦定例</td><td>缺</td><td>目录有目，正文无题无文；其义散见 06 第六问</td></tr>
+        <tr><td class="n">13</td><td class="k">旺相休囚论</td><td>缺</td><td>目录有目，正文无题无文</td></tr>
+        <tr><td class="n">14</td><td class="k">合中带克论</td><td>缺</td><td>目录有目，正文无题无文</td></tr>
+        <tr><td class="n">15</td><td class="k">合处逢冲·冲中逢合论</td><td>缺</td><td>目录有目，正文无题无文；其义散见 06 第十一问</td></tr>
+        <tr><td class="n">16</td><td class="k">绝处逢生克处逢生论</td><td>存</td><td>金绝寅、木绝申、水土绝巳、火绝亥；卦中有生爻动则绝处逢生</td></tr>
+        <tr><td class="n">17</td><td class="k">变出进退神论</td><td>存</td><td>进神八组（亥→子、丑→辰、寅→卯、辰→未、巳→午、未→戌、申→酉、戌→丑），退神反之</td></tr>
+        <tr><td class="n">18</td><td class="k">卦有验不验论</td><td>存</td><td>致诚感格、斋戒祝告、一事一占，方以用原忌仇与动静生克推之</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p class="lbl">辟谬十五篇</p>
+  <div class="tw">
+    <table style="min-width:560px">
+      <thead>
+        <tr><th>篇名</th><th>所驳</th><th>要点</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="k">辟增删卜易之谬</td><td>李文辉《增删卜易》</td><td>斥其「用神持世断吉、忌神持世断凶」之法，讥为不必看生克制化</td></tr>
+        <tr><td class="k">辟易林补遗伏神之谬</td><td>张星元《易林补遗》</td><td>斥「阳伏阴、阴伏阳」「爻爻有伏」；以地雷复、天山遁、火天大有为例正其取伏之法</td></tr>
+        <tr><td class="k">辟易林补遗胎养衰病之谬</td><td>张星元</td><td>十二位中所重者惟长生、墓、绝，余七位各有合冲生克扶拱进退</td></tr>
+        <tr><td class="k">辟卜筮全书世身之谬</td><td>《卜筮全书》</td><td>斥「子午持世身居初」等世身定位，谓世凶身吉将无所适从</td></tr>
+        <tr><td class="k">辨天医星之谬</td><td>术家</td><td>延医以应爻为医、子孙为药，不当查天医星有无</td></tr>
+        <tr><td class="k">辟妄论本命之谬</td><td>术家</td><td>占病当推用神，不当以病人本命上卦不上卦定生死</td></tr>
+        <tr><td class="k">辟卜筮全书神煞之谬</td><td>《卜筮全书》</td><td>自京房神煞一路，种种星煞难以枚举，不执五行生克者皆非</td></tr>
+        <tr><td class="k">辨贵人禄马之谬</td><td>术家</td><td>贵人禄马临原神、用神方可言吉，不可概以贵人爻为官、禄爻为俸</td></tr>
+        <tr><td class="k">辨易林补遗应为他人之谬</td><td>张星元</td><td>斥代占概以应爻为用；父友、子友须分别称呼取用</td></tr>
+        <tr><td class="k">辟易林补遗月破旬空之谬</td><td>张星元</td><td>斥「月破无可解」与「全空、半空」之说，问半空是否病人死一半</td></tr>
+        <tr><td class="k">辨互卦</td><td>术家</td><td>以天地否为例拆互卦，谓互体之说无验</td></tr>
+        <tr><td class="k">辟易林补遗终身大小限之谬</td><td>张星元</td><td>斥初爻起五年为大限、一年为小限；附自占终身一卦为证</td></tr>
+        <tr><td class="k">辟易林补遗家宅之谬</td><td>张星元</td><td>斥以卦分旺相死没（立春后艮旺震相等）断家宅</td></tr>
+        <tr><td class="k">辟易林补遗婚姻嫁娶之谬</td><td>张星元</td><td>斥「内卦为夫、外卦为妇」；附父为女择婿、父为子择媳二卦</td></tr>
+        <tr><td class="k">辨六爻诸占之谬</td><td>《天玄赋》</td><td>斥以六爻定诸占（五爻为天子、二爻为宅、五六爻为坟等），惟三者稍近乎理</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <div class="modhead"><span class="num">05</span><h2>占验卦例统计</h2></div>
+  <p class="lead">十八问答实存卦例 130 卦，目录标注 136 卦：第二问目录 16、实存 11，第七问目录 14、实存 13，余十六问逐一相合。另辟谬篇夹 3 卦，全书卦例共 133 卦。</p>
+  <div class="tw">
+    <table style="min-width:480px">
+      <thead>
+        <tr><th>问</th><th>主题</th><th class="n">目录</th><th class="n">实存</th><th class="n">静</th><th class="n">变</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="k">一</td><td>三传克用 · 贪生忘克</td><td class="n">5</td><td class="n">5</td><td class="n">2</td><td class="n">3</td></tr>
+        <tr><td class="k">二</td><td>回头克</td><td class="n">16</td><td class="n">11</td><td class="n">0</td><td class="n">11</td></tr>
+        <tr><td class="k">三</td><td>原神生用 · 吉中凶</td><td class="n">4</td><td class="n">4</td><td class="n">0</td><td class="n">4</td></tr>
+        <tr><td class="k">四</td><td>三合成局</td><td class="n">12</td><td class="n">12</td><td class="n">0</td><td class="n">12</td></tr>
+        <tr><td class="k">五</td><td>反吟轻重</td><td class="n">5</td><td class="n">5</td><td class="n">0</td><td class="n">5</td></tr>
+        <tr><td class="k">六</td><td>伏吟轻重</td><td class="n">4</td><td class="n">4</td><td class="n">0</td><td class="n">4</td></tr>
+        <tr><td class="k">七</td><td>旬空</td><td class="n">14</td><td class="n">13</td><td class="n">9</td><td class="n">4</td></tr>
+        <tr><td class="k">八</td><td>月破</td><td class="n">7</td><td class="n">7</td><td class="n">2</td><td class="n">5</td></tr>
+        <tr><td class="k">九</td><td>用神不现 · 伏神</td><td class="n">6</td><td class="n">6</td><td class="n">6</td><td class="n">0</td></tr>
+        <tr><td class="k">十</td><td>进退神</td><td class="n">5</td><td class="n">5</td><td class="n">0</td><td class="n">5</td></tr>
+        <tr><td class="k">十一</td><td>冲中逢合 · 合处逢冲</td><td class="n">8</td><td class="n">8</td><td class="n">5</td><td class="n">3</td></tr>
+        <tr><td class="k">十二</td><td>四生墓绝</td><td class="n">13</td><td class="n">13</td><td class="n">2</td><td class="n">11</td></tr>
+        <tr><td class="k">十三</td><td>六冲六合</td><td class="n">11</td><td class="n">11</td><td class="n">4</td><td class="n">7</td></tr>
+        <tr><td class="k">十四</td><td>三刑六害</td><td class="n">4</td><td class="n">4</td><td class="n">0</td><td class="n">4</td></tr>
+        <tr><td class="k">十五</td><td>独静独发</td><td class="n">7</td><td class="n">7</td><td class="n">1</td><td class="n">6</td></tr>
+        <tr><td class="k">十六</td><td>尽静尽发</td><td class="n">4</td><td class="n">4</td><td class="n">2</td><td class="n">2</td></tr>
+        <tr><td class="k">十七</td><td>用神多现</td><td class="n">5</td><td class="n">5</td><td class="n">1</td><td class="n">4</td></tr>
+        <tr><td class="k">十八</td><td>诚心与不验</td><td class="n">6</td><td class="n">6</td><td class="n">2</td><td class="n">4</td></tr>
+        <tr class="tot"><td>合计</td><td>—</td><td class="n">136</td><td class="n">130</td><td class="n">36</td><td class="n">94</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="tnote">静＝无变卦的静卦，变＝带「之」的变卦；卦例按「占事」行计，第五问末有一栏空行不算。第四、十二、十五问以变卦为主（12/12、11/13、6/7），与其所论回头克、三合、独发皆需动爻相应。</p>
+
+  <p class="lbl">卦宫分布（130 卦）</p>
+  <div class="bars">
+    <div class="bar"><div class="brow"><span class="bl">乾金</span><span class="bv">21</span></div><div class="track"><i class="i-mid" style="width:100%"></i></div></div>
+    <div class="bar"><div class="brow"><span class="bl">离火</span><span class="bv">19</span></div><div class="track"><i class="i-mid" style="width:90.5%"></i></div></div>
+    <div class="bar"><div class="brow"><span class="bl">坤土</span><span class="bv">18</span></div><div class="track"><i class="i-mid" style="width:85.7%"></i></div></div>
+    <div class="bar"><div class="brow"><span class="bl">巽木</span><span class="bv">18</span></div><div class="track"><i class="i-mid" style="width:85.7%"></i></div></div>
+    <div class="bar"><div class="brow"><span class="bl">坎水</span><span class="bv">15</span></div><div class="track"><i class="i-mid" style="width:71.4%"></i></div></div>
+    <div class="bar"><div class="brow"><span class="bl">兑金</span><span class="bv">15</span></div><div class="track"><i class="i-mid" style="width:71.4%"></i></div></div>
+    <div class="bar"><div class="brow"><span class="bl">震木</span><span class="bv">12</span></div><div class="track"><i class="i-mid" style="width:57.1%"></i></div></div>
+    <div class="bar"><div class="brow"><span class="bl">艮土</span><span class="bv">12</span></div><div class="track"><i class="i-mid" style="width:57.1%"></i></div></div>
+  </div>
+
+  <p class="lbl">旬空分布（130 卦）</p>
+  <div class="bars">
+    <div class="bar"><div class="brow"><span class="bl">子丑</span><span class="bv">29</span></div><div class="track"><i class="i-rule" style="width:100%"></i></div></div>
+    <div class="bar"><div class="brow"><span class="bl">辰巳</span><span class="bv">26</span></div><div class="track"><i class="i-rule" style="width:89.7%"></i></div></div>
+    <div class="bar"><div class="brow"><span class="bl">戌亥</span><span class="bv">24</span></div><div class="track"><i class="i-rule" style="width:82.8%"></i></div></div>
+    <div class="bar"><div class="brow"><span class="bl">寅卯</span><span class="bv">21</span></div><div class="track"><i class="i-rule" style="width:72.4%"></i></div></div>
+    <div class="bar"><div class="brow"><span class="bl">午未</span><span class="bv">16</span></div><div class="track"><i class="i-rule" style="width:55.2%"></i></div></div>
+    <div class="bar"><div class="brow"><span class="bl">申酉</span><span class="bv">11</span></div><div class="track"><i class="i-rule" style="width:37.9%"></i></div></div>
+    <div class="bar"><div class="brow"><span class="bl">未标</span><span class="bv">3</span></div><div class="track"><i class="i-mid" style="width:10.3%"></i></div></div>
+  </div>
+
+  <p class="lbl">可作 Lean 算例锚点的卦例（6 例）</p>
+  <ul class="items">
+    <li><span class="tag t-good">用神·日辰</span><b>一问 · 占弟病业已临危</b>　水火既济之泽火革，坎水宫，空亡辰巳，缺财。断：亥水兄弟为用，辰月克之、申日生之，又得申金动爻生之，临危有救，本日酉时得名医救活，亥日痊愈。锚点：用神值日而愈，可验「日辰生用」与「动爻生用」两条。</li>
+    <li><span class="tag t-good">回头克</span><b>二问 · 占家宅人口平安否</b>　水天需之乾为天，坤土宫，空亡子丑，缺父。断：申金子孙持世化午火回头克，子水财化戌土回头克，午月火旺，一家数口回禄俱死。锚点：动爻变出克本爻，与二问答语「土动变木、金动变火」逐条对应。</li>
+    <li><span class="tag t-good">旬空冲起</span><b>七问 · 占求财</b>　风雷益，巽木宫，空亡辰巳，缺官。断：辰土财爻持世，值旬空，戌日冲之，谓之冲空则起，本日果验。锚点：旬空爻逢日冲即起，是最干净的一条应期函数。</li>
+    <li><span class="tag t-good">伏神</span><b>九问 · 占逃仆</b>　水山蹇，兑金宫，空亡子丑，缺财。断：取兑卦二爻卯木伏于本卦二爻午火之下，伏去生飞为泄气；申金持世克卯，甲子日拿获，应子日冲克午火飞神、生起卯木伏神。锚点：伏神起例＋冲飞生伏。</li>
+    <li><span class="tag t-good">进退神</span><b>十问 · 占乡试</b>　雷风恒之泽风大过，震木宫，空亡辰巳。断：酉金官星持世，日冲暗动，九五爻官化进神（申→酉）拱扶，果登乡榜，次岁辰年联捷，应「冲而逢合」。锚点：进神组与冲合应期同现一卦。</li>
+    <li><span class="tag t-good">用神多现</span><b>十七问 · 占求财</b>　风天小畜，巽木宫，空亡辰巳。断：未土月建为用，辰土旬空，舍其不空而用空，断月内辰日得财，果甲辰日巳时到手。锚点：用神多现时的取舍规则（用空、用破）。</li>
+  </ul>
+</section>
+
+<section>
+  <div class="modhead"><span class="num">06</span><h2>疑点初稿</h2></div>
+  <p class="lead">共 18 条，按缺文、重出、标题错乱、讹字、异手痕迹、师承分层六类。均已回原文核对行号，可逐条复查。</p>
+
+  <p class="lbl">甲 · 缺文（3 条）</p>
+  <ol class="items">
+    <li><span class="tag t-warn">缺论</span>十八论缺第十二至第十五论：目录列「伏吟卦定例第十二、旺相休囚论第十三、合中带克论第十四、合处逢冲冲中逢合论第十五」，正文第十一论之后直接接第十六论，四论标题与正文全无。其义只能从 06 第六问（伏吟）、第十一问（冲合）与 02 诸歌诀回补。</li>
+    <li><span class="tag t-warn">缺章</span>黄金策缺「妖孽赋」「搜鬼论」两章：目录有此二目，正文 45 个标题中无，全板块检索亦无这两个词，属有目无文。</li>
+    <li><span class="tag t-warn">缺字</span>02 长生掌诀注文「木长生在亥从亥上起，余可类推，金长生..，火长生...」，两处缺字；同书 04 四生逐位论作「火生于寅、金生于巳、水土生于申、木生于亥」，可补其义。</li>
+  </ol>
+
+  <p class="lbl">乙 · 重出（1 条）</p>
+  <ol class="items" style="counter-reset: it 3">
+    <li><span class="tag t-warn">重出</span>黄金策 10 章整章重出：求名（462/462 字）、仕宦（384/387）、求财（584/585）、词讼（540/540）、避乱（720/721）、逃亡（471/471）、出行（452/452）、行人（428/428）、舟船（112/112）、娼家（268/267），两见文字几乎逐字相同。重出块为 775–842 行重复 462–534 行、906–986 行重复 696–774 行、1044–1105 行重复 843–905 行；45 个标题中 35 个唯一，正文实有 34 章。此为全书最大体例异常，直接影响「目录 36 章」与正文的对账。</li>
+  </ol>
+
+  <p class="lbl">丙 · 标题与编号错乱（2 条）</p>
+  <ol class="items" style="counter-reset: it 4">
+    <li><span class="tag t-acc">错号</span>十八论编号错：四生逐位论标「第六」（目录作第八）；其后月破第九、旬空第十、反吟第十一编号正常，缺四论后绝处逢生直接标第十六，故正文编号序列为 1–11、16–18，中段留缺口。</li>
+    <li><span class="tag t-acc">目录误</span>目录十八问：「第二问 生用神者为原神」应为第三问（正文作「用神问答第三」），目录因此出现两个「第二问」；凡例二「追退神」当为「进退神」；目录「神用空亡诀」当为「用神空亡诀」（03 正文标题即作「用神空亡诀」）；目录「八宫诸物」「八卦诸身」二目，正文两处均作「八宫诸身」（前为生肖、后为身体），后一处当从目录作「八卦诸身」。</li>
+  </ol>
+
+  <p class="lbl">丁 · 讹字与异文（5 条）</p>
+  <ol class="items" style="counter-reset: it 6">
+    <li><span class="tag t-mid">讹字</span>02 纳音歌「丙子没谷田」，同句注「子丑午未（水），寅卯申酉（火），辰巳戌亥（土）」，与法二「丙子丁丑涧下水」对照，当为「丙丁没谷田」；且五行序列与前后四句（金水火、火土木、土木金）应作「水，火，土」。</li>
+    <li><span class="tag t-mid">讹字</span>卦名讹：03 卦表巽宫首卦作「巽为木」（当为巽为风）、「泽地箤」（萃）；02 装卦表「天风垢」（姤）、「风天少畜」（小畜）。另全书以「干」代「乾」、以「逄」代「逢」，为通例，不计错。</li>
+    <li><span class="tag t-mid">讹字</span>03 卷末飞伏例证「以干卦二爻为水伏遁卦二爻午火之下」：乾卦二爻为甲寅木（妻财），「为水」当为「寅木」之讹；同段「不必看寅木矣」正作寅木。</li>
+    <li><span class="tag t-mid">异文</span>04 辟谬中「张星元」与「张果元」混见，同指《易林补遗》作者，当以「张星元」为正。</li>
+    <li><span class="tag t-mid">异文</span>目录「新增痘症」，05 正文标题作「新增痘疹」；目录「辟易林补遗养衰病之谬」，正文作「胎养衰病之谬」。</li>
+  </ol>
+
+  <p class="lbl">戊 · 异手与整理痕迹（4 条）</p>
+  <ol class="items" style="counter-reset: it 11">
+    <li><span class="tag t-mid">按语</span>「（鹰：…）」批注 3 处：03 卷末飞伏例证后、04 原忌仇神论、04 伏神正传，均为后人按语，非王洪绪本文。</li>
+    <li><span class="tag t-mid">今语</span>02 六兽象义表（六神×六亲，30 格）用近现代语汇：「占申请为官方或海关等」「娱乐界」「新潮女友」「带偏门」，与全书文言语体不合，当为近人增补。</li>
+    <li><span class="tag t-mid">夹注</span>06 第十三问「占文书何日到」断语后夹「（应是己亥日？）」，为读者疑问夹注，混入正文。</li>
+    <li><span class="tag t-mid">校补</span>04 有括注补字：飞神正论「一卦中（内）上、下、两爻一类」，绝处逢生「大凡逄生（则）寒谷逄春，克处逄生（则）凶后见吉」，属校补符号。</li>
+  </ol>
+
+  <p class="lbl">己 · 师承与层累（3 条）</p>
+  <ol class="items" style="counter-reset: it 15">
+    <li><span class="tag t-acc">分层</span>凡例五自陈十三、十四卷十八问「皆吾师所授及余所占验」：十八问答为师授＋自验双层；十八论为自定纲领；黄金策为注刘诚意并订正姚际隆；辟谬为自著，驳张星元、李文辉、《卜筮全书》、《天玄赋》。四类文字的作者身份不同，宜分开看待。</li>
+    <li><span class="tag t-acc">层累</span>02 以「歌诀＋表格」混排：纳音、五行属性、地支藏干、刑冲合害、六兽起例、六兽象义、64 卦装卦表均以表格出现，与七言歌诀并列，表格体例当为后起整理层。</li>
+    <li><span class="tag t-acc">引书</span>全书引书层次清楚：刘诚意《黄金策》→ 姚际隆注 → 王洪绪订正；被驳者为张星元《易林补遗》、李文辉《增删卜易》、《卜筮全书》、《天玄赋》、《易隐》《易冒》；口传来源为新安杨广含。</li>
+  </ol>
+</section>
+
+<section>
+  <div class="modhead"><span class="num">07</span><h2>crux 候选</h2></div>
+  <p class="lead">四条主选加一条备选，按「可机器验证的确定性」排序：越靠前，锚点越硬、争议越小。</p>
+  <ol class="items">
+    <li><b>纳甲装卦＋世应＋六亲＋卦身：64 卦全表可由算法重建。</b>02 装卦表与 03 卦爻呈象表各自给 64 卦的宫、世应、六亲、干支、伏神、卦身，两表互为独立锚点；规则全是有限函数（八宫生成、纳甲表、五行生克、世应诀、卦身诀）。可证「生成算法＝抄表」，工作量约 64×6 格，是全书最硬的一条。</li>
+    <li><b>六十甲子纳音：两套口诀互证。</b>法一为 5×12 分组韵语，法二为 30 句名目，两法互不依赖；60 项有限表可逐项核验「两法一致」。这是全书唯一「数表＋韵文」双锚点，适合做首个落地模块。</li>
+    <li><b>关系层：旬空、月破、三合、六冲、六合、三刑、六害、六破、进退神、反吟。</b>全部是 12 支或 8 卦上的有限关系，书内关系表齐备；130 卦例中「日辰→旬空」可直接取锚（如风雷益辰巳空、风天小畜辰巳空）。</li>
+    <li><b>十八问答 130 卦例的判定链子集。</b>卦例格式高度统一（占事/卦名/卦宫/空亡/缺爻/六神世应/断曰），可抽 6–8 例做端到端断言：用神 → 原神 → 忌神 → 生克 → 应期。风险在「旺相休囚」「宜忌」等谓词未形式化，须先裁子集，否则会退化成表驱动。</li>
+    <li><span class="tag t-mid">备选</span><b>黄金策结构对账（非 Lean）。</b>45 标题 / 35 唯一 / 10 章重出 / 2 章有目无文，可做数据一致性检查，但属文本结构核对，不构成 Lean 定理。</li>
+  </ol>
+
+  <div class="foot">
+    <p>统计口径：以按板块切分的电子全文为准（7 个文件、3,668 行）；字符含标点与拉丁、数字，不含换行；汉字只计 CJK 基本区；卦例以「占事」行计，两栏并列者计两卦；旬空、卦宫取自各卦例表头。</p>
+    <p>来源：凡例、目录、正文七板块全文；行号引用按切分文件计。凡目录与正文不合者已在第 06 段列明，未作改动。</p>
+    <p>不确定项：02 装卦表与 03 卦表内部分单元格在录文中存在错位，未逐格复核；十八论缺失四论的原文来源不明；「（鹰：…）」批注者身份未考。</p>
+  </div>
+</section>
+
+</div>
+</body>
+</html>

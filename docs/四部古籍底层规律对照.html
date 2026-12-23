@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>四部古籍底层规律对照</title>
+<style>
+:root{
+  --bg:#F4F5F2;
+  --soft:#E7EAE3;
+  --ink:#1E2420;
+  --ink-soft:#5E6660;
+  --line:#D2D8CF;
+  --accent:#2F5D50;
+  --accent-2:#A8552B;
+  --warn:#A8552B;
+  --good:#2F5D50;
+}
+*{box-sizing:border-box;}
+html{background-color:var(--bg);}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+  font-size:16px;line-height:1.75;-webkit-font-smoothing:antialiased;
+}
+.page{max-width:720px;margin:0 auto;padding:26px 22px 56px;}
+.kicker{font-size:13px;letter-spacing:.12em;color:var(--accent);margin:0 0 6px;font-weight:400;}
+h1{font-family:"Songti SC","STSong","SimSun",serif;font-size:32px;line-height:1.25;margin:0 0 20px;font-weight:700;}
+figure{margin:0 0 6px;}
+figure svg{display:block;width:100%;height:auto;}
+figcaption{font-size:15px;line-height:1.7;margin:10px 0 0;}
+figcaption .cap-src{display:block;font-size:13px;color:var(--ink-soft);margin-top:4px;}
+section{margin-top:40px;}
+.sec-head{display:flex;align-items:baseline;gap:12px;margin:0 0 12px;}
+.sec-num{font-size:19px;color:var(--accent);font-weight:400;border-bottom:1px solid var(--accent);padding-bottom:1px;line-height:1.2;}
+h2{font-size:22px;line-height:1.35;margin:0;font-weight:700;}
+p{margin:0 0 12px;}
+ul{margin:0 0 12px;padding:0;list-style:none;}
+ul.dot{padding-left:1.2em;list-style:disc;}
+ul.dot li{margin:0 0 6px;}
+.entries li{
+  padding:8px 0;border-bottom:1px solid var(--line);
+  display:flex;gap:10px;align-items:baseline;
+}
+.entries li:first-child{border-top:1px solid var(--line);}
+.bk{flex:0 0 4.4em;font-weight:700;color:var(--ink);}
+.tx{flex:1;min-width:0;}
+.takeaway{
+  background:var(--soft);border-radius:6px;padding:10px 14px;margin:10px 0 0;
+  font-size:16px;line-height:1.7;
+}
+.takeaway b{color:var(--accent);}
+.tbl-wrap{overflow-x:auto;margin:8px 0 6px;}
+table{border-collapse:collapse;width:100%;min-width:300px;font-size:15px;}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;}
+th{background:var(--soft);font-weight:700;}
+.note{font-size:13px;color:var(--ink-soft);margin:6px 0 0;}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:8px 0 4px;}
+.pair .cell{background:var(--soft);border-radius:6px;padding:12px 14px;}
+.pair .cell .h{font-weight:700;color:var(--accent);display:block;margin-bottom:2px;}
+.pair .cell.alt .h{color:var(--accent-2);}
+.pair .cell .s{font-size:14px;color:var(--ink-soft);}
+.foot{margin-top:32px;font-size:13px;color:var(--ink-soft);line-height:1.8;}
+@media (max-width:420px){
+  .page{padding:22px 20px 48px;}
+  h1{font-size:28px;}
+  h2{font-size:20px;}
+  .pair{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body data-visualization-style="knowledge-technology">
+<!--
+本页规范
+1. 页面任务=跨书对照：周易、奇门枢要、太乙金镜式经、卜筮正宗四部已形式化的古籍，找出共同的底层规律并对照差异。
+2. 阅读问题=读者读完能否说出四部书共用的几条骨架（模循环、对合、起例、顺逆、查表装填）、各自变体，以及它们真正分岔在哪里。
+3. 视觉风格=冷灰绿纸底的对照笔记，墨色为主，深绿作编号与箭头、赭红作分岔与次级标注，像一张四栏校勘对照表。
+4. 视觉锚点=开场汇聚示意：四部书 → 共同骨架 → 两处分岔。
+5. 配色推演=材料为校勘用的冷色纸面与铅笔线，大底取冷纸浅色 #F4F5F2，浅托 #E7EAE3，墨 #1E2420，次墨 #5E6660，线 #D2D8CF；强调色深绿 #2F5D50 用于编号与箭头，辅色赭红 #A8552B 用于分岔一侧与提醒；自拟，非品牌套复刻。
+6. 本页版式=首屏汇聚示意 + 编号模块（01–05 每条规律一段）+ 细线词条（四书各一条）+ 浅底小结块 + 三列对照表 + 分岔对读块 + 页末限制句。
+7. 栏目标=四书对照
+8. 开场媒介=关系示意（SVG）：四部书汇聚到共同骨架再分岔；SVG 失败时正文 01–05 仍完整可读。
+9. 图下主张=四部书共用同一副骨架，差别只在输入源和盘层数。
+10. 本页附属=页末限制与来源句；无真图（主题为抽象结构对照，无实物需辨）。
+11. 首屏冒险=汇聚示意的结构密度。
+12. 示意角色=开场 SVG 证明「四书 → 同一骨架 → 两处分岔」的归属关系；05 段表格证明各书周期数同为小整数。
+-->
+<div class="page">
+
+  <p class="kicker">四书对照</p>
+  <h1>四部书，一副骨架：底层规律对照</h1>
+
+  <figure>
+    <svg viewBox="0 0 340 212" role="img" aria-label="四部书汇聚到共同骨架再分出随机起卦与按时起局两路">
+      <defs>
+        <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="#2F5D50"/>
+        </marker>
+      </defs>
+      <g font-family="PingFang SC, Microsoft YaHei, sans-serif">
+        <!-- four books -->
+        <rect x="2" y="2" width="80" height="32" rx="5" fill="#E7EAE3" stroke="#D2D8CF"/>
+        <text x="42" y="23" font-size="12.5" fill="#1E2420" text-anchor="middle">周易</text>
+        <rect x="88" y="2" width="80" height="32" rx="5" fill="#E7EAE3" stroke="#D2D8CF"/>
+        <text x="128" y="23" font-size="12.5" fill="#1E2420" text-anchor="middle">奇门枢要</text>
+        <rect x="174" y="2" width="80" height="32" rx="5" fill="#E7EAE3" stroke="#D2D8CF"/>
+        <text x="214" y="23" font-size="12.5" fill="#1E2420" text-anchor="middle">太乙金镜</text>
+        <rect x="260" y="2" width="80" height="32" rx="5" fill="#E7EAE3" stroke="#D2D8CF"/>
+        <text x="300" y="23" font-size="12.5" fill="#1E2420" text-anchor="middle">卜筮正宗</text>
+        <!-- converge -->
+        <line x1="42" y1="34" x2="78" y2="70" stroke="#2F5D50" stroke-width="1.2" opacity="0.55"/>
+        <line x1="128" y1="34" x2="118" y2="70" stroke="#2F5D50" stroke-width="1.2" opacity="0.55"/>
+        <line x1="214" y1="34" x2="222" y2="70" stroke="#2F5D50" stroke-width="1.2" opacity="0.55"/>
+        <line x1="300" y1="34" x2="262" y2="70" stroke="#2F5D50" stroke-width="1.2" opacity="0.55"/>
+        <!-- skeleton bar -->
+        <rect x="2" y="70" width="336" height="38" rx="6" fill="#E7EAE3" stroke="#D2D8CF"/>
+        <text x="170" y="94" font-size="13" font-weight="700" fill="#1E2420" text-anchor="middle">共同骨架：模循环 · 对合 · 起例 · 查表</text>
+        <!-- down arrow -->
+        <line x1="170" y1="108" x2="170" y2="128" stroke="#2F5D50" stroke-width="1.6" marker-end="url(#ar)"/>
+        <!-- split -->
+        <text x="4" y="150" font-size="13" font-weight="700" fill="#2F5D50">随机起卦</text>
+        <text x="4" y="170" font-size="12.5" fill="#5E6660">周易 · 卜筮正宗</text>
+        <text x="180" y="150" font-size="13" font-weight="700" fill="#A8552B">按时起局</text>
+        <text x="180" y="170" font-size="12.5" fill="#5E6660">奇门枢要 · 太乙金镜</text>
+        <text x="4" y="198" font-size="12.5" fill="#1E2420">盘层：周易 1 · 卜筮 3 · 奇门 4 · 太乙 2 环</text>
+      </g>
+    </svg>
+    <figcaption>四部书共用同一副骨架，差别只在输入源和盘层数。<span class="cap-src">上排为四部已形式化的古籍；中间为归纳出的共同结构；下排为两处分岔。</span></figcaption>
+  </figure>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">01</span><h2>规律一：一切从「模 n」转出来</h2></div>
+    <p>四部书里所有会动的数，都是小整数取模：宫位模 9、地支模 12、爻位模 6、五行模 5。</p>
+    <ul class="entries">
+      <li><span class="bk">周易</span><span class="tx">一卦是六位串（自下而上），六十四卦就是 6 位的全空间；大衍三变的四类概率是 3/16、7/16、5/16、1/16；洛书九宫由算术唯一确定，中心被钉在 5。</span></li>
+      <li><span class="bk">奇门</span><span class="tx">九宫回卷：阳遁中元 = 上元 + 6、下元 = 上元 + 3，阴遁正好反过来；七十二局每局恰出现 8 次，每节气三局模 3 同余；拆补一节 15 日、三元各 5 日、不置闰。</span></li>
+      <li><span class="bk">太乙</span><span class="tx">积年取模于周法，宫行模 9 且跳过中五；十精十目的轨道是模 9 的等差（+1、+2、+4），五行只游奇宫；周期 360、72、18、12。</span></li>
+      <li><span class="bk">卜筮</span><span class="tx">十二支模 12：六冲就是 +6，三合是按序号模 4 的四组三元组；五行是 5-循环，克等于生走两步；旬空每支十年空一次。</span></li>
+    </ul>
+    <div class="tbl-wrap">
+      <table>
+        <tr><th>书</th><th>关键周期</th><th>已核的硬锚</th></tr>
+        <tr><td>周易</td><td>6 位 · 64 卦</td><td>综有 8 个不动点；错与综成四元群</td></tr>
+        <tr><td>奇门枢要</td><td>9 宫 · 12 时辰 · 72 局</td><td>七十二局每局恰 8 次；一旬六十时辰不重复</td></tr>
+        <tr><td>太乙金镜式经</td><td>9 宫 · 18 槽 · 360 · 456/288</td><td>百六五点间隔恰 288；十精轨道全中</td></tr>
+        <tr><td>卜筮正宗</td><td>5 行 · 12 支 · 64 卦</td><td>六亲 380/384；变卦 4096 对全合</td></tr>
+      </table>
+    </div>
+    <div class="takeaway"><b>共同点</b>：周期数清一色 5、6、8、9、12、18、60、72、360，没有一个是「玄数」；所谓神秘常数，多半是这几个小整数的算术后果。</div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">02</span><h2>规律二：冲是半周，合是镜像</h2></div>
+    <p>四部书里的「关系」大半不是一张张记下来的表，而是同一个对合（做两次回到原位）或对偶（两边一一对应）的不同写法。</p>
+    <ul class="entries">
+      <li><span class="bk">周易</span><span class="tx">综（上下倒读）是对合，8 个不动点（乾坤颐大过坎离中孚小过），其余 56 个两两配对；错（阴阳全反）无不动点，且与综可交换，一起生成一个四元群作用，64 = 4×2 + 12×4。</span></li>
+      <li><span class="bk">奇门</span><span class="tx">六冲 z→z+6、六合 z→1−z，都是无不动点的对合且彼此交换——冲合生成四元群作用于十二支，三条轨道各四支；阴遁地盘 = 阳遁地盘关于局宫的镜像。</span></li>
+      <li><span class="bk">太乙</span><span class="tx">望行人每一方的「来数」恰好是对宫的「不来数」（四组全合）；卷八地支分野序与宿组序是模 12 的反向对偶；出军祝文祭方 = 本位逆时针一格。</span></li>
+      <li><span class="bk">卜筮</span><span class="tx">六冲、六合、六害、六破全是对合；卦反吟是后天方位四对冲卦的 32 对，无不动点；世应恒差三；伏吟是「支同」，按纳甲推 18 对而书列 14 对。</span></li>
+    </ul>
+    <div class="takeaway"><b>共同点</b>：神煞、反吟、冲合这类「关系」，都是同一个对合/对偶换了个名字；所以书里一旦数字对不上，错处必然落在配对表上。</div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">03</span><h2>规律三：每部书都得先钉一个起点</h2></div>
+    <p>四部书都有一套「从哪数起」的约定；起点一错，全书的系数整体偏移一位。</p>
+    <ul class="entries">
+      <li><span class="bk">太乙</span><span class="tx">积年取模后 r=1 落「命起之神」，阳九百六的变易之年同样取 n≡1（模周期）；上元甲子为总锚。书里的「差一」错误最集中：卷六第二局例、景祐积年。</span></li>
+      <li><span class="bk">奇门</span><span class="tx">甲子夜半为一局；五风、八风各有起宫；拆补以甲己为符头，每五日换一元；值符随时干、值使随时支。</span></li>
+      <li><span class="bk">卜筮</span><span class="tx">旬空以甲子旬起算；六兽看日干起青龙；卦身阳世起子、阴世起午；纳甲阳卦顺行、阴卦逆行。</span></li>
+      <li><span class="bk">周易</span><span class="tx">爻位自下而上，初爻为一；大衍挂一；洛书中心钉在 5。</span></li>
+    </ul>
+    <div class="takeaway"><b>共同点</b>：起点约定是全套体系最脆的地方——它不写在规则里，只靠一句口诀传下来，所以四部书出问题最多的地方都是「起例」。</div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">04</span><h2>规律四：阳顺阴逆，一条轨道两个方向</h2></div>
+    <p>只要系统里有阴阳两遁，顺逆就是同一轨道的正反两个方向。</p>
+    <ul class="entries">
+      <li><span class="bk">奇门</span><span class="tx">值符值使阳遁顺飞、阴遁逆飞；十二时辰为一周期，其中三个宫各到两次；一旬六十时辰不重复。</span></li>
+      <li><span class="bk">太乙</span><span class="tx">阳遁起一宫顺行、阴遁起九宫逆行；天目十八槽位阳顺阴逆；阴遁的偏移是结构特征而非传讹，查表覆盖了现有全部占例。</span></li>
+      <li><span class="bk">卜筮</span><span class="tx">纳甲阳卦支顺行 +2、阴卦 −2；卦身阳世起子、阴世起午。</span></li>
+      <li><span class="bk">周易</span><span class="tx">没有「遁」的方向，只有阴阳爻本身——这是四书里唯一不设顺逆的一套。</span></li>
+    </ul>
+    <div class="takeaway"><b>共同点</b>：顺逆不是两套规则，是一个轨道的两个方向；写书的人常只写顺向，阴遁要读者自己反推，错误也多半出在这里。</div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">05</span><h2>规律五：表是生成的，剩下的才是原始</h2></div>
+    <p>把四部书逐条证过之后，结论一样：书里的表绝大多数是生成规则的输出，真正算「原始资料」的只剩几张小表。</p>
+    <ul class="entries">
+      <li><span class="bk">太乙</span><span class="tx">十精十目全由轨道生成（天皇、帝符各 16+4=20 的重留位；三风 +4、五风 +2、飞鸟 +1）；剩下的原始表：分野、祝文八宫、太岁格、望行人。</span></li>
+      <li><span class="bk">奇门</span><span class="tx">值符宫有闭式（阳遁 wrap9(k+f)、阴遁 wrap9(k+9−f)）；击刑宫由刑关系推出，不是死表；剩下十八地盘、六仪序列、八门九星的排法。</span></li>
+      <li><span class="bk">卜筮</span><span class="tx">六亲就是「宫五行 × 爻支五行」的关系，384 格中 380 格合，差 4 格判为传抄；纳甲外三爻支 = 内三爻支 + 6；剩下纳甲干支表、贵人表、130 卦例。</span></li>
+      <li><span class="bk">周易</span><span class="tx">六十四卦名 = 上卦象 + 下卦象；互卦只有 16 个不同结果；二篇之策 11520 与 192 阳爻由覆盖性直接推出。</span></li>
+    </ul>
+    <div class="takeaway"><b>共同点</b>：四部书都是「一套小生成语法 + 少量原始表」；表越多越像知识，其实大多是输出。这也解释了为什么抄错总在表上暴露——规则能算出应有值。</div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">06</span><h2>分岔：输入源、时间锚、盘层</h2></div>
+    <div class="pair">
+      <div class="cell">
+        <span class="h">随机起卦</span>
+        <span class="s">周易（大衍 3/16、7/16、5/16、1/16）· 卜筮（三钱 1/3/3/1）。输入是一次随机，输出是一卦；此后全靠卦象与日干支推。</span>
+      </div>
+      <div class="cell alt">
+        <span class="h">按时起局</span>
+        <span class="s">奇门（节气、时辰定局）· 太乙（积年、历元定宫）。输入是时间，输出是当时的盘；所以必须有历元、有积年，也最容易断代。</span>
+      </div>
+    </div>
+    <p>由此带出三处分岔：</p>
+    <ul class="dot">
+      <li><strong>时间锚</strong>：太乙要历元与积年（于是会断代、会有两套上元、会有「差一」）；卜筮只用日干支；周易完全不看时间。</li>
+      <li><strong>盘层数</strong>：周易一层（六位串）；卜筮三层（卦 → 爻支 → 六亲）；奇门四层（地盘、天盘、八门、九神）；太乙双环（九宫 + 十六神）。</li>
+      <li><strong>错误的形态</strong>：四部书的抄错都在「规则可判」处现形——4 格六亲、1 例表头、伏吟多 4 对、躔次度数 328 不等于周天 365¼、祝文一、二宫违例。</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">07</span><h2>这套对照管到哪为止</h2></div>
+    <p>上面五条只覆盖已经形式化的部分：周易 8 个模块、奇门 6 个、太乙 11 个、卜筮 14 个。奇门的断法口诀、太乙占例的吉凶判定、卜筮十八论的断语都还没入模，不在这张对照里。</p>
+    <p>另外要说明：所谓「共同骨架」是逐条证过之后的归纳，不是哪一部书自己写明的体系。四部书各有各的师承与口诀，互相之间并没有引用关系——它们像同一门手艺的四个流派，工具相同，活计不同。</p>
+  </section>
+
+  <p class="foot">成文于 2026 年 12 月 23 日。依据：四部古籍已完成的纯 core 形式化结果（周易、奇门枢要、太乙金镜式经、卜筮正宗）及其中的占例、算例核验；数字与结论均取自这些已核过的定理，未做新推断。</p>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>易冒通读与形式化候选</title>
+<!--
+本页规范（knowledge-technology）：
+1. 页面任务=通读报告与形式化候选对照：把《易冒》十卷九十章压成骨架，列出可复算的起例、可入 Lean 的候选与文本疑点。
+2. 阅读问题=读者（已读过《卜筮正宗》四律与奇门/太乙两线）读完能回答：这本书属哪一路、九十章怎么排、哪些数能当场复算、哪些候选值得先做、哪几条是疑点。
+3. 视觉风格=清康熙刻竹纸偏灰黄＋铜钱锈色：大底取竹纸浅淡化，黄铜色只做编号与栏目标，铜绿只做对照表另一方表头。
+4. 视觉锚点=首屏起卦链路：三钱→六爻→世应纳甲→六亲→用神→日月→十八法，六个节点。
+5. 配色推演=材料是清刻竹纸与铜钱（纸、墨、铜锈、朱批）：--bg #f5f1e4 为竹纸浅淡化，--soft #eae2cd 同族深一档托块，--ink #1f1c17 为墨，--accent #8a6a1a 为黄铜（编号/栏目标/关键箭头），--accent-2 #2e5a4c 为铜绿（对照表另一方表头身份），--warn #a33b22 只标疑点，--good #3a6b46 只标可复算合验。非品牌套复刻。
+6. 本页版式=链路分层图（首屏）＋体量横条（账本）＋对照表（十卷地图、硬锚、四律对表、候选清单）＋细线词条（疑点）。
+7. 栏目标=清刻十卷 · 通读与候选
+8. 开场媒介=关系示意（HTML 链路分层图）：证明「三钱→断语」六步环环相扣，无第九十一种断法；无图降级为同序编号步骤列表。
+9. 图下主张=九十章只做六步：每步的输出是下一步的输入，全书没有一张与这条链无关的独立大表。
+10. 本页附属=页末限制/来源句（疑点与核验口径），挂在疑点段之后。
+11. 首屏冒险=链路图把六步压成一列，节点内只放名与算式，说明放图下主张与正文。
+12. 示意角色=无真图需求（古籍文本与起例算术为抽象关系），链路图与对照表承担全部信息，不做装饰图。
+-->
+<style>
+:root{
+  --bg:#f5f1e4; --soft:#eae2cd; --ink:#1f1c17; --ink-soft:#6b6354;
+  --accent:#8a6a1a; --accent-2:#2e5a4c; --line:#d5cab0;
+  --warn:#a33b22; --good:#3a6b46;
+}
+*{box-sizing:border-box}
+html{background-color:var(--bg);color-scheme:light}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+  font-size:16px;line-height:1.78;-webkit-text-size-adjust:100%}
+.wrap{max-width:760px;margin:0 auto;padding:28px 22px 64px}
+.kicker{font-size:13px;letter-spacing:.08em;color:var(--accent);margin:0 0 6px;font-weight:600}
+h1{font-family:"Songti SC","STSong","Noto Serif CJK SC",serif;
+  font-size:30px;line-height:1.35;margin:0 0 24px;font-weight:700}
+h2{font-size:21px;line-height:1.4;margin:0 0 12px;font-weight:700}
+p{margin:0 0 12px}
+.lead{color:var(--ink-soft);margin:0 0 12px}
+.claim{margin:12px 0 0;font-size:16px;font-weight:600;border-top:1px solid var(--line);padding-top:10px}
+section{margin-top:46px}
+.note{font-size:14px;color:var(--ink-soft)}
+
+/* 链路图 */
+.chain{display:flex;flex-direction:column;margin:0}
+.node{background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:10px 14px}
+.node .n{font-size:16px;font-weight:700;display:block}
+.node .m{font-size:14px;color:var(--ink-soft);display:block}
+.arrow{text-align:center;color:var(--accent);font-size:18px;line-height:1.2;padding:2px 0}
+.tag{display:inline-block;font-size:13px;color:var(--accent-2);border:1px solid var(--line);
+  background:var(--bg);border-radius:4px;padding:0 6px;margin-left:6px;vertical-align:1px;font-weight:400}
+
+/* 横条 */
+.bars{margin:0}
+.bar{padding:8px 0;border-bottom:1px solid var(--line)}
+.bar:last-child{border-bottom:0}
+.brow{display:flex;justify-content:space-between;gap:12px;font-size:15px;line-height:1.5}
+.brow b{font-weight:700}
+.bv{color:var(--ink-soft);font-variant-numeric:tabular-nums;white-space:nowrap}
+.track{height:9px;background:var(--soft);border-radius:4px;margin-top:5px;overflow:hidden}
+.fill{height:9px;background:var(--accent);border-radius:4px}
+
+/* 表 */
+.tablebox{overflow-x:auto;border:1px solid var(--line);border-radius:6px;background:var(--bg);margin:0 0 8px}
+table{border-collapse:collapse;width:100%;min-width:540px;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid var(--line);line-height:1.65}
+thead th{background:var(--soft);font-weight:700;font-size:14px;white-space:nowrap}
+thead th.a{color:var(--accent-2)}
+thead th.b{color:var(--accent)}
+tbody tr:last-child td{border-bottom:none}
+td.k{font-weight:700;white-space:nowrap}
+td.c{white-space:nowrap;color:var(--ink-soft);font-variant-numeric:tabular-nums}
+.ok{color:var(--good);font-weight:700}
+.ng{color:var(--warn);font-weight:700}
+
+/* 词条 */
+dl{margin:0}
+dt{font-weight:700;margin-top:14px}
+dd{margin:3px 0 0;color:var(--ink-soft);font-size:15px;line-height:1.7}
+ul{margin:0 0 12px;padding-left:1.2em}
+li{margin:4px 0}
+code{font-family:"SFMono-Regular",Consolas,"Liberation Mono",monospace;font-size:14px;
+  background:var(--soft);padding:1px 5px;border-radius:3px}
+.foot{margin-top:40px;font-size:14px;color:var(--ink-soft);line-height:1.75}
+@media (max-width:420px){
+  h1{font-size:25px}
+  .wrap{padding:22px 18px 52px}
+  h2{font-size:19px}
+}
+</style>
+</head>
+<body data-visualization-style="knowledge-technology">
+<div class="wrap">
+
+<p class="kicker">清刻十卷 · 通读与候选</p>
+<h1>《易冒》通读：九十章挂在一条六步链上</h1>
+
+<section style="margin-top:0">
+  <div class="chain" role="list" aria-label="起卦到断语的六步">
+    <div class="node" role="listitem"><span class="n">三钱成爻</span><span class="m">6 老阴 · 7 少阳 · 8 少阴 · 9 老阳<span class="tag">2³＝8 组合</span></span></div>
+    <div class="arrow" aria-hidden="true">↓</div>
+    <div class="node" role="listitem"><span class="n">装卦</span><span class="m">八宫 64 卦定世应；纳甲干支入 384 爻</span></div>
+    <div class="arrow" aria-hidden="true">↓</div>
+    <div class="node" role="listitem"><span class="n">定六亲</span><span class="m">宫五行 × 爻支五行：父 · 官 · 兄 · 子 · 财</span></div>
+    <div class="arrow" aria-hidden="true">↓</div>
+    <div class="node" role="listitem"><span class="n">取用神</span><span class="m">卦用八 · 爻用六 · 世应十忌<span class="tag">类总章</span></span></div>
+    <div class="arrow" aria-hidden="true">↓</div>
+    <div class="node" role="listitem"><span class="n">衡轻重</span><span class="m">月：旺相休囚死　日：长生十二宫</span></div>
+    <div class="arrow" aria-hidden="true">↓</div>
+    <div class="node" role="listitem"><span class="n">十八法断</span><span class="m">吉 8 · 半吉 3 · 凶 7 → 吉凶与应期</span></div>
+  </div>
+  <p class="claim">九十章只做六步：每一步的输出都是下一步的输入，全书没有一张与这条链无关的独立大表。</p>
+</section>
+
+<section>
+  <h2>体量：十卷九十章，十一万字</h2>
+  <p class="lead">全书 111,065 字（去空白），九十章，卷五类总章是第四十一章——正好对上自序「立法四十一篇」的分界。</p>
+  <div class="bars">
+    <div class="bar"><div class="brow"><b>卷之六 · 家宅—鬼神（8 章）</b><span class="bv">18,268 字</span></div><div class="track"><div class="fill" style="width:100%"></div></div></div>
+    <div class="bar"><div class="brow"><b>卷之五 · 类总—茔葬（9 章）</b><span class="bv">14,985 字</span></div><div class="track"><div class="fill" style="width:82.0%"></div></div></div>
+    <div class="bar"><div class="brow"><b>卷之四 · 长生—卦验（10 章）</b><span class="bv">14,450 字</span></div><div class="track"><div class="fill" style="width:79.1%"></div></div></div>
+    <div class="bar"><div class="brow"><b>卷之九 · 出行—失物（8 章）</b><span class="bv">10,722 字</span></div><div class="track"><div class="fill" style="width:58.7%"></div></div></div>
+    <div class="bar"><div class="brow"><b>卷之七 · 学业—收雇（8 章）</b><span class="bv">9,417 字</span></div><div class="track"><div class="fill" style="width:51.5%"></div></div></div>
+    <div class="bar"><div class="brow"><b>卷之一 · 甲子—间爻（10 章）</b><span class="bv">9,202 字</span></div><div class="track"><div class="fill" style="width:50.4%"></div></div></div>
+    <div class="bar"><div class="brow"><b>卷之二 · 变互—干化（10 章）</b><span class="bv">7,442 字</span></div><div class="track"><div class="fill" style="width:40.7%"></div></div></div>
+    <div class="bar"><div class="brow"><b>卷之八 · 理财—营谋（10 章）</b><span class="bv">5,910 字</span></div><div class="track"><div class="fill" style="width:32.4%"></div></div></div>
+    <div class="bar"><div class="brow"><b>卷之三 · 岁君—两现（10 章）</b><span class="bv">5,612 字</span></div><div class="track"><div class="fill" style="width:30.7%"></div></div></div>
+    <div class="bar"><div class="brow"><b>卷之十 · 神听—道业（7 章）＋尾记</b><span class="bv">5,413 字</span></div><div class="track"><div class="fill" style="width:29.6%"></div></div></div>
+  </div>
+  <p class="note">前四卷（40 章）是起例与法度，卷五起（41 章）是占法分门；卷五、卷六两卷合计 3.3 万字，占了全书近三成。</p>
+</section>
+
+<section>
+  <h2>十卷地图：每卷干什么</h2>
+  <div class="tablebox">
+    <table>
+      <thead><tr><th class="b" style="width:4.5em">卷</th><th class="b" style="width:4em">章</th><th class="b">章名与职能</th></tr></thead>
+      <tbody>
+        <tr><td class="k">卷一</td><td class="c">1–10</td><td>甲子 成爻 成卦 纳甲 五行 六亲 六神 世应 身法 间爻<br><span class="note">立卦体：钱怎么成爻、卦怎么装干支、六亲六神世应怎么落位</span></td></tr>
+        <tr><td class="k">卷二</td><td class="c">11–20</td><td>变互 飞伏 反伏 归游 升降 进退 有无 墓绝 卦候 干化<br><span class="note">卦体之外的第二层：动变、伏神、反吟伏吟、卦气升降、天干五化</span></td></tr>
+        <tr><td class="k">卷三</td><td class="c">21–30</td><td>岁君 月将 日主 时辰 月破 旬空 日冲 遇时 独发 两现<br><span class="note">时间权重：年月日时怎么压到爻上，空破冲散四法、独发独静</span></td></tr>
+        <tr><td class="k">卷四</td><td class="c">31–40</td><td>长生 无鬼 绝生 合冲 随墓 助伤 局会 刑害 诸星 卦验<br><span class="note">轻重与神煞：十二宫、绝处逢生、三刑六害、约六十项星煞（诸星章 7,105 字，全书最长）、卦名断</span></td></tr>
+        <tr><td class="k">卷五</td><td class="c">41–49</td><td>类总 国事 军机 天时 岁事 身命 年运 卜居 茔葬<br><span class="note">类总章是全书的判分表（卦用八、爻用六、十八法）；后八章是大象之占</span></td></tr>
+        <tr><td class="k">卷六</td><td class="c">50–57</td><td>家宅 婚姻 胎产 抚养 痘疹 疾病 医药 鬼神<br><span class="note">家门之内八章；胎产章存「卦包」定男女名单</span></td></tr>
+        <tr><td class="k">卷七</td><td class="c">58–65</td><td>学业 治经 延师 卜馆 功名 用人 测隐 收雇<br><span class="note">士与业；功名章列四十问，为全书第二长章</span></td></tr>
+        <tr><td class="k">卷八</td><td class="c">66–75</td><td>理财 桑田 畜养 丁产 户役 合分 出纳 取质 备物 营谋<br><span class="note">财与产；理财章以妻财为总用</span></td></tr>
+        <tr><td class="k">卷九</td><td class="c">76–83</td><td>出行 行人 舟车 治筑 捕逃 斗胜 词讼 失物<br><span class="note">行与讼；词讼章「先官鬼而后世应」是全卷枢纽</span></td></tr>
+        <tr><td class="k">卷十</td><td class="c">84–90</td><td>神听 侍神 师巫 机兆 戒防 潜避 道业＋尾记<br><span class="note">鬼神与避患；尾记为四库提要，讥其婚姻章据卦名、鬼神诸星穿凿</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <h2>可复算的硬锚：哪些起例能当场核</h2>
+  <div class="tablebox">
+    <table>
+      <thead><tr><th class="b">起例</th><th class="b">书文</th><th class="b">复算口径</th></tr></thead>
+      <tbody>
+        <tr><td class="k">纳音</td><td>甲子章：干支定数 甲己子午 9、乙庚丑未 8、丙辛寅申 7、丁壬卯酉 6、戊癸辰戌 5、巳亥 4；大衍四十九去本数取零</td><td>甲子乙丑＝9+9+8+8＝34，49−34＝15，减十余五，五为土生金 <span class="ok">合</span>；注「计三十有国」当作「三十有四」</td></tr>
+        <tr><td class="k">四象</td><td>成爻章：一奇二偶 7 少阳、一偶二奇 8 少阴、三覆 9 老阳、三仰 6 老阴</td><td>三钱正反 2³＝8 组合，按奇偶归 6/7/8/9 四类，3 奇 1 组、3 偶 1 组、1:2 各 3 组</td></tr>
+        <tr><td class="k">纳甲</td><td>纳甲章：乾甲壬 子寅辰午申戌、坤乙癸 未巳卯丑亥酉、震庚 子寅辰午申戌、巽辛 丑亥酉未巳卯、坎戊 寅辰午申戌子、离己 卯丑亥酉未巳、艮丙 辰午申戌子寅、兑丁 巳卯丑亥酉未</td><td>8 卦 × 6 支，外三爻＝内三爻＋6；阳卦顺行、阴卦逆行；二老冬夏至迁甲乙/壬癸</td></tr>
+        <tr><td class="k">六神</td><td>六神章：司日（甲乙青龙…壬癸玄武）、司时（五子遁）、司贵（十二神阳顺阴逆）、大六神（龙子虎午雀卯武酉勾亥、蛇午逆行）</td><td>司日 10 干 6 神；司时 60 日 × 12 时；司贵例「辛未日辰时，寅起贵人，未青龙、酉白虎」<span class="ok">合</span>；司月余六支无着 <span class="ng">疑</span></td></tr>
+        <tr><td class="k">世应</td><td>世应章：八纯六世三应，姤一、遁二、否三、观四、剥五、晋四（游魂）、大三（归魂）</td><td>64 卦世位只取 6,1,2,3,4,5,4,3；应位恒去三；五星持世 镇→太白→太阴→岁星→荧惑 循环</td></tr>
+        <tr><td class="k">身法</td><td>身法章：卦身＝月卦（一阳一阴子午…六阳六阴巳亥）；世身＝身居何爻</td><td>卦身支＝阳世从子、阴世从午，数至世位（乾六世→巳、坤六世→亥 <span class="ok">合</span>）；世身位＝卦身位</td></tr>
+        <tr><td class="k">飞伏</td><td>飞伏章：八纯互伏、一至五世伏本宫、游魂外伏五世外卦内伏两仪、归魂内伏两仪外伏本宫</td><td>64 卦伏神表可逐卦生成；出伏四法（飞生伏、飞助伏、飞空伏、伏克飞）</td></tr>
+        <tr><td class="k">升降</td><td>升降章：冬至起颐六四，一日一爻，一年六十卦；12 月 × 5 卦表</td><td>60 卦不重不漏、360 爻对一岁；正月小过蒙益渐泰…十二月屯谦睽升临 与卦气序对表</td></tr>
+        <tr><td class="k">卦候</td><td>卦候章：立春艮、春分震、立夏巽、夏至离、立秋坤、秋分兑、立冬乾、冬至坎；旺相胎没死囚休废</td><td>8 卦 × 45 日＝360；七十二候＝12 气 × 3 × 2；「卦候不与爻神同」（旺不以日冲为破）</td></tr>
+        <tr><td class="k">旬空</td><td>旬空章：十三法——建空、动空、填空、旺空、相空、半空、援空、安空、破空、绝空、真空、克空、伤空</td><td>6 旬 60 日空支分布；真空＝春土夏金秋木冬火，辰戌丑未月水</td></tr>
+        <tr><td class="k">日冲</td><td>日冲章：暗动、暗破、实、散 四法；墓冲、胎冲、克冲、绝冲 四法</td><td>12 支按 冲 分组 4+4+4（墓＝辰戌丑未、胎＝子午卯酉、绝＝寅申巳亥）</td></tr>
+        <tr><td class="k">长生</td><td>长生章：金生巳、木生亥、火生寅、水土生申；阳顺阴逆；戊生寅、己生酉</td><td>5 行 × 12 宫；临官＝天元禄（10 干禄位）；将星＝中神（申子辰→子）</td></tr>
+        <tr><td class="k">刑害</td><td>刑害章：三刑 寅巳申、丑戌未、子卯、辰午酉亥自刑；六害＝冲吾之合</td><td>三刑在 12 支上是两 3-循环、一 2-循环、四自刑；六害 6 对（子未、丑午、寅巳、卯辰、申亥、酉戌）</td></tr>
+        <tr><td class="k">干化</td><td>干化章：甲己土、乙庚金、丙辛水、丁壬木、戊癸火；逢辰则化；五虎遁得龙</td><td>5 组 × 12 月五虎遁，找「辰」位定化；化用只在飞伏无爻、独发、日干合时取</td></tr>
+        <tr><td class="k">卦包</td><td>胎产章：阴包阳 坎大过小过咸恒；阳包阴 离颐中孚益损；非包 谦豫履小畜升萃无妄大畜</td><td>名单 10＋8 可枚举；判据未列，以爻象三法复算皆不合 <span class="ng">疑</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">表内「合」为本次通读时手算可验，「疑」为记入疑点清单待对勘者；未标者为条文直录、尚待入模复算。</p>
+</section>
+
+<section>
+  <h2>与《卜筮正宗》四律对表</h2>
+  <p class="lead">《卜筮正宗》卦理被压成四台发动机；《易冒》同一路数，四台都在，另加三台只此一家的。</p>
+  <div class="tablebox">
+    <table>
+      <thead><tr><th class="a" style="width:6.5em">四律</th><th class="b">易冒对应章</th><th class="b">本书多出来的</th></tr></thead>
+      <tbody>
+        <tr><td class="k">五行 5-循环</td><td>五行章、六亲章（生我父母、克我官鬼、比和兄弟、我生子孙、我克妻财）</td><td>生象四条、克象四条逐条落到人事（财动生鬼、官动生父…）</td></tr>
+        <tr><td class="k">地支模 12</td><td>合冲章、局会章、刑害章、旬空章、月破章、日冲章</td><td>十二长生（阳顺阴逆）、天元禄、将星七煞链、卦候四十五日</td></tr>
+        <tr><td class="k">六位翻爻</td><td>成卦章、世应章、变互章、飞伏章、反伏章、归游章</td><td>五星持世（镇→太白→太阴→岁星→荧惑）、经星持世（参宿起乾）</td></tr>
+        <tr><td class="k">日干与卦表</td><td>六神章、纳甲章、甲子章</td><td>干化五运（逢辰则化）、五虎遁、六神四套（日/月/时/贵）</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <h2>形式化候选：十六个模块</h2>
+  <div class="tablebox">
+    <table>
+      <thead><tr><th class="b" style="width:4.6em">序号</th><th class="b">模块与覆盖章</th><th class="b">复算点</th></tr></thead>
+      <tbody>
+        <tr><td class="c">01</td><td>甲子 · 甲子章</td><td>60 甲子序；30 组纳音按 49 法逐组复算，兼核「三十有四」</td></tr>
+        <tr><td class="c">02</td><td>纳甲 · 纳甲章</td><td>8 卦干支 48 位；二老冬夏至迁纳；64 卦 384 支与《卜筮正宗》对表</td></tr>
+        <tr><td class="c">03</td><td>世应 · 成卦章、世应章</td><td>64 卦世应位；五星持世 9 例（乾姤遁否观剥晋大有震）；经星起例</td></tr>
+        <tr><td class="c">04</td><td>身法 · 身法章、间爻章</td><td>卦身 12 支映射；世身＝卦身位；间爻＝世应中间两位</td></tr>
+        <tr><td class="c">05</td><td>六神 · 六神章</td><td>司日 10 干、司时 60×12、司贵 60×12、大六神 12 支；司月存疑</td></tr>
+        <tr><td class="c">06</td><td>变化 · 变互、飞伏、反伏、归游</td><td>变卦异或、互卦取法、64 卦伏神、反吟 32 对、伏吟乾震一组</td></tr>
+        <tr><td class="c">07</td><td>进退 · 进退章、有无章</td><td>进 1（亥→子）、退 3（未→辰）；大进/不进/不能进、实退/不退/不及退 六例</td></tr>
+        <tr><td class="c">08</td><td>升降卦候 · 升降章、卦候章</td><td>60 卦卦气表；8 卦 × 45 日；72 候；升爻降爻按月取值</td></tr>
+        <tr><td class="c">09</td><td>长生墓绝 · 长生、墓绝、绝生</td><td>5 行 × 12 宫；10 干禄；八卦化墓绝 8×8；绝生五法、不能生三法</td></tr>
+        <tr><td class="c">10</td><td>刑害合冲 · 刑害、合冲、局会</td><td>三刑置换、六害 6 对、六冲 6 对、六合 6 对、三合 4 局</td></tr>
+        <tr><td class="c">11</td><td>空破冲 · 旬空、日冲、月破</td><td>十三法分类；空支 60 日分布；日冲八法；月破三法</td></tr>
+        <tr><td class="c">12</td><td>干化 · 干化章</td><td>五化 5 组；逢辰则化；五虎遁；化用三条件</td></tr>
+        <tr><td class="c">13</td><td>神煞 · 诸星章</td><td>约六十项起例逐条复算：天德、月德、天乙阳贵/阴贵、福星、天厨、天元禄、天地财、文昌、将星七煞链、驿马、天喜…</td></tr>
+        <tr><td class="c">14</td><td>判分表 · 类总章</td><td>十八法分三档（吉 8 / 半吉 3 / 凶 7）；卦用八、爻用六、世应十忌</td></tr>
+        <tr><td class="c">15</td><td>卦验卦包 · 卦验章、胎产章</td><td>卦名断枚举（晴雨、婚姻、双胎、词讼）；卦包 10 卦、双胎 4 卦</td></tr>
+        <tr><td class="c">16</td><td>占法条文 · 卷五至卷十 56 章</td><td>只抽「何问用何神」映射表；不作定理，仅存条文</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">01–14 走纯 core Lean 定理路线（与《卜筮正宗》四律同一套骨架）；15 为枚举型，16 只做映射表。</p>
+</section>
+
+<section>
+  <h2>疑点十一条（疑 32–42）</h2>
+  <dl>
+    <dt>疑 32 · 自序「九十一章」与实存九十章不合</dt>
+    <dd>自序「立法四十一篇，计九十一章」，顾序亦云「九十一之旨」，四库提要作「增定为九十章」；自序又云「筮类五十篇」，五十加四十一正得九十一，而实存章第一至第九十、卷五类总章恰为第四十一。<span class="note">处理：按实存 90 章建账，记疑待他本目录。</span></dd>
+    <dt>疑 33 · 纳音注「计三十有国」</dt>
+    <dd>甲 9、子 9、乙 8、丑 8，合计当为「三十有四」；按 34 复算 49−34＝15、15−10＝5、五为土生金，与甲子乙丑纳音金合。国／四 形讹。<span class="note">处理：入模按 34。</span></dd>
+    <dt>疑 34 · 五星降位文脱世数</dt>
+    <dd>正文「一世继于太白，二世继于太阴，太阴继岁星」；注列 姤（一世）太白、遁（二世）太阴、否（三世）岁星、观（四世）荧惑、剥（五世）镇星、晋（游魂）太白、大有（归魂）太阴、震（六世）岁星。故「太阴继岁星」当作「三世继岁星」。</dd>
+    <dt>疑 35 · 长生注「水生林而木胎于酉」</dt>
+    <dd>上下文为 土生金→金生水→水生木→木生火 四联，「林」当作「木」。</dd>
+    <dt>疑 36 · 阴贵诀「丙鸡丁猪位」与阳贵同文</dt>
+    <dd>阴贵＝阳贵之冲（甲未↔丑、乙申↔子、戊庚丑↔未、己子↔申、壬卯↔巳、癸巳↔卯、辛寅↔午）十干皆合，唯丙丁当为丙猪（亥）、丁鸡（酉）；疑抄手误袭上文阳贵句。</dd>
+    <dt>疑 37 · 功名注「已以八者」</dt>
+    <dd>所指为 六冲、合处逢冲、悔冲、随墓助伤、二分、兄动、子动、财动 八项，逐项可数；「已以」当作「以上」。</dd>
+    <dt>疑 38 · 功名章「宁辞渝落也」</dt>
+    <dd>「渝落」疑「沦落」（或「隤落」），未见他例。</dd>
+    <dt>疑 39 · 营谋章「合而冲，则将交而，应空散」</dt>
+    <dd>「将交而」下脱一字，按对文当作「将交而散」。</dd>
+    <dt>疑 40 · 司月六神口诀只列六支</dt>
+    <dd>「龙在寅方虎在申，正从丑上起勾陈，朱雀巳宫元武亥，惟有腾蛇辰逆行」只给六支（龙寅、勾丑、雀巳、武亥、虎申、蛇辰），卯午未酉戌子六支无着；「正」字（正月？正位？）亦未详。</dd>
+    <dt>疑 41 · 卦包定男女无判据</dt>
+    <dd>只列名单：阴包阳 坎、大过、小过、咸、恒；阳包阴 离、颐、中孚、益、损；非包 谦、豫、履、小畜、升、萃、无妄、大畜。以「内外卦阴阳」「初上两端」「中四爻纯杂」三法复算皆不成立（谦、履即反例），只能按名单枚举。</dd>
+    <dt>疑 42 · 底本自带（？）疑字八处</dt>
+    <dd>卦验「晦庵守天山之肥遁（？）」、国事「近五而防佞（？）臣」、军机「休囚空破则不摒（？）」、疾病「六爻头上患为算戗（？）」、疾病「脑（恼）怒焦烦」、功名「应坐父兴，当赖风簮（？）之助」、词讼「不现仍（？）伤」、失物「穿凿添（？）挢而入」。<span class="note">处理：照录，待他本对勘。</span></dd>
+  </dl>
+</section>
+
+<p class="foot">依据：《易冒》十卷九十章全文通读（清·程良玉撰，底本文本 1,735 行、111,065 字，含四库提要尾记）；起例复算为本次手算，未入 Lean。疑点已并入《文本疑点清单》第十节。凡与书文不合处只记疑点，不改口径；《卜筮正宗》四律表述引自既有形式化核验。</p>
+
+</div>
+</body>
+</html>

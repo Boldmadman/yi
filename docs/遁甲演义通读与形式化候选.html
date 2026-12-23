@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>遁甲演义通读与形式化候选</title>
+<!--
+本页规范（knowledge-technology）：
+1. 页面任务=通读报告与形式化候选对照：把《遁甲演义》四卷压成骨架、与已入 Lean 的《奇门枢要》六模块对表、列出可形式化候选与文本疑点。
+2. 阅读问题=读者（已熟悉五条骨架与奇门枢要六模块）读完能回答：这本书是哪一路、盘怎么转、哪些数可复算、哪些候选值得做。
+3. 视觉风格=明刻纸墨的暖灰纸底＋朱砂批点：大底取纸色浅淡化，朱色只做编号与栏目标，靛色只做对照表另一方表头。
+4. 视觉锚点=首屏起局链路：从节气到四层盘的六个节点，每个节点下挂模 9／模 8 的算术。
+5. 配色推演=材料是明代刻本（纸、墨、朱批）：--bg #f7f2e7 为纸色浅淡化，--soft #ece4d3 为同族深一档的托块，--ink #241f1a 为墨，--accent #a63a22 为朱砂（编号/栏目标/关键箭头），--accent-2 #2f4f6e 为靛（对照表表头身份），--warn #8a5a00、--good #2f6b4f 只作疑点与合验标记。非品牌套复刻。
+6. 本页版式=编号模块（四卷地图、疑点）+ 对照表（枢要对读）+ 账本对照行（候选清单）+ 链路分层图（首屏）。
+7. 栏目标=明刻四卷 · 通读与候选
+8. 开场媒介=关系示意（HTML 链路分层图）：证明「节气→三元→局→地盘→值符值使→三盘环」每步只做模 9 或模 8 的平移；无图降级为同序的编号步骤列表。
+9. 图下主张=从节气到四层盘，每一步都只是模 9 或模 8 的循环与平移，全书没有一个数字需要另记硬表。
+10. 本页附属=页末限制/来源句（疑点与核验口径），挂在候选清单之后。
+11. 首屏冒险=开场链路图把六步算术压成一列（其余页面保持稳定版式）。
+12. 示意角色=无真图需求（古籍文本与算术结构为抽象关系），链路图与对照表承担全部信息，不做装饰图。
+-->
+<style>
+:root{
+  --bg:#f7f2e7; --soft:#ece4d3; --ink:#241f1a; --ink-soft:#6b6255;
+  --accent:#a63a22; --accent-2:#2f4f6e; --line:#d8cdb8;
+  --warn:#8a5a00; --good:#2f6b4f;
+}
+*{box-sizing:border-box}
+html{background-color:var(--bg);color-scheme:light}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+  font-size:16px;line-height:1.75;-webkit-text-size-adjust:100%}
+.wrap{max-width:760px;margin:0 auto;padding:28px 22px 64px}
+.kicker{font-size:13px;letter-spacing:.08em;color:var(--accent);margin:0 0 6px}
+h1{font-family:"Songti SC","STSong","Noto Serif CJK SC",serif;
+  font-size:30px;line-height:1.35;margin:0 0 26px;font-weight:700;letter-spacing:.01em}
+h2{font-size:22px;line-height:1.4;margin:0 0 12px;font-weight:700}
+.eyebrow{font-size:13px;letter-spacing:.06em;color:var(--accent);margin:0 0 4px;font-weight:600}
+section{margin-top:44px}
+p{margin:0 0 12px}
+.lead{margin:0 0 14px;color:var(--ink-soft)}
+.claim{margin:10px 0 0;font-size:16px;font-weight:600;border-top:1px solid var(--line);padding-top:10px}
+
+/* 链路图 */
+.chain{display:flex;flex-direction:column;gap:0;margin:0}
+.node{background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:10px 14px}
+.node .n{font-size:15px;font-weight:700;display:block}
+.node .m{font-size:14px;color:var(--ink-soft);display:block}
+.arrow{text-align:center;color:var(--accent);font-size:18px;line-height:1.2;padding:2px 0}
+.tag{display:inline-block;font-size:13px;color:var(--accent-2);border:1px solid var(--line);
+  background:var(--bg);border-radius:4px;padding:0 6px;margin-left:4px;vertical-align:1px}
+
+/* 编号模块 */
+.mod{display:flex;gap:12px;margin:0 0 12px}
+.mod .num{flex:0 0 34px;color:var(--accent);font-size:18px;font-weight:700;
+  border-bottom:2px solid var(--accent);height:1.5em;line-height:1.5}
+.mod .body{flex:1 1 auto;min-width:0}
+.mod .body b{font-weight:700}
+.mod .body span{display:block;font-size:15px;color:var(--ink-soft)}
+
+/* 表 */
+.tablebox{overflow-x:auto;border:1px solid var(--line);border-radius:6px;background:var(--bg)}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid var(--line)}
+thead th{background:var(--soft);font-weight:700;font-size:14px;white-space:nowrap}
+thead th.a{color:var(--accent-2)}
+thead th.b{color:var(--accent)}
+tbody tr:last-child td{border-bottom:none}
+td.k{font-weight:700;white-space:nowrap}
+.ok{color:var(--good);font-weight:700}
+.ng{color:var(--warn);font-weight:700}
+
+/* 词条 */
+dl{margin:0}
+dt{font-weight:700;margin-top:12px}
+dd{margin:2px 0 0;color:var(--ink-soft);font-size:15px}
+.note{font-size:14px;color:var(--ink-soft);margin-top:10px}
+ul{margin:0 0 12px;padding-left:1.2em}
+li{margin:4px 0}
+code{font-family:"SFMono-Regular",Consolas,"Liberation Mono",monospace;font-size:14px;
+  background:var(--soft);padding:1px 5px;border-radius:3px}
+@media (max-width:420px){
+  h1{font-size:26px}
+  .wrap{padding:22px 18px 52px}
+  h2{font-size:20px}
+}
+</style>
+</head>
+<body data-visualization-style="knowledge-technology">
+<div class="wrap">
+
+<p class="kicker">明刻四卷 · 通读与候选</p>
+<h1>《遁甲演义》通读：四层盘，一个转盘环</h1>
+
+<section style="margin-top:0">
+  <div class="chain" role="list" aria-label="起局链路">
+    <div class="node" role="listitem"><span class="n">节气</span><span class="m">24 气 × 3 元 = 72 局<span class="tag">模 24</span></span></div>
+    <div class="arrow" aria-hidden="true">↓</div>
+    <div class="node" role="listitem"><span class="n">三元</span><span class="m">5 日一元，甲己为符头；超、接、正授、闰</span></div>
+    <div class="arrow" aria-hidden="true">↓</div>
+    <div class="node" role="listitem"><span class="n">局数 1–9</span><span class="m">阳遁顺仪逆奇，阴遁逆仪顺奇<span class="tag">模 9</span></span></div>
+    <div class="arrow" aria-hidden="true">↓</div>
+    <div class="node" role="listitem"><span class="n">地盘九干</span><span class="m">戊己庚辛壬癸丁丙乙，九干各占一宫</span></div>
+    <div class="arrow" aria-hidden="true">↓</div>
+    <div class="node" role="listitem"><span class="n">六甲旬 → 值符星 / 值使门</span><span class="m">旬首仪落宫的本位星与本位门，十时一换<span class="tag">查表</span></span></div>
+    <div class="arrow" aria-hidden="true">↓</div>
+    <div class="node" role="listitem"><span class="n">天盘 · 八门 · 八神</span><span class="m">同走后天八卦方位环 1-8-3-4-9-2-7-6，阳顺阴逆<span class="tag">模 8</span></span></div>
+  </div>
+  <p class="claim">从节气到四层盘，每一步都只是模 9 或模 8 的循环与平移，全书没有一个数字需要另记硬表。</p>
+</section>
+
+<section>
+  <p class="eyebrow">01 · 四卷地图</p>
+  <h2>四卷各自管什么</h2>
+  <p class="lead">卷一给数术与起例，卷二给格局，卷三给星与两则完整算例，卷四落进符咒操作。</p>
+  <div class="mod"><div class="num">01</div><div class="body"><b>卷一 · 起例与赋</b><span>遁甲源流（4320→1080→72→18 四层数）、年家/月家/日家/时家四家起例、烟波钓叟赋、八门九星逐时移宫诀、超神接气置闰、论本命行年。</span></div></div>
+  <div class="mod"><div class="num">02</div><div class="body"><b>卷二 · 格局册</b><span>天/地/人三遁与神鬼风云龙虎诸遁、三诈五假、十干克应诸格、五不遇、三奇入墓、六仪击刑、伏吟反吟、门迫、天网、天三门地四户地私门、太冲天马、亭亭白奸、三胜宫五不击。</span></div></div>
+  <div class="mod"><div class="num">03</div><div class="body"><b>卷三 · 九星与算例</b><span>九星所属与旺相休囚、九星十二时辰克应（占验断辞）、八神吉凶、三奇喜怒、冬至阳遁与夏至阴遁时奇起例两则全盘算例、九星分野。</span></div></div>
+  <div class="mod"><div class="num">04</div><div class="body"><b>卷四 · 布局与符咒</b><span>奇遁布局法、玉女反闭诀（十二日图式、运筹）、禹步与诸咒、真人闭六戊、博奕孤虚、六甲出行诀、六甲阴符、禁敌法。</span></div></div>
+</section>
+
+<section>
+  <p class="eyebrow">02 · 与《奇门枢要》对表</p>
+  <h2>同一副骨架，立局法相反</h2>
+  <div class="tablebox">
+    <table>
+      <thead><tr><th>维度</th><th class="a">奇门枢要（已入 Lean 六模块）</th><th class="b">遁甲演义</th></tr></thead>
+      <tbody>
+        <tr><td class="k">立局法</td><td>拆补：交节即起上元，不置闰，明斥超神接气为「可哂」</td><td>超神接气置闰：符头先到为超，节先到为接，超九日以上且逢芒种大雪置闰十五日</td></tr>
+        <tr><td class="k">三元局表</td><td>72 局，每节三元，三元模 3 同链</td><td>同表，以十六句诗诀出之；24 组中 23 组逐值全合，小暑「八五二」倒乙</td></tr>
+        <tr><td class="k">地盘十八局</td><td>阳遁仪顺奇逆、阴遁反之，阴遁为阳遁镜像</td><td>同：阳一局诗「戊一己二…丁七丙八乙九」，阴九局诗反向；十八局全同</td></tr>
+        <tr><td class="k">值符值使</td><td>闭式 <code>wrap9(k+f)</code>／<code>wrap9(k+9−f)</code>，值使一时一宫</td><td>同，并明列六旬星门表（甲子蓬休…甲寅心开），五宫寄坤用死门</td></tr>
+        <tr><td class="k">盘层</td><td>地盘、天盘（值符值使飞盘）</td><td>四层：地盘、天盘、八门、八神（九星随天盘转）</td></tr>
+        <tr><td class="k">断格</td><td>旺衰、从化、期应、刑</td><td>整册格局：三遁九遁、三诈五假、十干克应约二十格、五不遇、入墓、击刑、伏吟反吟、门迫、天网</td></tr>
+        <tr><td class="k">起例范围</td><td>只时家</td><td>年家、月家、日家、时家四家并列</td></tr>
+        <tr><td class="k">符咒</td><td>无</td><td>卷四：玉女反闭、真人闭六戊、六甲阴符、禁敌法</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">两书地盘、局表、值符值使同一套算法，分歧只在「怎么把日子装进三元」：枢要拆补，演义置闰。</p>
+</section>
+
+<section>
+  <p class="eyebrow">03 · 五条骨架上的位置</p>
+  <h2>属「按时起局」一路，四层盘</h2>
+  <dl>
+    <dt>输入源</dt>
+    <dd>按时起局：节气定三元、甲己符头定日界，与周易、卜筮正宗的随机起卦分道。</dd>
+    <dt>循环</dt>
+    <dd>地盘走九宫数序（模 9）；天盘、八门、八神三者同走后天八卦方位环 <code>1-8-3-4-9-2-7-6</code>（模 8），中五寄坤二。</dd>
+    <dt>对合</dt>
+    <dd>伏吟＝环上零平移（星归本位），反吟＝九宫镜像 <code>g ↦ 10−g</code>（星对宫），两者皆对合。</dd>
+    <dt>起例</dt>
+    <dd>节气→三元→局；六甲旬→值符星/值使门；时干→值符落宫；时支→值使落宫。</dd>
+    <dt>表是生成的</dt>
+    <dd>72 局表、六旬星门表、八神八位、八门八位、天盘九干，全部由环平移加旬序生成，无一处需另记。</dd>
+  </dl>
+</section>
+
+<section>
+  <p class="eyebrow">04 · 本轮核过的硬锚</p>
+  <h2>十三个可复算的数</h2>
+  <div class="tablebox">
+    <table>
+      <thead><tr><th>项</th><th>书证</th><th>结果</th></tr></thead>
+      <tbody>
+        <tr><td class="k">节气三元局</td><td>卷一 阳遁/阴遁局诗十六句</td><td>71/72 值合，<span class="ng">小暑一条倒乙</span></td></tr>
+        <tr><td class="k">地盘十八局</td><td>阳一局、阴九局诗显式九位＋顺逆律</td><td class="ok">162/162</td></tr>
+        <tr><td class="k">六旬星门</td><td>卷一 时家奇门 阳一局、阴九局</td><td class="ok">12/12</td></tr>
+        <tr><td class="k">逐时移宫</td><td>卷一 八门九星逐时移宫诀</td><td class="ok">3/3</td></tr>
+        <tr><td class="k">时奇起例</td><td>万历二十五年四月十二丙午时（阳二局）、五月十一丙申时（阴三局）</td><td class="ok">两则全盘合</td></tr>
+        <tr><td class="k">八神排布</td><td>人遁段 阳一局丙寅、阴九局丙寅两例</td><td class="ok">16/16</td></tr>
+        <tr><td class="k">三遁</td><td>天遁二例、地遁二例、人遁一例</td><td class="ok">5/5</td></tr>
+        <tr><td class="k">玉女守门</td><td>甲子庚午、甲戌己卯、甲申戊子、甲午丁酉、甲辰丙午、甲寅乙卯</td><td class="ok">6/6，与局无关</td></tr>
+        <tr><td class="k">五不遇时</td><td>甲日庚午…癸日己未十例</td><td class="ok">10/10</td></tr>
+        <tr><td class="k">门迫</td><td>开三、休九、生一、景七、伤二、杜八、死一、惊三、惊四</td><td class="ok">9/9 门克宫</td></tr>
+        <tr><td class="k">太冲天马</td><td>卷二 天月将表，十二月 × 十二时</td><td class="ok">144/144</td></tr>
+        <tr><td class="k">日家奇门</td><td>卷一 日家奇门六十日二十组</td><td class="ok">60/60</td></tr>
+        <tr><td class="k">六仪击刑</td><td>与枢要 QiMenXing 击刑宫比对</td><td class="ok">6/6</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <p class="eyebrow">05 · 文本疑点</p>
+  <h2>七条待定</h2>
+  <dl>
+    <dt>疑一 · 小暑「八五二」</dt>
+    <dd>阴遁三元律为中元＝上元＋3、下元＝上元＋6（模 9），小暑上元八当出「八二五」；同段大暑七一四、立秋二五八、处暑一四七皆合律，枢要表亦作 (8,2,5)。</dd>
+    <dt>疑二 · 阴遁诗「逆甲寅庚七」</dt>
+    <dd>庚是甲申旬之仪，当作「甲申庚七」；阳遁诗正作「顺甲申庚三」，可对。</dd>
+    <dt>疑三 · 九星旺相表头</dt>
+    <dd>表头九列（旺相休囚旺相废休囚）而表只五列；按正文「休于生我、囚于官鬼、死于妻财」及各行内容，实为旺、相、休、死、囚五列。</dd>
+    <dt>疑四 · 日家起诀「乙巳鸡飞离界」</dt>
+    <dd>鸡为酉，离宫例列「乙酉丙戌丁亥、己酉庚戌辛亥」，当作乙酉或乙己（乙酉、己酉）。</dd>
+    <dt>疑五 · 天网高低两口径</dt>
+    <dd>赋作「一二网低…三至四宫行入墓，八九高强任西东」；卷二作「一二三四宫为尺寸低，五六七八宫为尺寸高」。</dd>
+    <dt>疑六 · 三奇入墓口径混用</dt>
+    <dd>乙临坤二（未）取五行墓，丁临艮八（丑）取阴干墓，丙临乾六（戌）取阳火墓；乙若依阴干当墓戌，丁若依五行亦当墓戌。</dd>
+    <dt>疑七 · 三胜宫四例与转盘环不合</dt>
+    <dd>阳三局丁卯时书生门七宫，环推在一宫；阴八局书生门四宫，恰是值使休门之宫；阳三局例「生门与丁奇合」按转盘当是丙奇。整段例待核。</dd>
+  </dl>
+</section>
+
+<section>
+  <p class="eyebrow">06 · 形式化候选</p>
+  <h2>十六条主线，三条备选</h2>
+  <p class="lead">每条都给硬锚与量级，按「纯 core Lean、零 sorry、公理面核对」的老规矩做。</p>
+  <div class="tablebox">
+    <table>
+      <thead><tr><th>#</th><th>候选</th><th>硬锚 · 量级</th></tr></thead>
+      <tbody>
+        <tr><td class="k">1</td><td>数术层级恒等式</td><td>4320＝24·3·5·12＝72·60＝4·1080；1080＝18·60＝2·540；小</td></tr>
+        <tr><td class="k">2</td><td>节气三元局表</td><td>诗十六句还原 72 局；阴遁中＝上＋3；含小暑疑点；中</td></tr>
+        <tr><td class="k">3</td><td>地盘十八局</td><td>阳一、阴九诗九位＋顺逆律，162 项与枢要同构；小</td></tr>
+        <tr><td class="k">4</td><td>值符值使六旬表</td><td>12 组星门＋五宫寄坤用死门；小</td></tr>
+        <tr><td class="k">5</td><td>逐时移宫与两算例</td><td>3 时显式＋阳二局、阴三局全盘（地盘/天盘/门/符使）；中</td></tr>
+        <tr><td class="k">6</td><td>转盘环与八神</td><td>环 1-8-3-4-9-2-7-6，阳顺阴逆，歌四等式，16 位；中</td></tr>
+        <tr><td class="k">7</td><td>三遁</td><td>天/地/人三盘条件＋五则算例；中</td></tr>
+        <tr><td class="k">8</td><td>玉女守门</td><td>六锚＝使门临地盘丁宫，h＝6−旬序，局无关，阴阳遁同；小</td></tr>
+        <tr><td class="k">9</td><td>三奇得使</td><td>六对（乙戌午、丙子申、丁辰寅），其中三对兼凶格；小</td></tr>
+        <tr><td class="k">10</td><td>五不遇时</td><td>十例；时干＝日干＋6，时支＝(6−日干) mod 10，只落子至酉；小</td></tr>
+        <tr><td class="k">11</td><td>三奇入墓与时干入墓</td><td>三奇三宫＋六时干墓支（丙戌、壬辰、丁丑、癸未、戊戌、己丑）；小</td></tr>
+        <tr><td class="k">12</td><td>六仪击刑与郭璞三合之刑</td><td>六项 6/6；水局刑东、火局刑南，六甲只落水火两局；小</td></tr>
+        <tr><td class="k">13</td><td>门迫、伏吟反吟、天网</td><td>九例门克宫；反吟＝镜像对合；时加六癸为天网（含高低口径分歧）；小</td></tr>
+        <tr><td class="k">14</td><td>年家月家日家起例</td><td>年 1/4/7 各六十年、月 1/7/4 各五年（镜像）、日三日一局 60/60；中</td></tr>
+        <tr><td class="k">15</td><td>月将加时盘</td><td>天马 144/144；三门＝天马＋{0,4,6}；亭亭＝天马−3；地四户四位；贵人二十项与地私门十二神顺逆；中</td></tr>
+        <tr><td class="k">16</td><td>十干克应格表</td><td>约二十格，四对对偶（乙辛、丁癸、丙庚、丙甲），庚为格主九条；中</td></tr>
+        <tr><td class="k">备</td><td>超神接气置闰</td><td>状态机＋2 气＝30 日 5 时 2 刻，24 气＝365.24 日，余 5.24 日；四则算例；大</td></tr>
+        <tr><td class="k">备</td><td>九星旺相休囚</td><td>9 星 × 5 态＝45 项，五行生克循环；含表头疑点；小</td></tr>
+        <tr><td class="k">备</td><td>九星分野</td><td>九宫州国与宿度九项，与太乙卷八分野异系；小</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <p class="eyebrow">07 · 不做形式化</p>
+  <h2>占验与符咒留在纸上</h2>
+  <ul>
+    <li>九星十二时辰克应（九星 × 十二时＝一百零八段断辞）——占验文字，无结构可钉。</li>
+    <li>卷四咒文、禹步、四纵五横、真人闭六戊、六甲阴符、禁敌法——操作序列与符式，不是可判定命题。</li>
+    <li>玉女反闭十二日图式——天门、地户、玉女三栏混用天干与卦名，无生成律，只可作查表，价值低。</li>
+    <li>亭亭白奸方表——四孟位循环，可并入候选 15，不单列。</li>
+  </ul>
+  <p class="note">核验口径：地盘、局表、值符值使三项与已入 Lean 的《奇门枢要》六模块逐值比对；算例均按转盘环（模 8）加中五寄坤二复推。书证文字据《遁甲演义》电子本（GBK 转 UTF-8，四卷，约四万四千字）；卷四卷端无「卷四」题字，自「奇遁布局法」起算。</p>
+</section>
+
+</div>
+</body>
+</html>
