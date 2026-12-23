@@ -59,6 +59,40 @@ License: MIT. To cite, see `CITATION.cff` (GitHub's "Cite this repository" butto
   center (the text's own arithmetic forces 中五 into the track: 9+3 = 12 positions ×
   3 years = 36, the 纪 length) followed by 绛宫明堂玉堂; 天乙 = 四神 fifteen years on,
   直符 twelve; the five 纪 heads 甲子庚子丙子壬子戊子 fall out of 36k mod 60.
+- `TaiYiShiJing.lean` — the ten-jing module from juan 7: 天皇/帝符 twenty cycles each
+  with four dwell-gods (16+4), 天时 twelve, 太尊 four, 飞鸟/三风/五风/八风 nine,
+  五行 five (odd palaces only, center included), 太乙数 seventy-two; clean orbits
+  (+1/+2/+4 mod 9) pinned by map equalities; start-pin convention r=1 from the
+  五风/八风 shangyuan anchors.
+- `TaiYiYangJiu.lean` — the calamity cycles from juan 7: 阳九 456×10 = 4560 per yuan,
+  百六 288×15 = 4320; transitions pinned at n ≡ 1 (mod period) by five 百六 and four
+  阳九 worked dates; 开元 +350 exact; the 百六 yuan numbering is off by two against
+  the 甲寅 anchor (see the issues list).
+- `FengXi1918.lean` — epoch-stratification probe: 19·s₁ − 18·s₂ = 2 has solution family
+  s₁ = 2+18t, s₂ = 2+19t; the unique gapless configuration is (2,2) for s₁ ≤ 17
+  (next solution (20,21) pushes the common epoch back ~90 millennia); irreducible
+  residual 480 = 2·gcd(4560,4320); joint state lcm 82080.
+- `JiuGongFenYe.lean` — juan 8 fenye tables: nine-gong → zhou (twelve entries),
+  gan/zhi → guo, the twelve xiu-groups with sky/earth degree sums 328/362
+  (mismatch with 365¼, flagged); structural theorem: the zhi order and the xiu-group
+  order are mod-12 inverse involutions, ten exact name matches, two synonym pairs.
+- `TaiYiJuan9.lean` — juan 9 warfare divination: the eight-palace sacrifice table
+  (direction, provisions, silk color); sacrifice direction = home direction rotated
+  one step counterclockwise mod 8 (all eight palaces); silk color = five-phase color
+  of the sacrifice direction; provision count = palace number for 4/6/7/8/9
+  (palaces 1–2 read three, flagged); the 28 mansions in four groups of seven;
+  the taisui-ge union exactly the six branches 午~亥.
+- `TaiYiJuan10.lean` — juan 10, the final juan: twelve-state ganzhi table; cross-juan
+  comparison — the gan-fenye agrees with juan 8 exactly at 甲乙丙庚壬 (wu-ji swapped,
+  yi/man/rong/di variants), the zhi-fenye differs at all twelve positions: two
+  divergent fenye traditions in one book; 月杀 meng-9/zhong-5/ji-1; the 望行人
+  lai/bu-lai number pairs satisfy a duiou theorem: each direction's lai set equals
+  its opposite's bu-lai set (all four).
+- `文本疑点清单.md` — the textual issues list: twenty flagged problems with positions,
+  received readings, and check directions, plus the multi-scribe hypothesis
+  (editorial voice in juan 10, Song-era additions, cross-juan system conflicts,
+  copyist slips, recurring corrupted characters). Every machine-checked claim is
+  reproducible in this repository.
 - `data/Zhouyi.txt` — the received text, all ten wings: 彖 象 文言 系辞 说卦 序卦 杂卦.
   说卦/杂卦 collated against the Daizhi repository copy; the rest from the user's source.
 
