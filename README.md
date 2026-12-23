@@ -322,7 +322,9 @@ License: MIT. To cite, see `CITATION.cff` (GitHub's "Cite this repository" butto
   - `DunJiaYanYi.txt` — 遁甲演义, four juan.
   - `YiMao.txt` — 易冒 base text; `YiMao_shidian.txt` — the 识典本 (康熙三年蟾溪草堂刻本),
     which keeps 占诫章第九十一 and the 动变/子属 blocks dropped from the base text.
-  - `BuShiZhengZong.txt` — 卜筮正宗.
+  - `BuShiZhengZong.txt` — 卜筮正宗 base text; `BuShiZhengZong_full.txt` — the filled-in
+    working text (seven blocks restored from 识典 HY0057 and a collated reference, one
+    misnumbered heading corrected, every insertion marked 【补自…】/【补文完】).
 - `docs/` — the reading reports (HTML): 太乙金镜式经卷一至五对勘报告,
   太乙人道命法通读与形式化候选, 遁甲演义通读与形式化候选, 易冒通读与形式化候选,
   卜筮正宗通读报告, 卜筮正宗底层四律, 四部古籍底层规律对照.
