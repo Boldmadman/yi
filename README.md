@@ -282,6 +282,29 @@ License: MIT. To cite, see `CITATION.cff` (GitHub's "Cite this repository" butto
   tie → inner trigram; 6 moving lines always → inner trigram (变阳＋变阴＝6, not necessarily
   3:3); tie only at 4 lines (2:2); total decision `nanNv` checked against every 卦 × 掩码.
   Readings R1–R6 for the ambiguous clauses are declared in the file header (issue 41).
+- `TaiYiRenDaoQiLi.lean` — 太乙人道命法 juan 697–698 opening rules: wan-fen-per-day unit,
+  sui-shi 3652425, qi-ce 152184.375, 60-year truncation 314.55 days, the three numbers
+  (tian = total mod 720 days, di = mod 72, ren = mod 12); the worked example totals
+  153100418.75 with 後八日 but yields 190 days vs the 188 used below — 後六日 gives
+  188/44/8 exactly (issue 58); the 小满 table entry is 1000 fen above 10 × qi-ce.
+- `TaiYiRenDaoTianPan.lean` — juan 698: heaven plate tianPan(m,h,p) = m+h−p mod 12
+  (a bijection, with its inverse diPos), the 命宫 forward/backward counts driven by
+  day-stem parity and sex (worked example 辰年己月寅时 → 未), the 身宫 count running
+  opposite to 命宫 (→ 辰), and the twelve palace names laid out from 命.
+- `TaiYiRenDaoShen.lean` — juan 697 twelve spirits: 小游 (8-palace ring, 24 count cycle),
+  文昌 (18 slots, 乾坤 double-held, lodging 乾亥/艮寅/巽巳/坤申), 计神 (12 reversed),
+  始击 (from 艮, count to 文昌), and the four gods 四神/飞符/天乙/地乙 sharing one
+  twelve-palace order 亥午寅卯辰酉申子巳戌未丑 — all four worked examples fit it.
+- `TaiYiRenDaoLuMa.lean` — juan 698 飞禄/飞马: 长生 table, direction from the day stem
+  and sex (opposite for 马), 官禄/疾厄 three-year stays, 黑符 stem table (庚 → 申).
+- `TaiYiRenDaoSiJi.lean` — juan 698 五福 (19 per palace from 亥), 君基 (30 from 戌),
+  臣基 (3 from 戌), 民基 (1 from 戌); the four end-number tables reproduced segment by
+  segment; periods 228/360/36/12; 下天盘 positions in the juan-698 example.
+- `TaiYiRenDaoXian.lean` — juan 698 limits: 大游真限 (六合 start, 12-palace ring,
+  85 years), 阳九限 (day-stem 化气 palace, 5 then 10-year steps), 大运, and 百六限
+  (stem/branch numbers + 纳音 + 55 mod 60): the 辛未/庚寅 example sums to 111 → 51,
+  forward lands on 壬戌 (as printed) while backward lands on 庚辰 — the example
+  contradicts 「退一位逆數」 (issue 59).
 - `文本疑点清单.md` — the textual issues list: twenty flagged problems with positions,
   received readings, and check directions, plus the multi-scribe hypothesis
   (editorial voice in juan 10, Song-era additions, cross-juan system conflicts,
