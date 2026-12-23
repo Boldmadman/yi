@@ -102,6 +102,53 @@ License: MIT. To cite, see `CITATION.cff` (GitHub's "Cite this repository" butto
   divergent fenye traditions in one book; 月杀 meng-9/zhong-5/ji-1; the 望行人
   lai/bu-lai number pairs satisfy a duiou theorem: each direction's lai set equals
   its opposite's bu-lai set (all four).
+- `BuShiNaYin.lean` — the sixty jiazi nayin: two independent mnemonics (5×12 group
+  verse and the 30-name list) agree on all 60; 30 names no duplicates; five phases
+  twelve each; every name's phase matches its element.
+- `BuShiWuXing.lean` — five-phase layer: sheng/ke cycles (ke = sheng²), stem and
+  branch phases, hidden stems of the twelve branches, the 02 attribute table checked
+  row by row, eight-palace phases, trigram bits and the two bagua numberings.
+- `BuShiLiuQin.lean` — six-relatives: five kin ↔ five phase relations bijection,
+  sheng/ke consistency, 原神/忌神/仇神 closure and uniqueness, the 用神 classification
+  table and the seven question–answer rules.
+- `BuShiZhiQian.lean` — coin casting: eight three-coin states → 7/8/9/6 with
+  1/3/3/1 distribution, trigram assembly, moving-line flip; changed hexagram = XOR
+  mask verified on all 4096 pairs; static hexagrams unchanged.
+- `BuShiBaGong.lean` — eight palaces: pure hexagram + flip masks give all 64 as a
+  bijection; 世 positions 6/1/2/3/4/5/4/3 and 应 three apart; 64 names match their
+  upper/lower trigram images (pure = 某为某, others start 上象下象).
+- `BuShiNaJia.lean` — 纳甲: eight trigrams × inner/outer stems and branches; laws
+  (outer branch = inner + 6, yang trigram → yang stems, branch step ±2); all 64×6
+  branch cells match the 02 装卦表; six-relatives match 380/384 with exactly four
+  cells flagged (离宫 four hexagrams' first line: rule gives 寅父, table prints 寅官;
+  the 03 table agrees with the rule); 世应 64/64.
+- `BuShiLiuShou.lean` — six beasts: day-stem starting beast (甲乙青龙 … 壬癸玄武),
+  six-line cycle, the book's 甲乙/丙丁 examples, permutation property, six domain
+  summaries.
+- `BuShiGuaShen.lean` — monthly body: yang 世 counts from 子, yin 世 from 午 up to the
+  世 line; anchors 姤 = 午, 否 = 申; distribution 寅卯申酉 eight each, others four.
+- `BuShiXunKong.lean` — void and month break: 60-day xun voids, the six-xun table
+  line by line, void branches absent from their own xun, each branch void on ten
+  days; 月破 = +6 involution; 真空 by season.
+- `BuShiGuanXi.lean` — branch relations: 三合 (four cosets mod 4, equal steps of 4),
+  六冲/六合/六害 involutions, 六破 pairs, 三刑 as a permutation with cycle structure
+  3+3+2+1+1+1+1.
+- `BuShiFanYin.lean` — 反吟 and 伏吟: hexagram fan-yin = the 32 pairs from the four
+  opposing trigram pairs (book's four examples pinned); line fan-yin only 坤↔巽;
+  伏吟 = branch-identical changes, 18 pairs by the nayin rule (book lists 14; the
+  four extra lie in the 乾/震 group).
+- `BuShiJinTui.lean` — advancing/retreating spirits: the eight advance pairs, retreat
+  as the inverse, same-phase invariant, cycle structure (earth 4-cycle + four 2-cycles),
+  the four cardinal branches have neither.
+- `BuShiChangSheng.lean` — twelve stages: starts (fire 寅, metal 巳, water/earth 申,
+  wood 亥), 墓/绝 matching juan 4, 禄 table (临官 for the four non-earth phases; earth
+  follows fire), 驿马 = clash of the san-he head, 贵人 table; 羊刃 absent from the
+  body text (noted).
+- `BuShiYingQi.lean` — response timing subset (冲空, 填实, 冲飞生伏, 出旬, 冲合
+  commute), six worked examples pinned cell by cell, and the 130 case records:
+  names resolve to the 64-hexagram order, palace distribution 21/14/19/13/18/15/12/18,
+  129 of 130 headers agree with the eight-palace rule (one flagged: 水风井之风泽中孚
+  labelled 兑金), void column 127 entries all in the six-xun table.
 - `文本疑点清单.md` — the textual issues list: twenty flagged problems with positions,
   received readings, and check directions, plus the multi-scribe hypothesis
   (editorial voice in juan 10, Song-era additions, cross-juan system conflicts,
