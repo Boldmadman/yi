@@ -49,42 +49,47 @@ def zhouGZ : Nat → Nat × Nat
 theorem zhouGZ_coverage :
     (List.range 12).all (fun i => zhouGZ i ≠ (99, 99)) = true := by decide
 
+/-- 显式经 `String.ofList` 构造字符串，使 `String.ofList`、`Char.ofNat` 进入依赖闭包
+    （导出重放时内核归约字符串字面量所需）。 -/
+abbrev tyS (cs : List Char) : String := String.ofList cs
+
 /-! ### 卷十干支分野表及跨卷对照 -/
 
 /-- 卷八天干分野（甲起）。 -/
 def ganGu8 : Nat → String
-  | 0 => "齐" | 1 => "东夷" | 2 => "楚" | 3 => "南蛮" | 4 => "韩"
-  | 5 => "魏" | 6 => "秦" | 7 => "西戎" | 8 => "燕" | 9 => "北狄" | _ => ""
+  | 0 => tyS ['齐'] | 1 => tyS ['东','夷'] | 2 => tyS ['楚'] | 3 => tyS ['南','蛮'] | 4 => tyS ['韩']
+  | 5 => tyS ['魏'] | 6 => tyS ['秦'] | 7 => tyS ['西','戎'] | 8 => tyS ['燕'] | 9 => tyS ['北','狄'] | _ => tyS []
 
 /-- 卷十天干分野（甲起）：丁作南夷、戊魏己韩、辛西夷、癸北夷。 -/
 def ganGu10 : Nat → String
-  | 0 => "齐" | 1 => "东夷" | 2 => "楚" | 3 => "南夷" | 4 => "魏"
-  | 5 => "韩" | 6 => "秦" | 7 => "西夷" | 8 => "燕" | 9 => "北夷" | _ => ""
+  | 0 => tyS ['齐'] | 1 => tyS ['东','夷'] | 2 => tyS ['楚'] | 3 => tyS ['南','夷'] | 4 => tyS ['魏']
+  | 5 => tyS ['韩'] | 6 => tyS ['秦'] | 7 => tyS ['西','夷'] | 8 => tyS ['燕'] | 9 => tyS ['北','夷'] | _ => tyS []
 
 /-- 跨卷对照：天干同名恰在甲乙丙庚壬五位；余五位异（戊己互换、三处夷蛮戎狄异写）。 -/
 theorem gan_agree_set :
     (List.range 10).all (fun i =>
       (ganGu8 i = ganGu10 i) = (i = 0 ∨ i = 1 ∨ i = 2 ∨ i = 6 ∨ i = 8)) = true := by
-  decide
+  rfl
 
 /-- 卷八地支分野（子起）。 -/
 def zhiGu8 : Nat → String
-  | 0 => "齐" | 1 => "吴" | 2 => "燕" | 3 => "宋" | 4 => "郑" | 5 => "楚"
-  | 6 => "周" | 7 => "秦" | 8 => "晋" | 9 => "赵" | 10 => "鲁" | 11 => "卫" | _ => ""
+  | 0 => tyS ['齐'] | 1 => tyS ['吴'] | 2 => tyS ['燕'] | 3 => tyS ['宋'] | 4 => tyS ['郑'] | 5 => tyS ['楚']
+  | 6 => tyS ['周'] | 7 => tyS ['秦'] | 8 => tyS ['晋'] | 9 => tyS ['赵'] | 10 => tyS ['鲁'] | 11 => tyS ['卫'] | _ => tyS []
 
 /-- 卷十地支分野（子起）：子周丑韩寅楚卯郑辰晋巳吴午秦未宋申齐酉鲁戌赵亥燕。 -/
 def zhiGu10 : Nat → String
-  | 0 => "周" | 1 => "韩" | 2 => "楚" | 3 => "郑" | 4 => "晋" | 5 => "吴"
-  | 6 => "秦" | 7 => "宋" | 8 => "齐" | 9 => "鲁" | 10 => "赵" | 11 => "燕" | _ => ""
+  | 0 => tyS ['周'] | 1 => tyS ['韩'] | 2 => tyS ['楚'] | 3 => tyS ['郑'] | 4 => tyS ['晋'] | 5 => tyS ['吴']
+  | 6 => tyS ['秦'] | 7 => tyS ['宋'] | 8 => tyS ['齐'] | 9 => tyS ['鲁'] | 10 => tyS ['赵'] | 11 => tyS ['燕'] | _ => tyS []
 
 /-- 跨卷对照：地支十二位逐位全异——两卷各承一套分野传统（疑 18）。 -/
 theorem zhi_all_differ :
-    (List.range 12).all (fun i => zhiGu8 i ≠ zhiGu10 i) = true := by decide
+    (List.range 12).all (fun i => zhiGu8 i ≠ zhiGu10 i) = true := by rfl
 
 /-- 国集差异：卷十有韩无卫，卷八有卫无韩。 -/
 theorem sets_differ :
-    ((List.range 12).all (fun i => zhiGu10 i ≠ "卫") ∧
-     (List.range 12).all (fun i => zhiGu8 i ≠ "韩")) = true := by decide
+    (List.range 12).all (fun i => zhiGu10 i ≠ "卫") = true ∧
+    (List.range 12).all (fun i => zhiGu8 i ≠ "韩") = true := by
+  exact ⟨rfl, rfl⟩
 
 /-! ### 月杀 -/
 
