@@ -15,9 +15,13 @@ License: MIT. To cite, see `CITATION.cff` (GitHub's "Cite this repository" butto
 - `Luoshu.lean` — the three-by-three magic square: uniqueness up to the eight symmetries,
   center pinned at 5 by pure arithmetic.
 - `GuoGua.lean` — the complement involution (错): no fixed points, commutes with 综,
-  Klein four-group action; orbit structure 64 = 4×2 + 12×4.
+  Klein four-group action; orbit structure 64 = 8×2 + 12×4.
 - `HuTi.lean` — the interlocking trigrams (互): exactly sixteen distinct 互卦,
   self-互 only 乾坤, second-generation 互 lands in 乾坤既济未济.
+- `HuTiParam.lean` — the interlocking parameter family on 2m bits: kernel of size 4
+  (m ≥ 2), image of size 2^(2m−2), square image 2^(2m−4) (m ≥ 3), H⁴ = H² exactly
+  when m ≤ 3; at m = 3 it matches `HuTi` (image 互卦十六, square image [0,21,42,63]).
+  Related: arXiv:2610.33676.
 - `DaYan.lean` — the divination probabilities: 3/16, 7/16, 5/16, 1/16 under the
   classical residue-class model; where the exact split-uniform model diverges (first cast only).
 - `QuXiang.lean` — the eight trigrams: mnemonics checked line by line, 父母六子,
