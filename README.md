@@ -400,7 +400,9 @@ License: MIT. To cite, see `CITATION.cff` (GitHub's "Cite this repository" butto
   palace element and line element (同我兄弟 生我父母 我生子孙 克我官鬼 我克妻财);
   京房八宫: 64 hexagram names, no repeat no gap; 世位 6 1 2 3 4 5 4 3 with 应 three lines
   away; seven worked examples (大有 履 损 涣 师 解 蒙) recomputed; 大有's six 六亲 line
-  by line.
+  by line; 生 = +1 and 克 = +2 in the five-element cycle (mod 5), and 六亲 is exactly the
+  difference (line element − palace element) mod 5: 0 兄弟 1 子孙 2 妻财 3 官鬼 4 父母,
+  checked on all 25 pairs.
 - `BaZhai.lean` — 八宅: the eight stars are the eight XOR masks on three lines (Z₂³), the
   大游年 song's eight lines equal the XOR table pointwise; four auspicious, four
   inauspicious; star elements 2/2/2/1/1; 东四/西四; 04's 文昌位 table (eight rows, nine
@@ -451,7 +453,7 @@ License: MIT. To cite, see `CITATION.cff` (GitHub's "Cite this repository" butto
   断解讲义, 阳宅阴宅秘旨, 阳宅犯煞化解归纳, 太素梅花易数, 面相学, 完整阳宅讲义笔记版 and
   紫微斗数全集 — eleven text defects (row counts, missing rows, two palace orders, a 六害
   row off by one, five corrupted 纳音 names, a 庙旺 song naming 卯 with no 卯 row), plus
-  the seven Lean modules now in this repository (59 theorems, zero sorry).
+  the seven Lean modules now in this repository (61 theorems, zero sorry).
 - `data/` — the base texts the modules were checked against:
   - `Zhouyi.txt` — the received Zhouyi, all ten wings: 彖 象 文言 系辞 说卦 序卦 杂卦
     (说卦/杂卦 collated against the Daizhi repository copy; the rest from the user's source).

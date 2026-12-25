@@ -30,6 +30,8 @@ import MeiHua
 #print axioms zwHongLuan_tianXi
 #print axioms lyNaJia_48
 #print axioms lyNaJia_tongYinYang
+#print axioms lyShengKe_mod5
+#print axioms lyLiuQin_is_mod5
 #print axioms lyLiuQin_five
 #print axioms lyBaGong_64
 #print axioms lyShiYing

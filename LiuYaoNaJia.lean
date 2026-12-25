@@ -67,6 +67,26 @@ def lyLiuQin (g x : String) : String :=
   else if (lyKe.filter (fun p => p.2 == g)).map (·.1) == [x] then "官鬼"
   else "妻财"
 
+/-- 五行生序：木 0 火 1 土 2 金 3 水 4。 -/
+def lyWuXing5 : List String := ["木","火","土","金","水"]
+
+/-- 五行在生序中的序号。 -/
+def lyIdx5 (s : String) : Nat := (lyWuXing5.findIdx? (fun t => t == s)).getD 0
+
+/-- 生序上相生为 +1、相克为 +2（模 5）。 -/
+theorem lyShengKe_mod5 :
+    lySheng.all (fun p => (lyIdx5 p.2 + 5 - lyIdx5 p.1) % 5 == 1) = true ∧
+    lyKe.all (fun p => (lyIdx5 p.2 + 5 - lyIdx5 p.1) % 5 == 2) = true := by decide
+
+/-- 六亲只由「爻五行 − 宫五行」模 5 的差决定：0 兄弟、1 子孙、2 妻财、3 官鬼、4 父母。 -/
+def lyLiuQinMod (g x : String) : String :=
+  match (lyIdx5 x + 5 - lyIdx5 g) % 5 with
+  | 0 => "兄弟" | 1 => "子孙" | 2 => "妻财" | 3 => "官鬼" | _ => "父母"
+
+/-- 25 组（宫五行 × 爻五行）逐对核对：六亲＝模 5 之差，与生克函数逐字一致。 -/
+theorem lyLiuQin_is_mod5 :
+    (lyWuXing5.all (fun g => lyWuXing5.all (fun x => lyLiuQin g x == lyLiuQinMod g x))) = true := by decide
+
 /-- 六亲五类各归一。 -/
 theorem lyLiuQin_five :
     lyLiuQin "金" "金" = "兄弟" ∧ lyLiuQin "金" "土" = "父母" ∧
