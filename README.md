@@ -478,7 +478,8 @@ License: MIT. To cite, see `CITATION.cff` (GitHub's "Cite this repository" butto
 - `docs/` — the reading reports (HTML): 太乙金镜式经卷一至五对勘报告,
   太乙人道命法通读与形式化候选, 遁甲演义通读与形式化候选, 易冒通读与形式化候选,
   卜筮正宗通读报告, 卜筮正宗底层四律, 四部古籍底层规律对照, 奇门遁甲统宗通读与形式化候选,
-  撼龙经通读与形式化候选.
+  撼龙经通读与形式化候选, 第一批八种底层规律对照 (七模块落地后：取数→取模、模 5 生克、
+  三爻异或、奇偶配对、缺角律).
 
 Calibration run for a pipeline: propose, dedup, pin. This one is pinned and known —
 exactly what a calibration should catch.

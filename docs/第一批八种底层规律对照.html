@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第一批八种底层规律对照</title>
+<!--
+本页规范
+页面任务=机制对照：把七件模块里已证的部分抽成共同结构（取数→取模、模 5 生克、三爻异或、奇偶配对、缺角律）
+阅读问题=读完能回答：八种书里能被证明的东西，共用哪几套底层结构；哪些只是同一结构的不同投影
+视觉风格=算稿纸面与朱批：浅纸底承载墨色正文，朱砂只点在编号、箭头与关键差位，墨青只作对读第二方
+视觉锚点=开场「数→取数规则→模→名→关系」链路示意（机制不可拍，用 HTML 节点）
+配色推演=材料为算稿纸面（近白微暖）、墨、朱砂；bg 由纸面浅淡化 #f6f5f0，ink #1b1c1a，soft #ebe9e1，line #d5d3c8，accent 朱砂 #b23f28，accent-2 墨青 #35595d，warn #8a5a1f，good #3f6b47；非品牌套复刻
+本页版式=编号模块（上下分行：01 · 眉标）＋账本对照表＋细线词条＋问句标题段
+栏目标=七模块落地 · 底层规律
+开场媒介=关系示意（HTML 链路节点，390px 单列纵向）
+图下主张=七件模块里被证的部分，起例只做两件事：取数，取模
+本页附属=页末限制与复算路径
+首屏冒险=标题尺度
+示意角色=链路示意证明「取数→取模」；五行环证明生 +1 克 +2；掩码表证明八星即三爻异或
+-->
+<style>
+:root{
+  --bg:#f6f5f0; --ink:#1b1c1a; --ink-soft:#5c5b54; --soft:#ebe9e1;
+  --line:#d5d3c8; --accent:#b23f28; --accent-2:#35595d;
+  --warn:#8a5a1f; --good:#3f6b47;
+}
+*{box-sizing:border-box}
+html{background-color:var(--bg)}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+  font-size:16px; line-height:1.75;
+  -webkit-text-size-adjust:100%;
+}
+.page{max-width:760px;margin:0 auto;padding:28px 22px 56px}
+.eyebrow{
+  font-size:13px;letter-spacing:.14em;color:var(--accent);font-weight:400;
+  margin:0 0 6px;padding-bottom:6px;border-bottom:1px solid var(--line);display:inline-block;
+}
+h1{font-size:30px;line-height:1.3;margin:10px 0 22px;font-weight:700;letter-spacing:.01em}
+h2{font-size:21px;line-height:1.4;margin:0 0 12px;font-weight:700}
+h3{font-size:17px;margin:0 0 8px;font-weight:700}
+p{margin:0 0 12px}
+.sec{margin-top:56px}
+.sec-head{display:block;margin-bottom:14px}
+.sec-tag{display:block;font-size:13px;letter-spacing:.1em;color:var(--accent);margin-bottom:4px}
+.sec-title{display:block;font-size:22px;font-weight:700;line-height:1.35}
+.lead{color:var(--ink);margin-bottom:14px}
+.note{color:var(--ink-soft);font-size:13.5px;line-height:1.65}
+/* 开场链路 */
+.chain{display:grid;grid-template-columns:minmax(0,1fr);gap:0;margin:0 0 8px}
+.node{
+  border:1px solid var(--line);background:var(--soft);border-radius:4px;
+  padding:10px 14px;font-size:15.5px;line-height:1.5;
+}
+.node b{font-weight:700}
+.node .sub{display:block;color:var(--ink-soft);font-size:13px}
+.arrow{
+  text-align:center;color:var(--accent);font-size:15px;line-height:1.5;padding:2px 0;
+}
+.arrow::after{content:"↓"}
+.claim{
+  font-size:16px;font-weight:700;line-height:1.7;margin:10px 0 0;
+  padding:12px 14px;background:var(--soft);border-radius:4px;
+}
+/* 表格 */
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:4px;margin:14px 0}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:14.5px}
+thead th{
+  background:var(--soft);text-align:left;font-weight:700;padding:9px 12px;
+  border-bottom:1px solid var(--line);white-space:nowrap;
+}
+tbody td{padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+tbody tr:last-child td{border-bottom:none}
+td code,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13.5px}
+/* 词条 */
+dl{margin:12px 0 0}
+dt{font-weight:700;margin-top:14px}
+dd{margin:2px 0 0;color:var(--ink)}
+dl .src{color:var(--ink-soft);font-size:13.5px}
+/* 数字流 */
+.flow{list-style:none;margin:12px 0 0;padding:0}
+.flow li{
+  display:flex;gap:10px;align-items:baseline;padding:9px 0;border-bottom:1px solid var(--line);
+}
+.flow li:last-child{border-bottom:none}
+.flow .num{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:15px;font-weight:700;color:var(--accent);white-space:nowrap}
+.flow .txt{font-size:15px}
+/* 掩码网格 */
+.mask{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:14px 0 0}
+.mask div{
+  border:1px solid var(--line);border-radius:4px;padding:8px 12px;background:#fbfaf6;
+  font-size:14.5px;display:flex;justify-content:space-between;gap:8px;align-items:baseline;
+}
+.mask span.bits{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--ink-soft);font-size:13px}
+.mask span.ji{color:var(--good);font-weight:700}
+.mask span.xiong{color:var(--warn);font-weight:700}
+figure{margin:14px 0 0}
+figure svg{display:block;width:100%;height:auto}
+figcaption{color:var(--ink-soft);font-size:13.5px;line-height:1.65;margin-top:6px}
+.foot{margin-top:56px;border-top:1px solid var(--line);padding-top:16px}
+.foot p{font-size:14px;color:var(--ink-soft)}
+@media (min-width:640px){
+  h1{font-size:34px}
+  .mask{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+</style>
+</head>
+<body data-visualization-style="knowledge-technology">
+<main class="page">
+
+<header>
+  <p class="eyebrow">七模块落地 · 底层规律</p>
+  <h1>八种书，七件模块，一套模数</h1>
+</header>
+
+<section aria-label="开场示意">
+  <div class="chain">
+    <div class="node"><b>数</b><span class="sub">笔画、字数、支序、卦位、甲子序</span></div>
+    <div class="arrow" aria-hidden="true"></div>
+    <div class="node"><b>取数规则</b><span class="sub">算不算折、加不加时辰、取总笔画还是卦数和</span></div>
+    <div class="arrow" aria-hidden="true"></div>
+    <div class="node"><b>模</b><span class="sub">8（卦）· 6（爻）· 12（支）· 10（干）· 60（甲子）· 5（五行）· 9（紫白）</span></div>
+    <div class="arrow" aria-hidden="true"></div>
+    <div class="node"><b>名</b><span class="sub">卦、爻位、干支、五行、星</span></div>
+    <div class="arrow" aria-hidden="true"></div>
+    <div class="node"><b>关系</b><span class="sub">生克差、三爻异或、同阴阳</span></div>
+  </div>
+  <p class="claim">七件模块里被证明的部分，起例只做两件事：取数，取模；其余都是同一张干支五行表的投影。</p>
+</section>
+
+<section class="sec">
+  <span class="sec-head"><span class="sec-tag">01 · 模数表</span><span class="sec-title">四张表的起例，只差模数</span></span>
+  <p class="lead">同一个「取数→取模」骨架，换模数就换出一套术。梅花两法共用模 8 与模 6，争的只是取数规则；紫微、六爻、八宅、纳音各占一个模。</p>
+  <div class="tw">
+    <table>
+      <thead><tr><th>系统</th><th>取数</th><th>模</th><th>余 0 的处理</th></tr></thead>
+      <tbody>
+        <tr><td>梅花 · 上卦／下卦</td><td>字之笔画</td><td>8</td><td>作坤</td></tr>
+        <tr><td>梅花 · 动爻</td><td>笔画和，或卦数和</td><td>6</td><td>作上爻 6</td></tr>
+        <tr><td>紫微 · 流年星</td><td>支序</td><td>12</td><td>—</td></tr>
+        <tr><td>紫微 · 禄存</td><td>十干</td><td>10 干 → 8 支</td><td>—</td></tr>
+        <tr><td>六爻 · 纳甲</td><td>八经卦 × 六爻</td><td>48 干支</td><td>—</td></tr>
+        <tr><td>六爻 · 世位</td><td>宫次（本宫至归魂）</td><td>8 项序列</td><td>—</td></tr>
+        <tr><td>八宅 · 八星</td><td>门卦、位卦各三爻</td><td>8（三爻异或）</td><td>—</td></tr>
+        <tr><td>纳音</td><td>六十甲子两两一组</td><td>30</td><td>—</td></tr>
+        <tr><td>一百二十分金</td><td>六十甲子两轮</td><td>120 → 用 48</td><td>—</td></tr>
+        <tr><td>紫白 · 飞布</td><td>九位一周</td><td>9</td><td>—</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">梅花两法的模结构已入模：卦数加八不换卦、爻数加六不换爻（各对 100 个数逐一验证）。三家差异只在取数——邵、沈用两字笔画总和取动爻，张用「上卦数＋下卦数」。</p>
+</section>
+
+<section class="sec">
+  <span class="sec-head"><span class="sec-tag">02 · 模 5</span><span class="sec-title">生克是五行环上的两步</span></span>
+  <p class="lead">五行排成一圈：木 0、火 1、土 2、金 3、水 4。相生走一步（+1），相克走两步（+2）——两套关系都只是这一圈的位移。</p>
+  <figure>
+    <svg viewBox="0 0 320 292" role="img" aria-label="五行环：外圈相生每步加一，内五角相克每步加二">
+      <defs>
+        <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="#35595d"></path>
+        </marker>
+        <marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="#b23f28"></path>
+        </marker>
+      </defs>
+      <!-- 生：外圈五边 -->
+      <g stroke="#35595d" stroke-width="1.6" fill="none" marker-end="url(#ah)">
+        <line x1="177.0" y1="57.3" x2="241.3" y2="104.1"></line>
+        <line x1="253.4" y1="137.6" x2="228.8" y2="213.0"></line>
+        <line x1="200.7" y1="234.9" x2="121.3" y2="234.9"></line>
+        <line x1="91.8" y1="214.9" x2="67.2" y2="139.5"></line>
+        <line x1="77.1" y1="105.3" x2="141.4" y2="58.5"></line>
+      </g>
+      <!-- 克：内五角 -->
+      <g stroke="#b23f28" stroke-width="1.4" stroke-dasharray="5 4" fill="none" marker-end="url(#ak)">
+        <line x1="166.5" y1="65.0" x2="214.6" y2="213.0"></line>
+        <line x1="204.7" y1="222.6" x2="78.7" y2="131.1"></line>
+        <line x1="81.1" y1="117.6" x2="236.9" y2="117.6"></line>
+        <line x1="242.9" y1="129.9" x2="116.9" y2="221.4"></line>
+        <line x1="104.8" y1="214.9" x2="152.9" y2="66.9"></line>
+      </g>
+      <!-- 节点 -->
+      <g font-size="15" font-weight="700" text-anchor="middle" fill="#1b1c1a">
+        <circle cx="160" cy="45" r="17" fill="#f6f5f0" stroke="#1b1c1a" stroke-width="1"></circle>
+        <text x="160" y="50">木</text>
+        <circle cx="259.9" cy="117.6" r="17" fill="#f6f5f0" stroke="#1b1c1a" stroke-width="1"></circle>
+        <text x="259.9" y="122.6">火</text>
+        <circle cx="221.7" cy="234.9" r="17" fill="#f6f5f0" stroke="#1b1c1a" stroke-width="1"></circle>
+        <text x="221.7" y="239.9">土</text>
+        <circle cx="98.3" cy="234.9" r="17" fill="#f6f5f0" stroke="#1b1c1a" stroke-width="1"></circle>
+        <text x="98.3" y="239.9">金</text>
+        <circle cx="60.1" cy="117.6" r="17" fill="#f6f5f0" stroke="#1b1c1a" stroke-width="1"></circle>
+        <text x="60.1" y="122.6">水</text>
+      </g>
+      <!-- 序号 -->
+      <g font-size="13" text-anchor="middle" fill="#5c5b54">
+        <text x="160" y="20">0</text>
+        <text x="286" y="112">1</text>
+        <text x="243" y="264">2</text>
+        <text x="76" y="264">3</text>
+        <text x="32" y="112">4</text>
+      </g>
+    </svg>
+    <figcaption>青实线＝相生，走一步（+1）；朱虚线＝相克，走两步（+2）。五条生、五条克，都在这一个模 5 的圈上。</figcaption>
+  </figure>
+  <p>六亲就是这张圈上的差。以宫五行为原点，爻五行减宫五行模 5：0 同我兄弟、1 我生子孙、2 我克妻财、3 克我官鬼、4 生我父母。25 组（宫 × 爻）逐对核对，与逐条查表定义的六亲函数完全一致。</p>
+  <div class="tw">
+    <table>
+      <thead><tr><th>爻 − 宫（模 5）</th><th>关系</th><th>六亲</th></tr></thead>
+      <tbody>
+        <tr><td>0</td><td>同我</td><td>兄弟</td></tr>
+        <tr><td>1</td><td>我生</td><td>子孙</td></tr>
+        <tr><td>2</td><td>我克</td><td>妻财</td></tr>
+        <tr><td>3</td><td>克我</td><td>官鬼</td></tr>
+        <tr><td>4</td><td>生我</td><td>父母</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="sec">
+  <span class="sec-head"><span class="sec-tag">03 · 三爻异或</span><span class="sec-title">八宅的八个星，就是八个异或掩码</span></span>
+  <p class="lead">把一卦写成三爻位值（初爻 1、中爻 2、上爻 4，阳为 1）。门卦与位卦异或，得 0 到 7 的八个数，正好对八个星。大游年歌诀八句五十六个位置，逐位与异或表相同——歌诀不是另一套系统，是这张表的韵文。</p>
+  <div class="mask">
+    <div><span>伏位</span><span class="bits">000</span><span class="ji">吉</span></div>
+    <div><span>祸害</span><span class="bits">001</span><span class="xiong">凶</span></div>
+    <div><span>绝命</span><span class="bits">010</span><span class="xiong">凶</span></div>
+    <div><span>天医</span><span class="bits">011</span><span class="ji">吉</span></div>
+    <div><span>生气</span><span class="bits">100</span><span class="ji">吉</span></div>
+    <div><span>六煞</span><span class="bits">101</span><span class="xiong">凶</span></div>
+    <div><span>五鬼</span><span class="bits">110</span><span class="xiong">凶</span></div>
+    <div><span>延年</span><span class="bits">111</span><span class="ji">吉</span></div>
+  </div>
+  <p class="note">掩码按「初爻—中爻—上爻」位序写。八星吉凶四比四；五行木二（生气、伏位）、土二（天医、祸害）、金二（延年、绝命）、火一（五鬼）、水一（六煞）；东四卦坎离震巽与西四卦乾坤艮兑，四比四，恰分八卦不重不漏。</p>
+</section>
+
+<section class="sec">
+  <span class="sec-head"><span class="sec-tag">04 · 奇偶</span><span class="sec-title">为什么甲子是六十个</span></span>
+  <p class="lead">十干配十二支，两两同阴阳才配得上：阳干只配阳支，阴干只配阴支。10 × 12 的格子里只剩一半，60 个，一圈回到甲子。</p>
+  <ul class="flow">
+    <li><span class="num">10 × 12</span><span class="txt">干支全组合 120</span></li>
+    <li><span class="num">÷ 2</span><span class="txt">同阴阳配对，得六十甲子</span></li>
+    <li><span class="num">÷ 2</span><span class="txt">甲子两两同纳音，得 30 组；五行各 6 组</span></li>
+    <li><span class="num">× 2</span><span class="txt">六十甲子两轮成 120 分金；天干属丙丁庚辛者 48 可用，余 72</span></li>
+  </ul>
+  <p class="note">六爻纳甲的 48 个干支，逐条核对全部干支同阴阳——「净阴净阳」不是口诀，是 10 与 12 的公因数 2 逼出来的。</p>
+</section>
+
+<section class="sec">
+  <span class="sec-head"><span class="sec-tag">05 · 缺角律</span><span class="sec-title">表必缺角，缺在歌诀列了而表没抄</span></span>
+  <p class="lead">这一批最整齐的规律不是「有」，而是「缺」。缺的位置总落在口诀、歌诀或自注已经点名、而表里没抄的地方——所以多半是录入层，不是术理层。</p>
+  <dl>
+    <dt>二十四山缺一「艮」</dt>
+    <dd>阳龙十二字＋阴龙十一字，并集 23 山，二十四山减并集恰是「艮」。<span class="src">阳宅阴宅秘旨</span></dd>
+    <dt>庙旺歌有「卯」，表无卯</dt>
+    <dd>紫微庙旺表作庙巳酉、旺子、乐申亥，而第 460 行歌诀吉支含卯。<span class="src">紫微斗数全集</span></dd>
+    <dt>六害行不成表</dt>
+    <dd>凶星 47 行中 34 行是十二支排列，13 行是三合周期四结构；「六害」行作「卯子酉午」三复，不合标准六害（子未、丑午、寅巳、卯辰、申亥、酉戌）。<span class="src">紫微斗数全集</span></dd>
+    <dt>阳宅篇子、丑两行只记二字</dt>
+    <dd>阴宅篇十二支首选向一律三到四字；阳宅篇只「子」「丑」两支记二字（上局申辰、上宜作巽巳）。两篇逐字互异六支（子丑巳未申亥），按集合比五支，未支只差字序（甲卯乾亥／乾亥甲卯）。<span class="src">阳宅阴宅秘旨</span></dd>
+    <dt>罗星形列八星，缺文曲</dt>
+    <dd>九星罗星形只给了八个。<span class="src">撼龙经</span></dd>
+    <dt>文昌位八行九答</dt>
+    <dd>巽宅一条给两个答案（中宫、东南方），余七宅各一答。<span class="src">阳宅犯煞的化解方法归纳</span></dd>
+  </dl>
+</section>
+
+<section class="sec">
+  <span class="sec-head"><span class="sec-tag">06 · 边界</span><span class="sec-title">为什么 01 和 06 进不了模</span></span>
+  <p class="lead">第一批八种里，01 安宅神咒经（37 行）、06 面相学（76 行）没有起例：没有取数规则，也就没有模。它们只能录名单，做不了整表复算。其余六种有硬表，七件模块正落在这六种上。</p>
+</section>
+
+<section class="sec">
+  <span class="sec-head"><span class="sec-tag">07 · 复算</span><span class="sec-title">七件模块与它们证了什么</span></span>
+  <div class="tw">
+    <table>
+      <thead><tr><th>模块</th><th>底本</th><th>定理</th><th>钉住的核心</th></tr></thead>
+      <tbody>
+        <tr><td><code>ZiWeiBiao</code></td><td>紫微斗数全集</td><td>10</td><td>吉星 11、凶星 47（34＋13）、十二宫两序 10 宫互异、庙旺歌缺卯</td></tr>
+        <tr><td><code>ZiWeiQiLi</code></td><td>紫微斗数全集</td><td>12</td><td>五局、四化十干（庚壬两派）、命主身主各 12、禄存 8 支</td></tr>
+        <tr><td><code>LiuYaoNaJia</code></td><td>六爻阳宅讲义</td><td>9</td><td>纳甲 48 同阴阳、六亲＝模 5 之差、八宫 64 卦、世位序列</td></tr>
+        <tr><td><code>BaZhai</code></td><td>完整阳宅讲义、犯煞化解</td><td>8</td><td>八星＝三爻异或、大游年歌 56 位全同、吉凶四比四</td></tr>
+        <tr><td><code>ShuBiao</code></td><td>完整阳宅讲义</td><td>6</td><td>纳音 30 组、分金 48/72、双山十二组、紫白九星与飞布序</td></tr>
+        <tr><td><code>YinYangLong</code></td><td>阳宅阴宅秘旨</td><td>6</td><td>阴阳龙 23 山缺艮、两篇向表互异六支、未支异序</td></tr>
+        <tr><td><code>MeiHua</code></td><td>太素梅花易数</td><td>10</td><td>三法同例三卦、卦以八除、爻以六除、八经卦即八种三位串</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">合计 61 条定理，零 sorry；49 条只依赖 propext、Classical.choice、Quot.sound，12 条不依赖任何公理。仓库 <code>Boldmadman/yi</code>，提交 062e3b5；每模块可单文件编译，另有 <code>_check_batch1.lean</code> 逐条打印公理面。</p>
+</section>
+
+<div class="foot">
+  <p>本页只证明「表内一致、规则可复算」，不证明术数有效。缺角一律先归录入层候选，未对勘刻本前不下定论。底本为电子本，字数为去空白计；页面生成于 <time datetime="2026-12-26">2026 年 12 月 26 日</time>。</p>
+</div>
+
+</main>
+</body>
+</html>
