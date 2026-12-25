@@ -1,0 +1,62 @@
+import XuanKongPan
+import AiXing64
+import XiuTable
+import XiaoLiuRen
+
+#print axioms xkShan_24
+#print axioms xkShan_yinyang
+#print axioms xkYun_perm
+#print axioms xkYun7
+#print axioms xkYun8
+#print axioms xkChart_wu_zi
+#print axioms xkChart_xun_qian
+#print axioms xkChart_mao_you
+#print axioms xkChart_ding_gui
+#print axioms xkShuangxing_wu_zi
+#print axioms xkShangshan_xiaoshui
+#print axioms xkHeshi_ding_gui
+#print axioms xkWuhuang_no_gua
+#print axioms xkWuhuang_benshan
+#print axioms xkGuaxing
+#print axioms xkWuxing_tongguan
+#print axioms xkWuxing_rings
+#print axioms axYun7
+#print axioms axYun8
+#print axioms axGrid_ring
+#print axioms axCiZhong_table
+#print axioms axNei_ex3
+#print axioms axNei_ex4
+#print axioms axNei_dir
+#print axioms axNei_perm
+#print axioms axNei_center
+#print axioms axDuan3_ok
+#print axioms axDuan4_err2
+#print axioms xiuRows_24
+#print axioms xiuFu_4
+#print axioms xiuAlias_52
+#print axioms xiuSu_28
+#print axioms xiuSu_diff
+#print axioms xiuZheng_wx4
+#print axioms xiuDiBen_wx
+#print axioms xiuGuaWx_8
+#print axioms xiuZhiJie
+#print axioms xiuKe_5
+#print axioms xlShen_6
+#print axioms xlQi_examples
+#print axioms xlQiIdx_add6
+#print axioms xlSanPan_example
+#print axioms xlWuxing_6
+#print axioms xlJiXiong_33
+#print axioms xlLiuQin_example
+#print axioms xlLiuQin_36
+#print axioms xlTiYong_5
+#print axioms xlShuYing
+#print axioms xlShuYing_gua
+#print axioms xlCangGan
+#print axioms xlZhi_12
+#print axioms xlGua_8
+#print axioms xlGong12_12
+#print axioms xlLiuDao_12
+#print axioms xlGua8_8
+#print axioms xlGua8_book_typo
+#print axioms xlChikou_liang_shu

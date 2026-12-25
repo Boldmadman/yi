@@ -420,9 +420,41 @@ License: MIT. To cite, see `CITATION.cff` (GitHub's "Cite this repository" butto
   2+2=4 → 4 爻 → 兑→节); 卦以八除 (period 8, remainder 0 → 坤) and 爻以六除 (period 6,
   remainder 0 → line 6); the eight trigrams as eight distinct 3-bit words; the three
   methods share the moduli and differ only in the counting rule.
-- `文本疑点清单.md` — the textual issues list (v26): 113 flagged problems across
-  fourteen books (太乙金镜式经 1–21, 遁甲演义 22–31, 易冒 32–44, 太乙人道命法 45–59,
-  奇门遁甲统宗 60–71, 撼龙经 72–87, 第一批八种 88–113), each with position, received reading,
+- `XuanKongPan.lean` — 玄空飞星 (底本 11 第五篇阳宅运用篇): 24 mountains split 8 palaces
+  × 3 yuan (地元/天元/人元), 8 per yuan, 12 阳 / 12 阴; the flying order
+  中乾兑艮离坎坤震巽; period plates 7 and 8 equal the book's; mountain/facing star plates:
+  the palace's period star enters the centre, direction taken from the same-yuan mountain
+  in the period star's trigram palace (阳顺阴逆), and when the star is 5 (五黄无卦) the
+  mountain's own polarity decides (七运卯山逆、甲山顺, both checked); the book's four charts
+  午山子向、巽山乾向、卯山酉向、丁山癸向 matched cell by cell; 双星会向 (午山子向 7/7 at 坎),
+  上山下水 (巽山乾向 山 7 at 乾, 向 7 at 巽), 合十 (丁山癸向 period + facing sums to 10 in
+  all nine cells); 八卦配九星 element counts; 五行通关: every 克 pair has a unique 生 bridge.
+- `AiXing64.lean` — 三元阳宅六十四卦挨星 (底本 13): 先天卦位 grid (兑乾巽/离中坎/震坤艮) and
+  its own flying ring 中艮坎震乾坤巽离兑 (not the 紫白 order); second ring = y entering the
+  centre, 阳运 (odd) forward, 阴运 backward; the 5-palace maps 1乾 2巽 3坎 4兑 5中 6艮 7离
+  8震 9坤; third ring takes the upper trigram's second-ring number into the 5-palace, forward
+  iff same parity as y; 7 and 8 period plates; examples 水天需 (7) and 地雷复 (8); all 72
+  inner rings (9 periods × 8 upper trigrams) are permutations of 1..9 and carry that
+  trigram's number at the 5-palace; 水天需's eight answers all match, 地雷复's table misses
+  exactly two cells (火 9 vs 8, 泽 8 vs 7) — flagged.
+- `XiuTable.lean` — 阳宅制劫 二十四山天星廿八宿 (底本 14 pp.12–13): 24 mountains each with
+  one 天星, one 宿 and 52 aliases; four extra 宿 (危月燕 心月狐 张月鹿 毕月乌) attached to
+  子甲午酉 as 五行宿度, giving all 28 宿 exactly once; the true 28 have four per 七曜, the
+  received names show 木4 火3 土3 金4 水6 日4 月4 — four corrupted names (柳木樟 井水犴
+  觜水猴 昂日鸡) and one variant (壁水獝); 八卦五行 2/1/2/1/2; 制劫 takes the 克 relation
+  (坎卦 亢金龙 金 制 震木).
+- `XiaoLiuRen.lean` — 道家小六壬 (底本 18): casting (月＋日＋时支−3) mod 6 with the book's
+  three examples (十一月→小吉, 十一月初十→留连, 三月二十三→大安) and period 6; six gods'
+  elements and three 吉 / three 凶 (= 三阳宫 / 三阴宫); 六亲 on all 36 pairs (兄弟6 小人2
+  父母7 子孙7 官鬼7 妻财7); 体用 five grades plus 比助/比劫 by 五行阴阳 (赤口 with 酉 vs 申);
+  数应 six rows (first number = position, 河图/先天 numbers); 藏干 pairs; 月建 branches
+  covering all twelve; 方位卦 (four cardinals, 留连 at the four corners, 空亡 none);
+  十二宫 (dynamic + static) and 六道十二宫; 三宫具象 8 combinations ↔ 8 trigrams, with two
+  flagged slips: the 巽 row printed 阳阴阴 (same key as 艮), and 赤口 called both 阳金 and
+  a 三阴宫.
+- `文本疑点清单.md` — the textual issues list (v27): 122 flagged problems across
+  twenty-four books (太乙金镜式经 1–21, 遁甲演义 22–31, 易冒 32–44, 太乙人道命法 45–59,
+  奇门遁甲统宗 60–71, 撼龙经 72–87, 第一批八种 88–113, 第二批十种 114–122), each with position, received reading,
   this-round handling and check
   direction; plus the multi-scribe hypothesis (editorial voice in juan 10, Song-era
   additions, cross-juan system conflicts, copyist slips, recurring corrupted characters),
@@ -454,6 +486,13 @@ License: MIT. To cite, see `CITATION.cff` (GitHub's "Cite this repository" butto
   紫微斗数全集 — eleven text defects (row counts, missing rows, two palace orders, a 六害
   row off by one, five corrupted 纳音 names, a 庙旺 song naming 卯 with no 卯 row), plus
   the seven Lean modules now in this repository (61 theorems, zero sorry).
+  v27 (2026-12-26): 第二批十种 line, nine issues (114–122) across 11 阳宅运用篇, 13 六十四卦
+  挨星, 14 阳宅制劫法 and 18 道家小六壬全集 — a chart's answer table off by two cells with a
+  wrong heading (114), four corrupted 宿 names plus one variant (115), a duplicated 三宫具象
+  key for 巽 (116), 赤口 as both 阳金 and a 三阴宫 (117), a 替卦 chart contradicting its own
+  title and a missing chart (118), two books quoting charts with no casting rules (119),
+  entry-layer typos (120), the four 宿度 attachments (121), a second flying ring order (122);
+  plus the four Lean modules now in this repository (57 theorems, zero sorry).
 - `data/` — the base texts the modules were checked against:
   - `Zhouyi.txt` — the received Zhouyi, all ten wings: 彖 象 文言 系辞 说卦 序卦 杂卦
     (说卦/杂卦 collated against the Daizhi repository copy; the rest from the user's source).
@@ -479,7 +518,7 @@ License: MIT. To cite, see `CITATION.cff` (GitHub's "Cite this repository" butto
   太乙人道命法通读与形式化候选, 遁甲演义通读与形式化候选, 易冒通读与形式化候选,
   卜筮正宗通读报告, 卜筮正宗底层四律, 四部古籍底层规律对照, 奇门遁甲统宗通读与形式化候选,
   撼龙经通读与形式化候选, 第一批八种底层规律对照 (七模块落地后：取数→取模、模 5 生克、
-  三爻异或、奇偶配对、缺角律).
+  三爻异或、奇偶配对、缺角律), 第二批十种古籍通读与形式化候选.
 
 Calibration run for a pipeline: propose, dedup, pin. This one is pinned and known —
 exactly what a calibration should catch.
