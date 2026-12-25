@@ -384,9 +384,44 @@ License: MIT. To cite, see `CITATION.cff` (GitHub's "Cite this repository" butto
   five 岳; 楼/殿; 聚讲山; sixteen base-text defects (12 missing characters at line indexes
   98 170 265 444 446 469 490 563 621 750 775 787, 3 split characters at 150 442 713, one
   empty box at 171), under 2% of the 798 lines.
-- `文本疑点清单.md` — the textual issues list (v25): eighty-seven flagged problems across
-  six books (太乙金镜式经 1–21, 遁甲演义 22–31, 易冒 32–44, 太乙人道命法 45–59,
-  奇门遁甲统宗 60–71, 撼龙经 72–87), each with position, received reading, this-round handling and check
+- `ZiWeiBiao.lean` — 紫微斗数全集 tables: eleven 吉星 each a permutation of the twelve
+  branches; forty-seven 凶星 in 34 branch rows plus 13 structural rows (驿马 孤辰 寡宿
+  六害 华盖 劫杀 天杀 地杀 年杀 月杀 亡神 将星 攀鞍), of which 11 are period-4 cycles
+  (孤辰/寡宿 form their own pair); the 六害 row contradicts the standard pairing
+  (子未 丑午 寅巳 卯辰 申亥 酉戌); the twelve palaces carry two orders agreeing only at
+  命宫 and 福德 (ten differ); 洞微十八星; the 紫微庙旺 song names 卯 while the table has
+  no 卯 row.
+- `ZiWeiQiLi.lean` — 紫微斗数全集 rules: five 局 (2–6); 四化 for ten stems, the base text
+  and the modern appendix differing at 庚 and 壬; 化忌 for ten stems; 15 distinct 四化星;
+  命主 twelve; 身主 twelve; 禄存 on eight branches (ten stems collapse to 8); 魁钺 ten
+  rows, five pairs; 火铃 four 局; 天马 four; 红鸾/天喜 as opposite-palace pairs.
+- `LiuYaoNaJia.lean` — 六爻阳宅: the 纳甲 table (eight trigrams × six lines = 48
+  stem-branch pairs), all 48 干支同阴阳 (净阴净阳); 六亲 as the 生克 relation between
+  palace element and line element (同我兄弟 生我父母 我生子孙 克我官鬼 我克妻财);
+  京房八宫: 64 hexagram names, no repeat no gap; 世位 6 1 2 3 4 5 4 3 with 应 three lines
+  away; seven worked examples (大有 履 损 涣 师 解 蒙) recomputed; 大有's six 六亲 line
+  by line.
+- `BaZhai.lean` — 八宅: the eight stars are the eight XOR masks on three lines (Z₂³), the
+  大游年 song's eight lines equal the XOR table pointwise; four auspicious, four
+  inauspicious; star elements 2/2/2/1/1; 东四/西四; 04's 文昌位 table (eight rows, nine
+  answers); 五黄 男坤女艮.
+- `ShuBiao.lean` — tables shared across the batch: 纳音 30 groups (six per element; five
+  corrupted names in the base text); 120 分金, 48 usable and 72 not; 双山 twelve groups
+  in four 三合局; 紫白九星 nine names with four auspicious; flying order
+  中乾兑艮离坎坤震巽 = 5,6,7,8,9,1,2,3,4.
+- `YinYangLong.lean` — 阳宅阴宅秘旨: the 24 mountains; 阳龙 twelve + 阴龙 eleven = 23,
+  the one missing is 艮; the 阴宅 and 阳宅 twelve-branch facing tables differ in six
+  branches (子 丑 巳 未 申 亥), five as sets (子 丑 巳 申 亥), 未 being the only
+  permutation (甲卯乾亥 / 乾亥甲卯); the 阳宅 子、丑 rows record only two characters.
+- `MeiHua.lean` — 太素梅花易数: the 信男 example under three authors — 邵 (9,7 → 乾/艮,
+  16 → 4 爻 → 遁→渐), 沈 (10,10 → 兑/兑, 20 → 2 爻 → 兑→随), 张 (10,10 → 兑/兑,
+  2+2=4 → 4 爻 → 兑→节); 卦以八除 (period 8, remainder 0 → 坤) and 爻以六除 (period 6,
+  remainder 0 → line 6); the eight trigrams as eight distinct 3-bit words; the three
+  methods share the moduli and differ only in the counting rule.
+- `文本疑点清单.md` — the textual issues list (v26): 113 flagged problems across
+  fourteen books (太乙金镜式经 1–21, 遁甲演义 22–31, 易冒 32–44, 太乙人道命法 45–59,
+  奇门遁甲统宗 60–71, 撼龙经 72–87, 第一批八种 88–113), each with position, received reading,
+  this-round handling and check
   direction; plus the multi-scribe hypothesis (editorial voice in juan 10, Song-era
   additions, cross-juan system conflicts, copyist slips, recurring corrupted characters),
   the edition survey (Siku holdings, 古今图书集成, the 识典本 collations) and the juan 697–698
@@ -412,6 +447,11 @@ License: MIT. To cite, see `CITATION.cff` (GitHub's "Cite this repository" butto
   methods; seven blocks in 卜筮正宗), i.e. e-text layer, not interception; 演义, 金镜式经,
   撼龙经 have no block omissions. Also four checks for future .txt downloads (head, tail,
   grep for （略）/（缺）/未完/待续, character count against the catalogue).
+  v26 (2026-12-26): 第一批八种 line, twenty-six issues (88–113) across 安宅神咒经, 六爻阳宅
+  断解讲义, 阳宅阴宅秘旨, 阳宅犯煞化解归纳, 太素梅花易数, 面相学, 完整阳宅讲义笔记版 and
+  紫微斗数全集 — eleven text defects (row counts, missing rows, two palace orders, a 六害
+  row off by one, five corrupted 纳音 names, a 庙旺 song naming 卯 with no 卯 row), plus
+  the seven Lean modules now in this repository (59 theorems, zero sorry).
 - `data/` — the base texts the modules were checked against:
   - `Zhouyi.txt` — the received Zhouyi, all ten wings: 彖 象 文言 系辞 说卦 序卦 杂卦
     (说卦/杂卦 collated against the Daizhi repository copy; the rest from the user's source).
