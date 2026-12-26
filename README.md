@@ -452,9 +452,53 @@ License: MIT. To cite, see `CITATION.cff` (GitHub's "Cite this repository" butto
   十二宫 (dynamic + static) and 六道十二宫; 三宫具象 8 combinations ↔ 8 trigrams, with two
   flagged slips: the 巽 row printed 阳阴阴 (same key as 艮), and 赤口 called both 阳金 and
   a 三阴宫.
-- `文本疑点清单.md` — the textual issues list (v27): 122 flagged problems across
-  twenty-four books (太乙金镜式经 1–21, 遁甲演义 22–31, 易冒 32–44, 太乙人道命法 45–59,
-  奇门遁甲统宗 60–71, 撼龙经 72–87, 第一批八种 88–113, 第二批十种 114–122), each with position, received reading,
+- `XuanKongTi.lean` — 玄空替卦 (底本 a 玄空阳宅风水学理与运用): the thirteen substitution stars
+  (甲申→1, 壬卯乙→2, 丑艮丙→7, 巽巳辰→6, 庚寅→9) with the verse; the book's 「不用替十一山」 list
+  prints twelve names (寅、壬 duplicated, 亥 missing), true complement eleven; 24-mountain degrees
+  (15° each: central 9° 下卦, 3° each side 替卦), 丁山 printed 119.5 for 199.5; substitution chart:
+  period star into the centre, same-yuan mountain in the period star's trigram palace, its own star
+  substitutes if present (else the period star), direction from that mountain's polarity; 5 has no
+  trigram so the mountain's own polarity decides; seven book charts (八运甲山庚向, 七运午山子向,
+  七运乾山巽向, 七运卯山酉向 five-huang case, 九运巳山亥向, 七运巽山乾向, 五运巽山乾向) matched
+  cell by cell; 八纯卦 chart (五运巽山乾向) 山=向; 兼向入囚 (九运巳山亥向 mountain 9, 七运巽山乾向
+  facing 7), exactly two of the seven charts 入囚.
+- `XuanKongPaiLong.lean` — 玄空排龙 (底本 a): twelve palaces of two mountains each (子癸/丑艮/…),
+  12 阴 (branches) forward, 12 阳 (stems and corners) backward; the 来龙's opposite palace starts
+  破军; star sequence 破军右弼廉贞破军武曲贪狼破军左辅文曲破军巨门禄存 (破军 at 0,3,6,9); five 吉
+  (右弼左辅武曲贪狼巨门) and seven 凶; three worked dragons (子/壬/癸); same-palace mountains
+  mirror; every dragon has exactly five 吉; 吉 offsets [1,4,5,7,10] (阴) / [2,5,7,8,11] (阳);
+  破军 palaces are the 三合 class, every third palace.
+- `XuanKongChengMen.lean` — 玄空城门与入囚 (底本 a): the gate chart takes the period star of the
+  缺口 palace into the centre, direction from the same-yuan mountain's polarity; reverse flight ⇒
+  the current period star lands at the gate palace, forward flight ⇒ never (except the centre);
+  the gate chart is a permutation; two book examples (一运巽山乾向 坎缺 不吉, 二运同局 吉);
+  正向入囚 when the facing palace's period star equals the entering period (七运巽山乾向/辰山戌向
+  → 八运入囚, 地运 20 years); 地运 = 20 × the facing palace's rank in the flying order, independent
+  of the current period; range and recovery.
+- `WangZhaiHuaSha.lean` — 旺宅化煞 (底本 c 旺宅化煞22部经法): ten-stem 禄 table (eight branches,
+  巳午 twice); 年命文昌/文曲 tables; 禄前四位/禄后四位 = 禄±3 and the two are opposite (+6); verse
+  checked per stem; 三煞 (申子辰→巳午未 etc.) all twelve branches, four groups disjoint covering 12,
+  = 绝胎养 of the 三合 局 and = the three-会 opposite the 旺 branch; 太岁 = year branch; 流年五黄
+  1991–2030 forty-entry table matched by formula, nine-year period, 入中 at (Y−1991) mod 9 = 4
+  (2013–2085 nine entries), nine-year traversal is a permutation; 河图合数 1↔6 2↔7 3↔8 4↔9, 5
+  none; 洛书 numbers; the 合方 lies four positions away in the flying ring (向北→西北, 向西→西南).
+- `YangZhaiCuoYao.lean` — 阳宅撮要 (底本 e 阴阳宅大全): 24-mountain ring, 12 stems/corners vs 12
+  branches; 黄泉 eight symmetric pairs, only the twelve 干维 have 黄泉 (四维 each two, 八干 each one,
+  branches none), the pair sits ±2 on the ring; 分房水诀 长男/中房/小男 each eight; the 书页22 verse
+  lists only eleven mountains (missing 甲) and conflicts with 分房水诀; 天井放水 26 lines → 22
+  directions after 离→午 坎→子, missing 巳庚, four directions twice with different outlets, all
+  outlets among the eight stems; 三神 4/4/4, order never descending (96 of 144 ordered pairs pass,
+  48 reversed), 阴阳 6/6, steps 1-2/2-3/5-6 each step 9 (4尺5寸 ×2); 乾宅 rooms 3/5/7/9, seven minus
+  壬辛 = five, three and nine by trigram.
+- `GongDuXiangFa.lean` — 公笃相法 (底本 d): 流年运限 eight segments sum 99 (耳1–14 … 四围地支
+  76–99), an exact partition of 1–99; 达摩起运 水1 金3 土4 火5 木2 (a permutation of 1..5); 公笃
+  主形 水1 火2 金2 木4 土5 (×2: 2,4,4,8,10; sums 14/28); 兼形 eight of ten pairs: four 克 pairs =
+  half the sum, three 生 pairs = the sum, 金水 8 ≠ 4+2 but = 达摩金6+水2 (flagged); 水土、金土
+  missing; 十二宫 12 names and 12 parts all distinct; 命宫 two readings 印堂 vs 山根 (flagged);
+  五官 five distinct; 五星 five with 耳 twice.
+- `文本疑点清单.md` — the textual issues list (v28): 134 flagged problems across
+  thirty-three books (太乙金镜式经 1–21, 遁甲演义 22–31, 易冒 32–44, 太乙人道命法 45–59,
+  奇门遁甲统宗 60–71, 撼龙经 72–87, 第一批八种 88–113, 第二批十种 114–122, 第三批九种 123–134), each with position, received reading,
   this-round handling and check
   direction; plus the multi-scribe hypothesis (editorial voice in juan 10, Song-era
   additions, cross-juan system conflicts, copyist slips, recurring corrupted characters),
@@ -493,6 +537,15 @@ License: MIT. To cite, see `CITATION.cff` (GitHub's "Cite this repository" butto
   title and a missing chart (118), two books quoting charts with no casting rules (119),
   entry-layer typos (120), the four 宿度 attachments (121), a second flying ring order (122);
   plus the four Lean modules now in this repository (57 theorems, zero sorry).
+  v28 (2026-12-26): 第三批十种 line (ten PDFs uploaded, 1,204 pages; the 小六壬全集 is byte-identical
+  in text layer to batch 2's no. 18 and is dropped, leaving nine books, 1,125 pages) — twelve issues
+  (123–134): the 替卦 「不用替十一山」 list printing twelve names (123), 丁山 degree 119.5 for 199.5
+  (124), a 分房 verse with eleven mountains conflicting with 分房水诀 (125), the 天井放水 verse 26
+  lines → 22 directions missing 巳庚 (126), 三神 阴/阳 water not defined (127), the 紫微斗数全书 scan
+  ending at juan 1 (128), 理气要诀 actually 八宅 door verses (129), 斗数讲义 庙旺 notes differing
+  from the quoted text (130), 公笃 金水 4 against 2+1 (131), 命宫 印堂 vs 山根 (132), the illegible
+  140-page manuscript (133), the duplicate upload (134); plus the six Lean modules now in this
+  repository (104 theorems, zero sorry).
 - `data/` — the base texts the modules were checked against:
   - `Zhouyi.txt` — the received Zhouyi, all ten wings: 彖 象 文言 系辞 说卦 序卦 杂卦
     (说卦/杂卦 collated against the Daizhi repository copy; the rest from the user's source).
@@ -519,7 +572,9 @@ License: MIT. To cite, see `CITATION.cff` (GitHub's "Cite this repository" butto
   卜筮正宗通读报告, 卜筮正宗底层四律, 四部古籍底层规律对照, 奇门遁甲统宗通读与形式化候选,
   撼龙经通读与形式化候选, 第一批八种底层规律对照 (七模块落地后：取数→取模、模 5 生克、
   三爻异或、奇偶配对、缺角律), 第二批十种古籍通读与形式化候选, 第二批底层规律对照
-  (四模块落地后：两套九位环、一个奇偶、一张五行).
+  (四模块落地后：两套九位环、一个奇偶、一张五行), 第三批十种古籍通读与形式化候选,
+  第三批底层规律对照 (六模块落地后：环序取数、对宫对冲、三元与八干四维、取模 9/12、
+  河图±5、九十九岁分段).
 
 Calibration run for a pipeline: propose, dedup, pin. This one is pinned and known —
 exactly what a calibration should catch.
