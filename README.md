@@ -496,7 +496,7 @@ License: MIT. To cite, see `CITATION.cff` (GitHub's "Cite this repository" butto
   half the sum, three 生 pairs = the sum, 金水 8 ≠ 4+2 but = 达摩金6+水2 (flagged); 水土、金土
   missing; 十二宫 12 names and 12 parts all distinct; 命宫 two readings 印堂 vs 山根 (flagged);
   五官 five distinct; 五星 five with 耳 twice.
-- `文本疑点清单.md` — the textual issues list (v28): 134 flagged problems across
+- `文本疑点清单.md` — the textual issues list (v29): 134 flagged problems across
   thirty-three books (太乙金镜式经 1–21, 遁甲演义 22–31, 易冒 32–44, 太乙人道命法 45–59,
   奇门遁甲统宗 60–71, 撼龙经 72–87, 第一批八种 88–113, 第二批十种 114–122, 第三批九种 123–134), each with position, received reading,
   this-round handling and check
@@ -546,6 +546,14 @@ License: MIT. To cite, see `CITATION.cff` (GitHub's "Cite this repository" butto
   from the quoted text (130), 公笃 金水 4 against 2+1 (131), 命宫 印堂 vs 山根 (132), the illegible
   140-page manuscript (133), the duplicate upload (134); plus the six Lean modules now in this
   repository (104 theorems, zero sorry).
+  v29 (2026-12-26): 统宗 疑 60–71 second-witness check against the 1925 文明书局 edition
+  (408-page OCR of the same print in GitHub Sudo-Biao/Chinese-Metaphysics-Platform) — 10 of the 11
+  items read word-for-word the same as our base text (so the gaps are in the print, not the
+  e-text): 四十格 39 entries (60), 玉女守门 (61), 迫表 11 (62), 六仪受制 (63), 九星所主 missing
+  巳午 (64), the two 旺相 tables (65), 三奇入墓 two readings (66), 玄机赋 64 cells with four
+  missing (68), 日奇门 (70); 演卦 (67) and 孤虚 (69) match on the readable parts only; 疑 71
+  (卷四至卷九 局表) closed — the OCR's nine-palace charts are unreadable (32% low-confidence
+  blocks, no palace labels recoverable), paid editions dropped.
 - `data/` — the base texts the modules were checked against:
   - `Zhouyi.txt` — the received Zhouyi, all ten wings: 彖 象 文言 系辞 说卦 序卦 杂卦
     (说卦/杂卦 collated against the Daizhi repository copy; the rest from the user's source).
