@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第三批底层规律对照</title>
+<!--
+本页规范
+页面任务=机制对照：把第三批六件模块里已证的部分抽成共同结构（九宫飞布与环序取数、对宫对冲、三元与八干四维、取模 9/12、河图合数±5、九十九岁分段）
+阅读问题=读完能回答：六种可算的书，共用哪几套底层结构；哪些只是同一结构的不同投影
+视觉风格=算稿纸面与朱批：浅纸底承载墨色正文，朱砂只点在编号、箭头与关键差位，墨青只作对读第二方
+视觉锚点=开场「数→取数规则→模→名→关系」链路示意
+配色推演=材料为算稿纸面（近白微暖）、墨、朱砂；bg #f6f5f0，ink #1b1c1a，soft #ebe9e1，line #d5d3c8，accent 朱砂 #b23f28，accent-2 墨青 #35595d，warn #8a5a1f，good #3f6b47
+本页版式=编号模块＋账本对照表＋细线词条＋问句标题段
+栏目标=第三批落地 · 底层规律
+开场媒介=关系示意（HTML 链路节点，390px 单列纵向）
+图下主张=六件模块里被证的部分，起例只做两件事：取数，取模；顺逆是阴阳，吉凶是生克
+本页附属=页末限制与复算路径
+首屏冒险=标题尺度
+-->
+<style>
+:root{
+  --bg:#f6f5f0; --ink:#1b1c1a; --ink-soft:#5c5b54; --soft:#ebe9e1;
+  --line:#d5d3c8; --accent:#b23f28; --accent-2:#35595d;
+  --warn:#8a5a1f; --good:#3f6b47;
+}
+*{box-sizing:border-box}
+html{background-color:var(--bg);color-scheme:light}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+  font-size:16px; line-height:1.75;
+  -webkit-text-size-adjust:100%;
+}
+.page{max-width:760px;margin:0 auto;padding:28px 22px 56px}
+.eyebrow{
+  font-size:13px;letter-spacing:.14em;color:var(--accent);font-weight:400;
+  margin:0 0 6px;padding-bottom:6px;border-bottom:1px solid var(--line);display:inline-block;
+}
+h1{font-size:30px;line-height:1.3;margin:10px 0 22px;font-weight:700;letter-spacing:.01em}
+h2{font-size:21px;line-height:1.4;margin:0 0 12px;font-weight:700}
+h3{font-size:17px;margin:0 0 8px;font-weight:700}
+p{margin:0 0 12px}
+.sec{margin-top:56px}
+.sec-head{display:block;margin-bottom:14px}
+.sec-tag{display:block;font-size:13px;letter-spacing:.1em;color:var(--accent);margin-bottom:4px}
+.sec-title{display:block;font-size:22px;font-weight:700;line-height:1.35}
+.lead{color:var(--ink);margin-bottom:14px}
+.note{color:var(--ink-soft);font-size:13.5px;line-height:1.65}
+.chain{display:grid;grid-template-columns:minmax(0,1fr);gap:0;margin:0 0 8px}
+.node{
+  border:1px solid var(--line);background:var(--soft);border-radius:4px;
+  padding:10px 14px;font-size:15.5px;line-height:1.5;
+}
+.node b{font-weight:700}
+.node .sub{display:block;color:var(--ink-soft);font-size:13px}
+.arrow{
+  text-align:center;color:var(--accent);font-size:15px;line-height:1.5;padding:2px 0;
+}
+.arrow::after{content:"↓"}
+.claim{
+  font-size:16px;font-weight:700;line-height:1.7;margin:10px 0 0;
+  padding:12px 14px;background:var(--soft);border-radius:4px;
+}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:4px;margin:14px 0}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:14.5px}
+table.wide{min-width:780px;font-size:14px}
+thead th{
+  background:var(--soft);text-align:left;font-weight:700;padding:9px 12px;
+  border-bottom:1px solid var(--line);white-space:nowrap;
+}
+tbody td{padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+tbody tr:last-child td{border-bottom:none}
+td code,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13.5px}
+dl{margin:12px 0 0}
+dt{font-weight:700;margin-top:14px}
+dd{margin:2px 0 0;color:var(--ink)}
+dl .src{color:var(--ink-soft);font-size:13.5px}
+.flow{list-style:none;margin:12px 0 0;padding:0}
+.flow li{
+  display:flex;gap:10px;align-items:baseline;padding:9px 0;border-bottom:1px solid var(--line);
+}
+.flow li:last-child{border-bottom:none}
+.flow .num{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:15px;font-weight:700;color:var(--accent);white-space:nowrap}
+.flow .txt{font-size:15px}
+.ring{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:4px;margin:12px 0 0}
+.ring div{
+  border:1px solid var(--line);border-radius:4px;padding:6px 4px;background:#fbfaf6;
+  font-size:13px;text-align:center;line-height:1.45;
+}
+.ring div b{display:block;font-size:14px}
+.ring div span{color:var(--ink-soft);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px}
+.ring-cap{font-size:13.5px;color:var(--ink-soft);margin:6px 0 0}
+.foot{margin-top:56px;border-top:1px solid var(--line);padding-top:16px}
+.foot p{font-size:14px;color:var(--ink-soft)}
+@media (min-width:640px){
+  h1{font-size:34px}
+}
+@media (max-width:480px){
+  .page{padding:22px 16px 48px}
+  h1{font-size:25px}
+  .ring{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+</style>
+</head>
+<body data-visualization-style="knowledge-technology">
+<main class="page">
+
+<header>
+  <p class="eyebrow">第三批落地 · 底层规律</p>
+  <h1>六种书，六件模块：一个环序、一对宫、十二长生、九十九岁</h1>
+</header>
+
+<section aria-label="开场示意">
+  <div class="chain">
+    <div class="node"><b>数</b><span class="sub">运星、山向、度、干支、岁、宫位、星序</span></div>
+    <div class="arrow" aria-hidden="true"></div>
+    <div class="node"><b>取数规则</b><span class="sub">运星入中、同元龙取山、对宫起破军、禄支±3、阳干长生、起运主形</span></div>
+    <div class="arrow" aria-hidden="true"></div>
+    <div class="node"><b>模</b><span class="sub">9（九宫）· 12（十二宫／十二支／十二长生）· 99（流年运限）</span></div>
+    <div class="arrow" aria-hidden="true"></div>
+    <div class="node"><b>名</b><span class="sub">宫、山、星、煞、神、房、岁段、宫位</span></div>
+    <div class="arrow" aria-hidden="true"></div>
+    <div class="node"><b>关系</b><span class="sub">对宫／对冲 · 三元同元 · 阴阳顺逆 · 生克 · 合数±5 · 等第不降</span></div>
+  </div>
+  <p class="claim">六件模块里被证的部分，起例只做两件事：取数，取模；顺逆是阴阳，吉凶是生克。</p>
+</section>
+
+<section class="sec">
+  <span class="sec-head"><span class="sec-tag">01 · 环序</span><span class="sec-title">九宫、十二宫、二十四山：三个环，同一种走法</span></span>
+  <p class="lead">玄空替卦、排龙、城门都用九位飞星序；旺宅化煞的五黄用同一条环；阳宅撮要用二十四山环；公笃相法的十二宫与十二支是另一个十二环。走法只有两种：加一（顺飞／顺行）与减一（逆飞／逆行）。</p>
+  <div class="ring" aria-label="紫白飞星序">
+    <div><b>中</b><span>5</span></div>
+    <div><b>乾</b><span>6</span></div>
+    <div><b>兑</b><span>7</span></div>
+    <div><b>艮</b><span>8</span></div>
+    <div><b>离</b><span>9</span></div>
+    <div><b>坎</b><span>1</span></div>
+    <div><b>坤</b><span>2</span></div>
+    <div><b>震</b><span>3</span></div>
+    <div><b>巽</b><span>4</span></div>
+  </div>
+  <p class="ring-cap">九位飞星序：中—乾—兑—艮—离—坎—坤—震—巽（值即洛书 5,6,7,8,9,1,2,3,4）。</p>
+  <div class="tw">
+    <table>
+      <thead><tr><th>模块</th><th>环</th><th>取数</th><th>方向</th></tr></thead>
+      <tbody>
+        <tr><td>XuanKongTi</td><td>九位飞星序</td><td>运星入中，同元龙山替星</td><td>该山阴阳，阳顺阴逆</td></tr>
+        <tr><td>XuanKongPaiLong</td><td>十二宫环（各二山）</td><td>来龙对宫起破军，星序十二</td><td>地支山顺行、干维山逆行</td></tr>
+        <tr><td>XuanKongChengMen</td><td>九位飞星序</td><td>缺口宫运星入中，同元龙山</td><td>该山阴阳；逆飞则令星到城门</td></tr>
+        <tr><td>WangZhaiHuaSha</td><td>九位飞星序</td><td>五黄逐年退一位；合方相差四位</td><td>恒退行</td></tr>
+        <tr><td>YangZhaiCuoYao</td><td>二十四山环</td><td>黄泉在 ±2，天井放水归八干</td><td>等第不降（小→中→大）</td></tr>
+        <tr><td>GongDuXiangFa</td><td>十二支环</td><td>文昌文曲＝禄±3；运限八段</td><td>地支顺移</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="sec">
+  <span class="sec-head"><span class="sec-tag">02 · 对宫</span><span class="sec-title">对宫、对冲、对半：一个取反动作反复出现</span></span>
+  <p class="lead">「隔六位」「隔六宫」「对半」在本批出现多次，落到可算处都是同一个取反：</p>
+  <ul class="flow">
+    <li><span class="num">+6</span><span class="txt">旺宅化煞：文昌与文曲互为对冲（禄±3 相加即 +6）</span></li>
+    <li><span class="num">+6</span><span class="txt">玄空排龙：来龙对宫起破军（十二宫隔六）</span></li>
+    <li><span class="num">+3</span><span class="txt">旺宅化煞：三煞＝冲局旺支的三会三支（帝旺支 +6 的对宫三支）</span></li>
+    <li><span class="num">/2</span><span class="txt">公笃相法：相克四对＝主形二数和之半（×2 尺度）</span></li>
+  </ul>
+  <p class="note">「对半」是公笃起运的算法，「对冲」是地支环上的 +6；两者形式不同，都是把一对手拉到对称位。</p>
+</section>
+
+<section class="sec">
+  <span class="sec-head"><span class="sec-tag">03 · 三元与八干四维</span><span class="sec-title">二十四山先分两组：十二干维对十二地支</span></span>
+  <p class="lead">阳宅撮要、玄空、旺宅化煞都先把二十四山劈成两半——十二干维（八干四维）与十二地支，再在两组上分别定阴阳、定顺逆、定黄泉。</p>
+  <div class="tw">
+    <table>
+      <thead><tr><th>用法</th><th>书</th><th>形式</th><th>已证</th></tr></thead>
+      <tbody>
+        <tr><td>三元龙</td><td>a 玄空</td><td>每宫三山分地元、天元、人元；同元龙山定顺逆</td><td>三元龙各 8 山、阴阳各 12 山</td></tr>
+        <tr><td>排龙阴阳</td><td>a 玄空</td><td>十二地支山阴顺行、八干四维阳逆行</td><td>12 阴 / 12 阳；同宫二山镜像</td></tr>
+        <tr><td>黄泉</td><td>e 撮要</td><td>有黄泉者唯十二干维（四维各二、八干各一），地支无</td><td>八对对称，环序 ±2</td></tr>
+        <tr><td>分房水诀</td><td>e 撮要</td><td>长男＝四维＋四孟；中房＝四正干＋四正支；小男＝四隅干＋四季支</td><td>三分各 8 山，24 山分尽</td></tr>
+        <tr><td>三神</td><td>e 撮要</td><td>小神＝乙辛丁癸、中神＝甲庚壬丙、大神＝乾坤艮巽</td><td>各 4，地支不入三神；等第不降</td></tr>
+        <tr><td>三煞</td><td>c 化煞</td><td>三合局长生起支：水申、火寅、木亥、金巳</td><td>绝胎养三方＝三煞方；四组互不相交</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">「三元」在玄空是每宫三山（地天人），在旺宅化煞是三合局三支（生旺墓），在公笃相法是运限三段——同名异义，各自成表，不混用。</p>
+</section>
+
+<section class="sec">
+  <span class="sec-head"><span class="sec-tag">04 · 取模</span><span class="sec-title">模 9、模 12、模 99</span></span>
+  <p class="lead">本批的模只有三个：九宫用 9，十二宫／十二支／十二长生用 12，流年运限把 99 岁切八段。</p>
+  <ul class="flow">
+    <li><span class="num">mod 9</span><span class="txt">玄空：飞星序第 (5＋(Y−1991)) mod 9 位；五黄入中 (Y−1991) mod 9＝4，九年一复；一运九年遍历九宫</span></li>
+    <li><span class="num">mod 12</span><span class="txt">旺宅化煞：地支顺移、三合局四组各 3 支合 12；排龙十二宫各 2 山合 24；十二长生绝胎养三步</span></li>
+    <li><span class="num">mod 99</span><span class="txt">公笃相法：运限八段合计 99（14+16+4+6+10+10+15+24），1–99 每岁恰属一段</span></li>
+    <li><span class="num">±5</span><span class="txt">旺宅化煞：河图合数＝本数±5（1↔6 2↔7 3↔8 4↔9），五无合；合方在飞星序相差四位</span></li>
+  </ul>
+</section>
+
+<section class="sec">
+  <span class="sec-head"><span class="sec-tag">05 · 边界</span><span class="sec-title">为什么另外三种加抄本进不了模</span></span>
+  <p class="lead">斗数讲义是十二主星断辞且庙旺评注与原文相左；紫微斗数全书扫描只含卷一、卷二安星诀全缺；理气要诀题名记四大局而全册是八宅门路断辞；阳宅闪电眼是象数取象断辞；阴宅四大局是字迹难辨的手写抄本；小六壬全集与第二批 18 文字层全同，去重。这些都没有可判定的新起例：要么断辞属判断语，要么缺表，要么与已入模者重复。</p>
+</section>
+
+<section class="sec">
+  <span class="sec-head"><span class="sec-tag">06 · 复算</span><span class="sec-title">六件模块与它们证了什么</span></span>
+  <div class="tw">
+    <table class="wide">
+      <thead><tr><th>模块</th><th>底本</th><th>定理</th><th>钉住的核心</th></tr></thead>
+      <tbody>
+        <tr><td><code>XuanKongTi</code></td><td>a 玄空阳宅风水学理与运用</td><td>22</td><td>替星十三山与补集、二十四山度数、七张替卦盘逐格、八纯卦、兼向入囚</td></tr>
+        <tr><td><code>XuanKongPaiLong</code></td><td>a 玄空阳宅风水学理与运用</td><td>15</td><td>十二宫二山、阴阳各 12、星序 12、五吉七凶、三龙例、吉宫偏移、破军三合类</td></tr>
+        <tr><td><code>XuanKongChengMen</code></td><td>a 玄空阳宅风水学理与运用</td><td>11</td><td>城门得令定理、顺飞非令星、城门盘排列、二例、正向入囚、地运公式</td></tr>
+        <tr><td><code>WangZhaiHuaSha</code></td><td>c 旺宅化煞22部经法</td><td>23</td><td>十干禄、文昌文曲±3、三煞＝绝胎养、流年五黄 40 年表、河图洛书、合方</td></tr>
+        <tr><td><code>YangZhaiCuoYao</code></td><td>e 阳宅撮要</td><td>18</td><td>二十四山环、黄泉八对、分房三分、天井放水 26 条、三神、间数四表</td></tr>
+        <tr><td><code>GongDuXiangFa</code></td><td>d 公笃相法</td><td>15</td><td>运限 99 岁八段、达摩起运、主形兼形十对、十二宫、五官五星</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">合计 104 条定理，零 sorry；公理面全在 propext、Classical.choice、Quot.sound 内（其中部分不依赖任何公理）。仓库 <code>Boldmadman/yi</code>；每模块可单文件编译，另有 <code>_check_batch3.lean</code> 逐条打印公理面。</p>
+</section>
+
+<div class="foot">
+  <p>本页只证明「表内一致、规则可复算」，不证明术数有效。底本为文字层与扫描本混合，逐页辨字后录入；疑点一律记清单 v28（疑 123–134），未对勘刻本前不下定论。页面生成于 <time datetime="2026-12-26">2026 年 12 月 26 日</time>。</p>
+</div>
+
+</main>
+</body>
+</html>
