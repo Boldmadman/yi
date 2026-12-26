@@ -518,7 +518,8 @@ License: MIT. To cite, see `CITATION.cff` (GitHub's "Cite this repository" butto
   太乙人道命法通读与形式化候选, 遁甲演义通读与形式化候选, 易冒通读与形式化候选,
   卜筮正宗通读报告, 卜筮正宗底层四律, 四部古籍底层规律对照, 奇门遁甲统宗通读与形式化候选,
   撼龙经通读与形式化候选, 第一批八种底层规律对照 (七模块落地后：取数→取模、模 5 生克、
-  三爻异或、奇偶配对、缺角律), 第二批十种古籍通读与形式化候选.
+  三爻异或、奇偶配对、缺角律), 第二批十种古籍通读与形式化候选, 第二批底层规律对照
+  (四模块落地后：两套九位环、一个奇偶、一张五行).
 
 Calibration run for a pipeline: propose, dedup, pin. This one is pinned and known —
 exactly what a calibration should catch.

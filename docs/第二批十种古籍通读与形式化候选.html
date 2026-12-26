@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第二批十种古籍通读与形式化候选</title>
+<!--
+本页规范（knowledge-technology）：
+1. 页面任务=通读报告与形式化候选：把第二批十种古籍（阳宅八、梅花一、手相一、小六壬一）逐本压成骨架，点出可复算的硬表与九处疑点。
+2. 阅读问题=读者读完能回答：这十本各是什么底本、哪四本有能排盘起课的东西、六本为何不入模、疑点落在哪一层、四模块落地了什么。
+3. 视觉风格=旧纸＋墨绿黑＋朱批：底取旧纸米白，朱只给疑点与不入模，青绿给「已入模」的格，灰给「无表／弱」。
+4. 视觉锚点=首屏 10 行总览矩阵：底本性质、页数、硬表、疑点、入模一屏看完，一眼分出「能算的四本」与「只能点名的六本」。
+5. 配色推演=材料是扫描版术数古籍与讲义：--bg #f1efe6 旧纸，--soft #e4e0d0，--ink #1f2a24，--ink-soft #52605a，--accent #a33d2a 朱砂，--accent-2 #2f6b5e 青绿，--line #cbc5b3；非品牌套复刻。
+6. 本页版式=首屏总览矩阵＋编号模块（体量账、硬表账、去重账、不入模账、疑点账、口径）＋页末口径句。
+7. 栏目标=第二批十种 · 通读与候选
+8. 开场媒介=关系示意（HTML 矩阵表）：十本 × 五列；无真图需求，古籍表结构即证据。
+9. 图下主张=十本两百页里只有四本有可复算的盘式与表（11、13、14、18），已落地四模块五十七条定理；其余六本要么是断辞、要么是赋文、要么是类象，不入模；疑点九条，落在原书自相矛盾与排印层。
+10. 本页附属=页末口径与限制句，挂在疑点词条之后。
+11. 首屏冒险=把「能算／只能点名」的分界直接摆在首屏矩阵里，其余段落保持稳定版式。
+12. 示意角色=无真图；矩阵承担「哪本有盘有表、哪本没有」的对照。
+-->
+<style>
+:root{
+  --bg:#f1efe6; --soft:#e4e0d0; --ink:#1f2a24; --ink-soft:#52605a;
+  --accent:#a33d2a; --accent-2:#2f6b5e; --line:#cbc5b3;
+  --warn:#8a5a00; --good:#2a6b50;
+}
+*{box-sizing:border-box}
+html{background-color:var(--bg);color-scheme:light}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+  font-size:16px;line-height:1.75;-webkit-text-size-adjust:100%}
+.wrap{max-width:760px;margin:0 auto;padding:28px 22px 64px}
+.kicker{font-size:13px;letter-spacing:.08em;color:var(--accent);margin:0 0 6px}
+h1{font-family:"Songti SC","STSong","Noto Serif CJK SC",serif;
+  font-size:30px;line-height:1.35;margin:0 0 22px;font-weight:700;letter-spacing:.01em}
+h2{font-size:22px;line-height:1.4;margin:0 0 12px;font-weight:700}
+.eyebrow{font-size:13px;letter-spacing:.06em;color:var(--accent);margin:0 0 4px;font-weight:600}
+section{margin-top:46px}
+p{margin:0 0 12px}
+.lead{color:var(--ink-soft)}
+.claim{margin:12px 0 0;font-size:16px;font-weight:600;border-top:1px solid var(--line);padding-top:10px}
+
+.tablebox{overflow-x:auto;border:1px solid var(--line);border-radius:6px;background:var(--bg)}
+table{border-collapse:collapse;width:100%;min-width:520px;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid var(--line)}
+thead th{background:var(--soft);font-weight:700;font-size:14px;white-space:nowrap}
+tbody tr:last-child td{border-bottom:none}
+td.k{font-weight:700;white-space:nowrap}
+
+table.wide{min-width:700px;font-size:14px}
+table.wide td.k{white-space:normal}
+table.mx{min-width:680px;font-size:13px}
+table.mx th,table.mx td{padding:6px 8px;text-align:left;vertical-align:middle;border-bottom:1px solid var(--line)}
+table.mx thead th{font-size:13px;padding:6px 8px;line-height:1.3}
+table.mx td.y{background:#dbe7e0;color:#1e4d40;font-weight:700;text-align:center}
+table.mx td.x{background:#e6d3cd;color:#7a2c1c;font-weight:700;text-align:center}
+table.mx td.d{background:#ece8da;color:var(--ink-soft);text-align:center}
+table.mx td.n{text-align:center;white-space:nowrap}
+table.mx td.b{font-weight:700}
+table.mx tr.sep td{border-top:2px solid var(--line)}
+.legend{display:flex;flex-wrap:wrap;gap:14px;margin:10px 0 0;font-size:14px;color:var(--ink-soft)}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:5px;vertical-align:-2px}
+.legend .ly{background:#dbe7e0;border:1px solid #9cbcae}
+.legend .lx{background:#e6d3cd;border:1px solid #c99b8e}
+.legend .ld{background:#ece8da;border:1px solid #c4bfa9}
+
+.ok{color:var(--good);font-weight:700}
+.ng{color:var(--warn);font-weight:700}
+
+.mod{margin:0 0 22px}
+.mod .tag{display:block;color:var(--accent);font-size:13px;letter-spacing:.06em;font-weight:600;margin:0 0 2px}
+.mod h3{font-size:20px;line-height:1.4;margin:0 0 8px;font-weight:700}
+.mod p{margin:0 0 8px}
+.mod .cnt{font-size:13px;color:var(--ink-soft);font-weight:400;margin-left:6px}
+.note{font-size:14px;color:var(--ink-soft);margin-top:10px}
+ul{margin:0 0 12px;padding-left:1.2em}
+li{margin:0 0 6px}
+code{font-family:"SFMono-Regular",Consolas,"Liberation Mono",monospace;font-size:14px;
+  background:var(--soft);padding:1px 5px;border-radius:3px;overflow-wrap:anywhere}
+.qlist li{margin:0 0 8px}
+.qlist b{color:var(--accent)}
+footer{margin-top:46px;border-top:1px solid var(--line);padding-top:14px;font-size:13px;color:var(--ink-soft)}
+@media (max-width:480px){
+  .wrap{padding:22px 16px 52px}
+  h1{font-size:25px}
+  h2{font-size:20px}
+}
+</style>
+</head>
+<body data-visualization-style="knowledge-technology">
+<div class="wrap">
+
+<p class="kicker">第二批十种 · 通读与候选</p>
+<h1>第二批十种古籍通读：十本两百页，四本能排盘起课，六本只能点名</h1>
+
+<section style="margin-top:0">
+  <div class="tablebox">
+    <table class="mx">
+      <thead>
+        <tr>
+          <th>书</th>
+          <th>底本性质</th>
+          <th>页</th>
+          <th>盘式／硬表</th>
+          <th>疑点</th>
+          <th>入模</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="b">09 阳宅一百二十条吉凶速断</td><td>断辞汇编（120 条）</td><td class="n">8</td><td class="d">无表</td><td class="n">0</td><td class="x">否</td></tr>
+        <tr><td class="b">10 梅花易数射覆浅谈</td><td>讲义（射覆类象）</td><td class="n">7</td><td class="d">无表</td><td class="n">0</td><td class="x">否</td></tr>
+        <tr class="sep"><td class="b">11 第五篇 阳宅运用篇</td><td>玄空讲义（带 6 张盘）</td><td class="n">29</td><td class="y">排盘法＋6 盘</td><td class="n">2</td><td class="y">是</td></tr>
+        <tr><td class="b">12 阳宅天元赋</td><td>赋文（七言韵语）</td><td class="n">9</td><td class="d">无表</td><td class="n">0</td><td class="x">否</td></tr>
+        <tr class="sep"><td class="b">13 三元阳宅六十四卦挨星破解</td><td>曾子南挨星讲义</td><td class="n">15</td><td class="y">2 运盘＋2 例内圈</td><td class="n">2</td><td class="y">是</td></tr>
+        <tr><td class="b">14 阳宅制劫法</td><td>陈雪涛讲义</td><td class="n">14</td><td class="y">24 山天星宿表</td><td class="n">2</td><td class="y">是</td></tr>
+        <tr><td class="b">15 王氏阳宅学·阳宅真机</td><td>图例＋歌诀＋松寒注</td><td class="n">12</td><td class="d">无起例（引盘同 11）</td><td class="n">1</td><td class="x">否</td></tr>
+        <tr><td class="b">16 手相图解看手相大全</td><td>断辞图册</td><td class="n">25</td><td class="d">无表</td><td class="n">0</td><td class="x">否</td></tr>
+        <tr><td class="b">17 道门隐易·金口透易·梅花占</td><td>刊物文章（2012 年《武当》第 4 期）</td><td class="n">2</td><td class="d">无起例</td><td class="n">0</td><td class="x">否</td></tr>
+        <tr class="sep"><td class="b">18 道家小六壬全集</td><td>道家讲义（起课＋六表）</td><td class="n">79</td><td class="y">起课＋6 组表</td><td class="n">3</td><td class="y">是</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="legend" aria-hidden="true">
+    <span><i class="ly"></i>有盘式／硬表，已入模</span>
+    <span><i class="ld"></i>无表或只有断辞</span>
+    <span><i class="lx"></i>不入模</span>
+  </div>
+  <p class="claim">十本共 200 页，18 小六壬占 79 页（四成），11 阳宅运用篇 29 页、16 手相 25 页次之。能排盘起课的只有四本：11 玄空飞星、13 六十四卦挨星、14 廿四山天星廿八宿、18 小六壬——已落地 yi 仓库四个模块、57 条定理、零 sorry。其余六本是断辞、赋文、图例、类象或刊物文章，没有起例，不入模。</p>
+</section>
+
+<section>
+  <p class="eyebrow">01 · 体量账</p>
+  <h2>十本五类底本：讲义、图例、赋文、断辞、刊物文章</h2>
+  <p class="lead">这一批十本全是扫描本，没有现成文本层；读法是逐页出图辨字，表（14 的廿四山宿表、13 的断表、18 的六表）逐格辨认后再用脚本复算。底本层分五类：玄空／挨星／制劫／小六壬四家讲义、阳宅真机的图例歌诀、天元赋的韵文、120 条断辞与手相断辞、以及一篇 2012 年刊物文章。</p>
+  <div class="tablebox">
+    <table class="wide">
+      <thead><tr><th>书</th><th>底本层</th><th>结构</th><th>本轮核验</th></tr></thead>
+      <tbody>
+        <tr><td class="k">09 阳宅一百二十条吉凶速断</td><td>断辞汇编</td><td>120 条编号断语，形煞＋方位，逐条一句吉凶</td><td>逐条读毕；无表无起例，断辞属判断语，不入模</td></tr>
+        <tr><td class="k">10 梅花易数射覆浅谈</td><td>当代讲义</td><td>射覆取象法（以卦象、爻位、五行类象猜物）＋例</td><td>类象是开放集（同卦可射万物），无判定算法，不入模；起卦法与第一批 MeiHua 同底，不重做</td></tr>
+        <tr><td class="k">11 第五篇 阳宅运用篇</td><td>玄空讲义</td><td>三元九运、二十四山三元龙、紫白飞星排盘、山向飞星、双星／合十／上山下水、八卦配九星、五行通关、形法断语</td><td>由书内盘面反推排盘法，四张书盘＋七、八运盘逐格复算全对（17 条定理）</td></tr>
+        <tr><td class="k">12 阳宅天元赋</td><td>赋文</td><td>七言韵语，论阳宅龙穴砂水向与理气要领</td><td>通读毕；无表无算例，属赋体断辞，不入模</td></tr>
+        <tr><td class="k">13 三元阳宅六十四卦挨星破解</td><td>曾子南挨星讲义</td><td>先天卦位布宫、自用飞环序、第二圈（运盘）、次中宫、第三圈（内圈）、二例（七运水天需、八运地雷复）＋断表</td><td>排盘法复算全对；七、八运盘与两例内圈逐格合；72 张内圈全为排列（11 条定理）</td></tr>
+        <tr><td class="k">14 阳宅制劫法</td><td>陈雪涛讲义</td><td>二十四山天星、廿八宿、五行宿度、天星异名、八卦五行、制劫取克、八卦镜尺寸、廿八宿交合生旺断辞</td><td>24 山宿表逐格辨认；24 正宿＋4 附宿＝28 无重；宿名五行点数出四处讹（10 条定理）</td></tr>
+        <tr><td class="k">15 王氏阳宅学·阳宅真机</td><td>图例＋歌诀＋注</td><td>第六节十法：傍城立局、傍邻借气、峤星兜风、路冲论气、开门引气、移宫换气、依山立局、山宅风门、分风、零正催照水，各配图例歌诀</td><td>十法全读；星盘引例与 11 同（七运午山子向、丁山癸向），无起例表，判不入模</td></tr>
+        <tr><td class="k">16 手相图解看手相大全</td><td>断辞图册</td><td>掌纹、丘位、指形、气色各条断辞配图</td><td>逐页读毕；断辞属判断语，无表无起例，不入模</td></tr>
+        <tr><td class="k">17 道门隐易·金口透易·梅花占</td><td>刊物文章（玹玄，《武当》2012 年第 4 期 pp.56–57）</td><td>天心混元宗金口透易·梅花占与《梅花易数》异同；以西林寺题额例（「林」八画坤、七画艮、总十五画除六余三）重作解析</td><td>两页全读；互卦为坤、变卦艮为山伏吟与标准算法相合；纳甲藏干与第一批 LiuYaoNaJia 重复，不入模</td></tr>
+        <tr><td class="k">18 道家小六壬全集</td><td>道家讲义（卜法卷为主）</td><td>六神序与起课（月日时落宫）、五行、六亲、体用、六神定义、数应、干支、六神十二宫、六道、三宫具象、断辞</td><td>起课三例复核；六表全枚举（19 条定理）</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">十本中 09、16 是纯断辞；12 是赋；15 是图例加注；10、17 是梅花系；只有 11、13、14、18 四本给出可复算的盘式或表。扫描本无文本层，读法是 <code>pdftoppm</code> 出图＋逐页辨字，硬表另用脚本复核。</p>
+</section>
+
+<section>
+  <p class="eyebrow">02 · 硬表账</p>
+  <h2>能算的四本，四个模块、五十七条定理</h2>
+  <p class="lead">四个模块照旧纯 core Lean 4.36、零 sorry、公理面在 {propext, Classical.choice, Quot.sound} 内；<code>_check_batch2.lean</code> 逐条打印公理面，57 条全合规。下面只列每模块钉死了什么。</p>
+
+  <div class="mod">
+    <span class="tag">01 · 玄空飞星排盘（11）</span>
+    <h3>四张书盘逐格对上，双星会向、上山下水、合十三个格局都成了定理<span class="cnt">XuanKongPan · 17 条</span></h3>
+    <p>二十四山分八宫、每宫三元龙（地元、天元、人元），三元龙各 8 山，阴阳各 12 山（阳十二山即乾坤艮巽甲庚丙壬寅申巳亥）。运盘 y 入中顺飞，七运 <code>[6,2,4,5,7,9,1,3,8]</code>、八运 <code>[7,3,5,6,8,1,2,4,9]</code>，九运九宫皆为 1..9 的排列。</p>
+    <p>山星／向星：该宫运星 n 入中；n≠5 时取运星所配之卦，在卦宫找与坐／向同元龙之山，阳顺阴逆；n＝5 五黄无卦，直接用本山阴阳（七运震宫运星 5，卯山逆飞、甲山顺飞，两例皆核）。书内四盘——七运午山子向、巽山乾向、卯山酉向、丁山癸向——逐格全同。</p>
+    <p>格局：双星会向（午山子向，山星 7、向星 7 同到向首坎宫）；上山下水（巽山乾向，山星 7 到乾、向星 7 到巽）；合十（丁山癸向，运盘＋向星九宫逐格皆 10）。另有八卦配九星五行（乾武曲金、坤巨门土、震禄存木、巽文曲木、坎贪狼水、离右弼火、艮左辅土、兑七赤金）与五行通关：凡 a 克 b，恰有唯一 c 使 a 生 c 且 c 生 b。</p>
+  </div>
+
+  <div class="mod">
+    <span class="tag">02 · 六十四卦挨星（13）</span>
+    <h3>先天卦位布宫、自用飞环序，七十二张内圈张张是排列<span class="cnt">AiXing64 · 11 条</span></h3>
+    <p>13 用先天卦位布九宫（上排兑乾巽、中排离中坎、下排震坤艮），飞环序作 中—艮—坎—震—乾—坤—巽—离—兑，与紫白飞星序（中—乾—兑—艮—离—坎—坤—震—巽）不同（疑 122）。</p>
+    <p>第二圈（运盘）：y 入中，阳运（1、3、7、9）顺飞、阴运（2、4、6、8）逆飞；七运 <code>[6,2,4,5,7,9,1,3,8]</code>、八运 <code>[9,4,2,1,8,6,5,3,7]</code>。次中宫＝第二圈 5 所在宫：1乾 2巽 3坎 4兑 5中 6艮 7离 8震 9坤。</p>
+    <p>第三圈（内圈）：取上卦在第二圈之气数 n 入次中宫，n 与 y 同奇偶顺飞、异则逆飞。例三 七运水天需（上坎）<code>[1,6,8,9,2,4,5,7,3]</code>，断表八条全对；例四 八运地雷复（上坤）<code>[7,2,9,8,6,4,3,1,5]</code>，断表八条中「火＝9、泽＝8」与盘面（8、7）不合，恰错两格（疑 114）。九运 × 八上卦共 72 张内圈，张张是 1..9 的排列，且每张在次中宫之数恰为该上卦在第二圈之气数。</p>
+  </div>
+
+  <div class="mod">
+    <span class="tag">03 · 廿四山天星廿八宿表（14）</span>
+    <h3>24 山 24 宿，另 4 宿附在子甲午酉，凑齐二十八宿<span class="cnt">XiuTable · 10 条</span></h3>
+    <p>二十四山各配一天星、一正宿、若干天星异名（共 52 条异名）；24 天星互异、24 正宿互异。另危月燕、心月狐、张月鹿、毕月乌四宿作「五行宿度」附于子、甲、午、酉四山——24 正宿＋4 附宿＝28 宿，全齐且无重（疑 121，体例）。</p>
+    <p>宿名第二字为七曜五行：正字二十八宿木火土金水日月各四宿；底本宿名分布为 木4 火3 土3 金4 水6 日4 月4，差在四处讹字——柳木樟（柳土獐）、井水犴（井木犴）、觜水猴（觜火猴）、昂日鸡（昴日鸡）——另壁水獝为壁水貐异体（疑 115）。</p>
+    <p>八卦五行：乾兑金、离火、震巽木、坎水、艮坤土（金2 火1 木2 水1 土2）；制劫取克：坐坎卦山正曜在辰为亢金龙（金），劫在震（木），以金克木制之。</p>
+  </div>
+
+  <div class="mod">
+    <span class="tag">04 · 小六壬（18）</span>
+    <h3>起课一公式、六组表全枚举，六亲三十六对配比成账<span class="cnt">XiaoLiuRen · 19 条</span></h3>
+    <p>起课：月 m→(m−1) mod 6，日 d→(m+d−2) mod 6，时 h（子＝1…亥＝12）→(m+d+h−3) mod 6；书三例全中：十一月→小吉、十一月初十→留连、三月二十三→大安；月、日、时各加 6 不变。三盘：天盘（月）、地盘（月日）、人盘（月日时）。</p>
+    <p>五行：大安木、留连土、速喜火、赤口金、小吉水、空亡土；三吉（大安、速喜、小吉）＝三阳宫，三凶（留连、赤口、空亡）＝三阴宫。六亲：同神兄弟、同五行异宫小人、生我父母、我生子孙、克我官鬼、我克妻财——以空亡为体，六格各得一例；36 对配比 兄弟6 小人2 父母7 子孙7 官鬼7 妻财7，合 36。</p>
+    <p>体用五等：用克体大凶、体生用小凶、体克用小吉、用生体大吉、比和分比助（吉）／比劫（凶）——书例赤口阳金逢酉时阴金为比助、逢申时阳金为比劫，八例全核。数应六行各三数（首数即排位 1..6）；藏干六对（甲丁、己丁、丙辛、庚癸、壬甲、戊乙）；月建地支六组 17 条、十二支全齐；方位卦四正各一、留连四隅、空亡无卦；六煞十二宫（动态应事宫＋静态本命宫）；六道十二宫（12 天宫名互异）；三宫具象八组合 ↔ 八卦双射。</p>
+  </div>
+</section>
+
+<section>
+  <p class="eyebrow">03 · 去重账</p>
+  <h2>和第一批七个模块撞了哪些、留了哪些</h2>
+  <p class="lead">第一批已落地的七模块是现成资产，本批先查重再动手：撞上的不重证，新增的才入模。</p>
+  <div class="tablebox">
+    <table>
+      <thead><tr><th>第一批模块</th><th>已有什么</th><th>本批怎么处理</th></tr></thead>
+      <tbody>
+        <tr><td class="k">ShuBiao</td><td>紫白九星九名与飞布序（中乾兑艮离坎坤震巽）、纳音、分金、双山</td><td>11 不重证九星五行与飞布序，只做排盘（山向星）、三元龙、五黄无卦、合十、通关</td></tr>
+        <tr><td class="k">BaZhai</td><td>八宅八星、游年歌、命卦寄宫、文昌位表</td><td>15 的八宅段不重做；15 整本判不入模</td></tr>
+        <tr><td class="k">MeiHua</td><td>先天数、卦以八除、爻以六除、三法同例</td><td>10 的射覆属类象开放集，不入模；17 的西林寺例起卦法与 MeiHua 同底，不重做</td></tr>
+        <tr><td class="k">LiuYaoNaJia</td><td>纳甲 48 对、六亲、京房八宫、世应</td><td>17 的纳甲藏干不重做</td></tr>
+        <tr><td class="k">KingWen / QuXiang</td><td>六十四卦名位串、八卦取象、父母六子</td><td>13 的卦名与卦位自写，不引旧表重证</td></tr>
+        <tr><td class="k">Luoshu</td><td>三阶幻方唯一性</td><td>11、13 的九宫格只当容器，不重证幻方</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">另：14 的八卦五行与 11 的八卦配九星五行同表（乾兑金、离火、震巽木、坎水、艮坤土），各自模块内自证，不跨模块引用。</p>
+</section>
+
+<section>
+  <p class="eyebrow">04 · 不入模账</p>
+  <h2>六本为什么不入模</h2>
+  <p class="lead">不入模不是没读，是读完判定没有可判定命题：要么是断辞、要么是赋、要么是类象、要么与已入模者重复。</p>
+  <ul>
+    <li><b>09 阳宅一百二十条吉凶速断</b>（8 页）：120 条编号断语，形煞配方位，一句一吉凶；无表、无起例、无算例。断辞属判断语，硬凑定理就是伪定理。</li>
+    <li><b>10 梅花易数射覆浅谈</b>（7 页）：射覆取象——同一卦可射万物，类象是开放集，无判定算法；起卦三法与第一批 MeiHua 同底。</li>
+    <li><b>12 阳宅天元赋</b>（9 页）：七言赋文，论龙穴砂水向与理气要领；无表无算例，赋体断辞。</li>
+    <li><b>15 王氏阳宅学·阳宅真机</b>（12 页）：十法图例＋歌诀＋松寒注；星盘引例与 11 同（七运午山子向、丁山癸向盘），无起例表，余为形法断语。留作 11 的对照旁证。</li>
+    <li><b>16 手相图解看手相大全</b>（25 页）：掌纹、丘位、指形、气色断辞配图；无表无起例，断辞属判断语。</li>
+    <li><b>17 道门隐易·金口透易·梅花占</b>（2 页）：2012 年《武当》第 4 期文章，讲金口透易·梅花占与《梅花易数》异同；西林寺题额例（林八画坤、七画艮、总十五画除六余三得动爻，山地剥变艮为山）复核与标准算法相合，互卦亦为坤；纳甲藏干与 LiuYaoNaJia 重复，无新起例。</li>
+  </ul>
+</section>
+
+<section>
+  <p class="eyebrow">05 · 疑点账</p>
+  <h2>九处疑点（疑 114–122）</h2>
+  <p class="lead">已入疑点清单 v27；每条都是传文与盘面／点数不符、前后自相矛盾，或体例须标。底本一字未改。</p>
+  <ul class="qlist">
+    <li><b>疑 114</b>13 例四（八运地雷复）断表八条中「火＝9」「泽＝8」与内圈盘面（离 8、兑 7）不合，恰错两格；余六条全对；同例标题误作「七运水天需卦局中」，「火＝9」重出两次。</li>
+    <li><b>疑 115</b>14 宿名五行讹四处：柳木樟（柳土獐）、井水犴（井木犴）、觜水猴（觜火猴）、昂日鸡（昴日鸡）；另壁水獝为壁水貐异体。正字七曜各四宿，底本分布木4 火3 土3 金4 水6 日4 月4。</li>
+    <li><b>疑 116</b>18 三宫具象巽条印作「阳阴阴下断者为巽」，与艮条「阳阴阴覆碗」重键，底本八条只七键；正字当作「阳阳阴」。</li>
+    <li><b>疑 117</b>18 赤口阴阳两属：六神天干段称「赤口阳金」（庚金），体用例亦用赤口阳金；三宫具象段又把赤口列入三阴宫。六神阴阳实有三套（主天干、三阳／三阴宫、五行阴阳）。</li>
+    <li><b>疑 118</b>11 七运「癸山丁向兼子午」替卦盘与题不合（盘面几同丁山癸向，仅兑宫山 4 与向 1 互换）；「七运坤山艮向」只述无盘。不入模，只取四张书盘。</li>
+    <li><b>疑 119</b>11、15 引盘数十幅皆无起例表（运盘怎么起、山向顺逆怎么定、五黄入中怎么取阴阳）；本批由 11 的六张盘反推排盘法并复算全对。</li>
+    <li><b>疑 120</b>18 录入层讹字：「留速」当作「留连」、「赤由」当作「赤口」、起课例「空亡」缺 (6) 标号。</li>
+    <li><b>疑 121</b>14 四宿（危月燕、心月狐、张月鹿、毕月乌）作「五行宿度」附于子、甲、午、酉，体例未释；照录入模。</li>
+    <li><b>疑 122</b>13 用先天卦位布宫与自用飞环序（中艮坎震乾坤巽离兑），与 11／07 紫白飞星序不同，未言取序之由；两存，13 自用其序。</li>
+  </ul>
+</section>
+
+<section>
+  <p class="eyebrow">06 · 口径</p>
+  <h2>核验口径与限制</h2>
+  <ul>
+    <li>底本：2026-12-26 的十份扫描 PDF（09–18，共 200 页），逐页出图辨字全读；无文本层，未作版本对勘。</li>
+    <li>核验用脚本：11 的六张盘、13 的运盘与 72 张内圈、14 的 24 山宿表、18 的起课三例与六组表，均为全枚举判定，不是抽样。</li>
+    <li>断辞、形法、赋文、类象（09、10、12、15、16、17）不入模；15 的十法与 11 盘例重复，仅作旁证。</li>
+    <li>Lean：四模块 57 条定理、零 sorry，公理面仅 propext、Classical.choice、Quot.sound；提交在 yi 仓库（Boldmadman/yi）。</li>
+    <li>未做：替卦（兼向替星）盘未入模（疑 118 盘面不合）；14 的廿八宿交合生旺断辞不入模；18 的命法卷、穿法卷未在底本内。</li>
+  </ul>
+</section>
+
+<footer>底本十种，200 页，全读完毕；四模块 57 条定理落地；疑点清单 v27（疑 114–122）。</footer>
+
+</div>
+</body>
+</html>

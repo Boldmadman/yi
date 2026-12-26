@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第二批底层规律对照</title>
+<!--
+本页规范
+页面任务=机制对照：把第二批四件模块里已证的部分抽成共同结构（两套九宫飞布序、阴阳即奇偶、五行只做关系层、取模、24↔28）
+阅读问题=读完能回答：四本可算的书，共用哪几套底层结构；哪些只是同一结构的不同投影
+视觉风格=算稿纸面与朱批：浅纸底承载墨色正文，朱砂只点在编号、箭头与关键差位，墨青只作对读第二方
+视觉锚点=开场「数→取数规则→模→名→关系」链路示意
+配色推演=材料为算稿纸面（近白微暖）、墨、朱砂；bg #f6f5f0，ink #1b1c1a，soft #ebe9e1，line #d5d3c8，accent 朱砂 #b23f28，accent-2 墨青 #35595d，warn #8a5a1f，good #3f6b47
+本页版式=编号模块＋账本对照表＋细线词条＋问句标题段
+栏目标=第二批落地 · 底层规律
+开场媒介=关系示意（HTML 链路节点，390px 单列纵向）
+图下主张=四件模块里被证的部分，起例只做两件事：取数，取模；顺逆是奇偶，吉凶是五行关系
+本页附属=页末限制与复算路径
+首屏冒险=标题尺度
+-->
+<style>
+:root{
+  --bg:#f6f5f0; --ink:#1b1c1a; --ink-soft:#5c5b54; --soft:#ebe9e1;
+  --line:#d5d3c8; --accent:#b23f28; --accent-2:#35595d;
+  --warn:#8a5a1f; --good:#3f6b47;
+}
+*{box-sizing:border-box}
+html{background-color:var(--bg);color-scheme:light}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+  font-size:16px; line-height:1.75;
+  -webkit-text-size-adjust:100%;
+}
+.page{max-width:760px;margin:0 auto;padding:28px 22px 56px}
+.eyebrow{
+  font-size:13px;letter-spacing:.14em;color:var(--accent);font-weight:400;
+  margin:0 0 6px;padding-bottom:6px;border-bottom:1px solid var(--line);display:inline-block;
+}
+h1{font-size:30px;line-height:1.3;margin:10px 0 22px;font-weight:700;letter-spacing:.01em}
+h2{font-size:21px;line-height:1.4;margin:0 0 12px;font-weight:700}
+h3{font-size:17px;margin:0 0 8px;font-weight:700}
+p{margin:0 0 12px}
+.sec{margin-top:56px}
+.sec-head{display:block;margin-bottom:14px}
+.sec-tag{display:block;font-size:13px;letter-spacing:.1em;color:var(--accent);margin-bottom:4px}
+.sec-title{display:block;font-size:22px;font-weight:700;line-height:1.35}
+.lead{color:var(--ink);margin-bottom:14px}
+.note{color:var(--ink-soft);font-size:13.5px;line-height:1.65}
+.chain{display:grid;grid-template-columns:minmax(0,1fr);gap:0;margin:0 0 8px}
+.node{
+  border:1px solid var(--line);background:var(--soft);border-radius:4px;
+  padding:10px 14px;font-size:15.5px;line-height:1.5;
+}
+.node b{font-weight:700}
+.node .sub{display:block;color:var(--ink-soft);font-size:13px}
+.arrow{
+  text-align:center;color:var(--accent);font-size:15px;line-height:1.5;padding:2px 0;
+}
+.arrow::after{content:"↓"}
+.claim{
+  font-size:16px;font-weight:700;line-height:1.7;margin:10px 0 0;
+  padding:12px 14px;background:var(--soft);border-radius:4px;
+}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:4px;margin:14px 0}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:14.5px}
+table.wide{min-width:780px;font-size:14px}
+thead th{
+  background:var(--soft);text-align:left;font-weight:700;padding:9px 12px;
+  border-bottom:1px solid var(--line);white-space:nowrap;
+}
+tbody td{padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+tbody tr:last-child td{border-bottom:none}
+td code,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13.5px}
+dl{margin:12px 0 0}
+dt{font-weight:700;margin-top:14px}
+dd{margin:2px 0 0;color:var(--ink)}
+dl .src{color:var(--ink-soft);font-size:13.5px}
+.flow{list-style:none;margin:12px 0 0;padding:0}
+.flow li{
+  display:flex;gap:10px;align-items:baseline;padding:9px 0;border-bottom:1px solid var(--line);
+}
+.flow li:last-child{border-bottom:none}
+.flow .num{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:15px;font-weight:700;color:var(--accent);white-space:nowrap}
+.flow .txt{font-size:15px}
+.ring{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:4px;margin:12px 0 0}
+.ring div{
+  border:1px solid var(--line);border-radius:4px;padding:6px 4px;background:#fbfaf6;
+  font-size:13px;text-align:center;line-height:1.45;
+}
+.ring div b{display:block;font-size:14px}
+.ring div span{color:var(--ink-soft);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px}
+.ring-cap{font-size:13.5px;color:var(--ink-soft);margin:6px 0 0}
+.foot{margin-top:56px;border-top:1px solid var(--line);padding-top:16px}
+.foot p{font-size:14px;color:var(--ink-soft)}
+@media (min-width:640px){
+  h1{font-size:34px}
+}
+@media (max-width:480px){
+  .page{padding:22px 16px 48px}
+  h1{font-size:25px}
+  .ring{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+</style>
+</head>
+<body data-visualization-style="knowledge-technology">
+<main class="page">
+
+<header>
+  <p class="eyebrow">第二批落地 · 底层规律</p>
+  <h1>四种书，四件模块，两套环、一个奇偶、一张五行</h1>
+</header>
+
+<section aria-label="开场示意">
+  <div class="chain">
+    <div class="node"><b>数</b><span class="sub">运数、山向、元龙、月日时、宿名</span></div>
+    <div class="arrow" aria-hidden="true"></div>
+    <div class="node"><b>取数规则</b><span class="sub">入中顺飞、同元龙取山、同奇偶顺逆、月＋日＋时支</span></div>
+    <div class="arrow" aria-hidden="true"></div>
+    <div class="node"><b>模</b><span class="sub">9（九宫飞布）· 6（六神）· 24（山）↔ 28（宿）</span></div>
+    <div class="arrow" aria-hidden="true"></div>
+    <div class="node"><b>名</b><span class="sub">宫、山、星、神、宿、天星</span></div>
+    <div class="arrow" aria-hidden="true"></div>
+    <div class="node"><b>关系</b><span class="sub">顺逆（奇偶）· 生克（五行）· 同元龙 · 同宫</span></div>
+  </div>
+  <p class="claim">四件模块里被证的部分，起例只做两件事：取数，取模；顺逆是奇偶，吉凶是五行关系。</p>
+</section>
+
+<section class="sec">
+  <span class="sec-head"><span class="sec-tag">01 · 两套环</span><span class="sec-title">九宫飞布只有一个模 9，却有两个环</span></span>
+  <p class="lead">11 紫白飞星与 13 六十四卦挨星，都是「把 1..9 绕着一个九位环逐位加一」。差别只在环序与布宫次序——同一个模，两条路。</p>
+  <div class="ring" aria-label="紫白飞星序">
+    <div><b>中</b><span>5</span></div>
+    <div><b>乾</b><span>6</span></div>
+    <div><b>兑</b><span>7</span></div>
+    <div><b>艮</b><span>8</span></div>
+    <div><b>离</b><span>9</span></div>
+    <div><b>坎</b><span>1</span></div>
+    <div><b>坤</b><span>2</span></div>
+    <div><b>震</b><span>3</span></div>
+    <div><b>巽</b><span>4</span></div>
+  </div>
+  <p class="ring-cap">11／07 紫白飞星序：中—乾—兑—艮—离—坎—坤—震—巽（值即洛书 5,6,7,8,9,1,2,3,4）。</p>
+  <div class="ring" aria-label="挨星飞环序">
+    <div><b>中</b><span>0</span></div>
+    <div><b>艮</b><span>+1</span></div>
+    <div><b>坎</b><span>+2</span></div>
+    <div><b>震</b><span>+3</span></div>
+    <div><b>乾</b><span>+4</span></div>
+    <div><b>坤</b><span>+5</span></div>
+    <div><b>巽</b><span>+6</span></div>
+    <div><b>离</b><span>+7</span></div>
+    <div><b>兑</b><span>+8</span></div>
+  </div>
+  <p class="ring-cap">13 挨星飞环序：中—艮—坎—震—乾—坤—巽—离—兑；布宫用先天卦位（上排兑乾巽、中排离中坎、下排震坤艮），不是洛书位。</p>
+  <p>两书各用各的环，都没说为什么——13 的环序与紫白不同，是本批记下的疑点 122。入模时各写各的 <code>feiAt</code>，互不引用。</p>
+  <div class="tw">
+    <table>
+      <thead><tr><th>层</th><th>11 玄空（紫白环）</th><th>13 挨星（先天环）</th></tr></thead>
+      <tbody>
+        <tr><td>第一圈</td><td>运盘：y 入中顺飞</td><td>第二圈：y 入中，阳运顺、阴运逆</td></tr>
+        <tr><td>第二圈</td><td>山／向星：宫运星入中，阳顺阴逆</td><td>次中宫＝第二圈 5 所在宫</td></tr>
+        <tr><td>第三圈</td><td>—（两星各自一盘）</td><td>内圈：上卦气数入次中宫，同奇偶顺、异逆</td></tr>
+        <tr><td>顺逆依据</td><td>同元龙之山的阴阳（五黄用本山）</td><td>n 与 y 同奇偶</td></tr>
+        <tr><td>校验盘</td><td>七、八运盘＋四张书盘逐格</td><td>七、八运盘＋二例内圈逐格</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="sec">
+  <span class="sec-head"><span class="sec-tag">02 · 奇偶</span><span class="sec-title">顺逆就是奇偶，阴阳就是配对</span></span>
+  <p class="lead">「阳顺阴逆」在四本里反复出现，落到可算处全是奇偶或配对：</p>
+  <ul class="flow">
+    <li><span class="num">11</span><span class="txt">山向星顺逆：同元龙之山属阳则顺、属阴则逆（二十四山阴阳各十二，阳十二山即乾坤艮巽甲庚丙壬寅申巳亥）</span></li>
+    <li><span class="num">13</span><span class="txt">内圈顺逆：上卦气数 n 与运数 y 同奇偶则顺飞、异则逆飞（例三 n＝9、y＝7 同奇顺；例四 n＝3、y＝8 异奇偶逆）</span></li>
+    <li><span class="num">18</span><span class="txt">体用比和：五行相同再看阴阳——一阴一阳为比助（吉），同阳同阴为比劫（凶）；赤口阳金逢酉阴金比助、逢申阳金比劫</span></li>
+    <li><span class="num">18</span><span class="txt">三吉三凶＝三阳宫（大安、速喜、小吉）对三阴宫（留连、赤口、空亡）</span></li>
+  </ul>
+  <p class="note">18 的赤口既是「阳金」又列三阴宫，是底本两套阴阳并存的疑点 117，不入定理，只记两存。</p>
+</section>
+
+<section class="sec">
+  <span class="sec-head"><span class="sec-tag">03 · 五行</span><span class="sec-title">五行只干一件事：定关系</span></span>
+  <p class="lead">四本里五行从不单独断吉凶，它只提供五种关系：同、生、克（两个方向）。11 用来通关，14 用来制劫，18 用来定六亲与体用。</p>
+  <div class="tw">
+    <table>
+      <thead><tr><th>用法</th><th>书</th><th>形式</th><th>已证</th></tr></thead>
+      <tbody>
+        <tr><td>五行通关</td><td>11</td><td>凡 a 克 b，恰有唯一 c 使 a 生 c 且 c 生 b</td><td>五行 25 对全枚举：每对克恰一桥</td></tr>
+        <tr><td>制劫取克</td><td>14</td><td>正曜五行克劫方五行</td><td>坎卦正曜亢金龙（金）制震木</td></tr>
+        <tr><td>六亲</td><td>18</td><td>同神兄弟、同五行异宫小人、生我父母、我生子孙、克我官鬼、我克妻财</td><td>36 对：兄弟6 小人2 父母7 子孙7 官鬼7 妻财7</td></tr>
+        <tr><td>体用</td><td>18</td><td>用克体大凶、体生用小凶、体克用小吉、用生体大吉、比和分比助比劫</td><td>八例全核（含大安对酉午辰子卯寅）</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">36 对配比里「小人」只有 2 对，恰是留连土对空亡土（同五行异宫）——同我者兄弟、同五行异宫者小人，两个定义不冲突。</p>
+</section>
+
+<section class="sec">
+  <span class="sec-head"><span class="sec-tag">04 · 取模</span><span class="sec-title">模 6、模 9、24↔28</span></span>
+  <p class="lead">小六壬的起课是一条纯模 6 公式；玄空与挨星是模 9 的环；制劫的宿表是 24 山配 24 正宿再补 4 宿凑 28。</p>
+  <ul class="flow">
+    <li><span class="num">mod 6</span><span class="txt">小六壬：月 m→(m−1)、日 d→(m+d−2)、时 h→(m+d+h−3)；加 6 周期不变；书三例（十一月→小吉、十一月初十→留连、三月二十三→大安）全中</span></li>
+    <li><span class="num">mod 9</span><span class="txt">玄空／挨星：1..9 绕九位环逐位 ±1；九宫恒为 1..9 的排列（挨星 72 张内圈张张是排列）</span></li>
+    <li><span class="num">24 + 4</span><span class="txt">廿四山各一正宿，另危月燕、心月狐、张月鹿、毕月乌附于子、甲、午、酉——24＋4＝28 宿无重；正字七曜各四宿</span></li>
+  </ul>
+</section>
+
+<section class="sec">
+  <span class="sec-head"><span class="sec-tag">05 · 边界</span><span class="sec-title">为什么另外六本进不了模</span></span>
+  <p class="lead">09 断辞 120 条、10 射覆类象、12 天元赋、15 阳宅真机图例、16 手相断辞、17 金口透易文章——六本都没有可判定的起例：要么断辞属判断语，要么类象是开放集，要么与已入模者重复。10 与 17 的起卦法（卦以八除、爻以六除）在第一批 MeiHua 已入模，本批不重做；15 引的星盘与 11 同底，只作旁证。</p>
+</section>
+
+<section class="sec">
+  <span class="sec-head"><span class="sec-tag">06 · 复算</span><span class="sec-title">四件模块与它们证了什么</span></span>
+  <div class="tw">
+    <table class="wide">
+      <thead><tr><th>模块</th><th>底本</th><th>定理</th><th>钉住的核心</th></tr></thead>
+      <tbody>
+        <tr><td><code>XuanKongPan</code></td><td>11 阳宅运用篇</td><td>17</td><td>24 山三元龙、七／八运盘、四张书盘逐格、双星会向、上山下水、合十、五黄无卦、八卦配九星、五行通关</td></tr>
+        <tr><td><code>AiXing64</code></td><td>13 六十四卦挨星</td><td>11</td><td>先天环、七／八运盘、次中宫表、二例内圈、72 张内圈全排列、断表全对／错两格</td></tr>
+        <tr><td><code>XiuTable</code></td><td>14 阳宅制劫法</td><td>10</td><td>24 山天星宿表、52 条异名、4 附宿凑 28、宿名讹四处＋异体一、八卦五行、制劫取克</td></tr>
+        <tr><td><code>XiaoLiuRen</code></td><td>18 小六壬全集</td><td>19</td><td>起课公式与三例、三吉三凶、六亲 36 对配比、体用五等、数应、藏干、月建地支、方位卦、十二宫、六道、三宫具象</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">合计 57 条定理，零 sorry；公理面全在 propext、Classical.choice、Quot.sound 内（其中部分不依赖任何公理）。仓库 <code>Boldmadman/yi</code>，提交 0086546／453f6ea；每模块可单文件编译，另有 <code>_check_batch2.lean</code> 逐条打印公理面。</p>
+</section>
+
+<div class="foot">
+  <p>本页只证明「表内一致、规则可复算」，不证明术数有效。底本为扫描本，逐页辨字后录入；疑点一律记清单 v27（疑 114–122），未对勘刻本前不下定论。页面生成于 <time datetime="2026-12-26">2026 年 12 月 26 日</time>。</p>
+</div>
+
+</main>
+</body>
+</html>
