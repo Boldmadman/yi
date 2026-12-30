@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第四批十种古籍通读与形式化候选</title>
+<!--
+本页规范（knowledge-technology）：
+1. 页面任务=通读报告与形式化候选：把第四批十份古籍（去重后八种）逐本压成骨架，点出可复算的硬表、九模块与二十三处疑点。
+2. 阅读问题=读者读完能回答：十份各是什么底本、哪六种有能立定理的硬表、两种为何不入模、去重去掉了什么、疑点落在哪一层、九模块落地了什么。
+3. 视觉风格=旧纸＋墨绿黑＋朱批：底取旧纸米白，朱只给疑点与不入模，青绿给「已入模」的格，灰给「无表／弱」。
+4. 视觉锚点=首屏 10 行总览矩阵：底本性质、页数、硬表、疑点、入模一屏看完，一眼分出「能算的六种」与「只能点名／重复」。
+5. 配色推演=材料是扫描版术数古籍与抄本：--bg #f1efe6 旧纸，--soft #e4e0d0，--ink #1f2a24，--ink-soft #52605a，--accent #a33d2a 朱砂，--accent-2 #2f6b5e 青绿，--line #cbc5b3；非品牌套复刻。
+6. 本页版式=首屏总览矩阵＋编号模块（体量账、硬表账、去重账、不入模账、疑点账、口径）＋页末口径句。
+7. 栏目标=第四批十种 · 通读与候选
+8. 开场媒介=关系示意（HTML 矩阵表）：十行 × 五列；无真图需求，古籍表结构即证据。
+9. 图下主张=十份里扫描七本 690 页逐页读图，文字层三本 81.6 万＋2.4 万＋0.4 万字；去重后八种，六种有可复算的起例与硬表（四柱、神运阳宅、陈仲易玄空、后天派、龙门八大局、武当气功），已落地九模块 179 条定理；其余两种无起例、两种重复，不入模；疑点二十三条，落在原书自相矛盾与排印层。
+10. 本页附属=页末口径与限制句，挂在疑点词条之后。
+11. 首屏冒险=把「能算／只能点名」的分界直接摆在首屏矩阵里，其余段落保持稳定版式。
+12. 示意角色=无真图；矩阵承担「哪本有表、哪本没有」的对照。
+-->
+<style>
+:root{
+  --bg:#f1efe6; --soft:#e4e0d0; --ink:#1f2a24; --ink-soft:#52605a;
+  --accent:#a33d2a; --accent-2:#2f6b5e; --line:#cbc5b3;
+  --warn:#8a5a00; --good:#2a6b50;
+}
+*{box-sizing:border-box}
+html{background-color:var(--bg);color-scheme:light}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+  font-size:16px;line-height:1.75;-webkit-text-size-adjust:100%}
+.wrap{max-width:760px;margin:0 auto;padding:28px 22px 64px}
+.kicker{font-size:13px;letter-spacing:.08em;color:var(--accent);margin:0 0 6px}
+h1{font-family:"Songti SC","STSong","Noto Serif CJK SC",serif;
+  font-size:30px;line-height:1.35;margin:0 0 22px;font-weight:700;letter-spacing:.01em}
+h2{font-size:22px;line-height:1.4;margin:0 0 12px;font-weight:700}
+.eyebrow{font-size:13px;letter-spacing:.06em;color:var(--accent);margin:0 0 4px;font-weight:600}
+section{margin-top:46px}
+p{margin:0 0 12px}
+.lead{color:var(--ink-soft)}
+.claim{margin:12px 0 0;font-size:16px;font-weight:600;border-top:1px solid var(--line);padding-top:10px}
+
+.tablebox{overflow-x:auto;border:1px solid var(--line);border-radius:6px;background:var(--bg)}
+table{border-collapse:collapse;width:100%;min-width:520px;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid var(--line)}
+thead th{background:var(--soft);font-weight:700;font-size:14px;white-space:nowrap}
+tbody tr:last-child td{border-bottom:none}
+td.k{font-weight:700;white-space:nowrap}
+
+table.wide{min-width:700px;font-size:14px}
+table.wide td.k{white-space:normal}
+table.mx{min-width:680px;font-size:13px}
+table.mx th,table.mx td{padding:6px 8px;text-align:left;vertical-align:middle;border-bottom:1px solid var(--line)}
+table.mx thead th{font-size:13px;padding:6px 8px;line-height:1.3}
+table.mx td.y{background:#dbe7e0;color:#1e4d40;font-weight:700;text-align:center}
+table.mx td.x{background:#e6d3cd;color:#7a2c1c;font-weight:700;text-align:center}
+table.mx td.d{background:#ece8da;color:var(--ink-soft);text-align:center}
+table.mx td.n{text-align:center;white-space:nowrap}
+table.mx td.b{font-weight:700}
+table.mx tr.sep td{border-top:2px solid var(--line)}
+.legend{display:flex;flex-wrap:wrap;gap:14px;margin:10px 0 0;font-size:14px;color:var(--ink-soft)}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:5px;vertical-align:-2px}
+.legend .ly{background:#dbe7e0;border:1px solid #9cbcae}
+.legend .lx{background:#e6d3cd;border:1px solid #c99b8e}
+.legend .ld{background:#ece8da;border:1px solid #c4bfa9}
+
+.ok{color:var(--good);font-weight:700}
+.ng{color:var(--warn);font-weight:700}
+
+.mod{margin:0 0 22px}
+.mod .tag{display:block;color:var(--accent);font-size:13px;letter-spacing:.06em;font-weight:600;margin:0 0 2px}
+.mod h3{font-size:20px;line-height:1.4;margin:0 0 8px;font-weight:700}
+.mod p{margin:0 0 8px}
+.mod .cnt{font-size:13px;color:var(--ink-soft);font-weight:400;margin-left:6px}
+.note{font-size:14px;color:var(--ink-soft);margin-top:10px}
+ul{margin:0 0 12px;padding-left:1.2em}
+li{margin:0 0 6px}
+code{font-family:"SFMono-Regular",Consolas,"Liberation Mono",monospace;font-size:14px;
+  background:var(--soft);padding:1px 5px;border-radius:3px;overflow-wrap:anywhere}
+.qlist li{margin:0 0 8px}
+.qlist b{color:var(--accent)}
+footer{margin-top:46px;border-top:1px solid var(--line);padding-top:14px;font-size:13px;color:var(--ink-soft)}
+@media (max-width:480px){
+  .wrap{padding:22px 16px 52px}
+  h1{font-size:25px}
+  h2{font-size:20px}
+}
+</style>
+</head>
+<body data-visualization-style="knowledge-technology">
+<div class="wrap">
+
+<p class="kicker">第四批十种 · 通读与候选</p>
+<h1>第四批十种古籍通读：扫描七本六百九十页，去重八种，六种能立定理</h1>
+
+<section style="margin-top:0">
+  <div class="tablebox">
+    <table class="mx">
+      <thead>
+        <tr>
+          <th>书</th>
+          <th>底本性质</th>
+          <th>页</th>
+          <th>盘式／硬表</th>
+          <th>疑点</th>
+          <th>入模</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="sep"><td class="b">b1 阴宅风水经</td><td>形法断辞（扫描）</td><td class="n">16</td><td class="d">无起例</td><td class="n">1</td><td class="x">否</td></tr>
+        <tr class="sep"><td class="b">b2 陈仲易玄空推断（中级资料）</td><td>玄空讲义（扫描）</td><td class="n">57</td><td class="y">宅形五行／宅龙生克</td><td class="n">—</td><td class="y">是</td></tr>
+        <tr class="sep"><td class="b">b3 武当气功（刘玉增）</td><td>气功讲义（扫描）</td><td class="n">237</td><td class="y">十二经配时辰／经穴数／五行桩</td><td class="n">2</td><td class="y">是</td></tr>
+        <tr class="sep"><td class="b">b4 四柱八字基础知识大全</td><td>四柱讲义（文字层 81.6 万字）</td><td class="n">846</td><td class="y">藏干／十神／长生／五虎遁／神煞</td><td class="n">8</td><td class="y">是</td></tr>
+        <tr class="sep"><td class="b">b5 阳宅环境学</td><td>文字层 0.4 万字，多为图</td><td class="n">—</td><td class="d">无起例（图注）</td><td class="n">1</td><td class="x">否</td></tr>
+        <tr class="sep"><td class="b">b6 阳宅形局断验篇（郑钧蔚）</td><td>龙门八大局（扫描）</td><td class="n">98</td><td class="y">八宅位表／八曜煞／水法／楼层</td><td class="n">2</td><td class="y">是</td></tr>
+        <tr class="sep"><td class="b">b7 后天派阳宅实证（吴友）</td><td>三元双山讲义（扫描）</td><td class="n">154</td><td class="y">双山五行／十二长生／放水／门运</td><td class="n">3</td><td class="y">是</td></tr>
+        <tr class="sep"><td class="b">b8 阳宅摘要</td><td>与第三批《阳宅撮要》同书异扫描</td><td class="n">50</td><td class="d">已去重，不另计</td><td class="n">1</td><td class="x">去重</td></tr>
+        <tr class="sep"><td class="b">b9 神运阳宅风水资料（中）</td><td>八宅游年讲义（文字层 2.4 万字）</td><td class="n">100</td><td class="y">命卦／游年／廿四山星／婚嫁</td><td class="n">4</td><td class="y">是</td></tr>
+        <tr><td class="b">b10 陈仲易玄空推断（78 页本）</td><td>与 b2 同书两扫描本</td><td class="n">78</td><td class="d">已去重，不另计</td><td class="n">1</td><td class="x">去重</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="legend" aria-hidden="true">
+    <span><i class="ly"></i>有起例／硬表，已入模</span>
+    <span><i class="ld"></i>无表或只有断辞／图注</span>
+    <span><i class="lx"></i>不入模</span>
+  </div>
+  <p class="claim">十份里扫描七本 690 页逐页读图并 OCR（b1 16、b2 57、b3 237、b6 98、b7 154、b8 50、b10 78），文字层三本 b4 846 页 81.6 万字、b9 100 页 2.4 万字、b5 0.4 万字。b8 与第三批《阳宅撮要》同书异扫描、b2 与 b10 为同书两扫描本，去重后八种。能立定理的六种：四柱、神运阳宅、陈仲易玄空、后天派、龙门八大局、武当气功——已落地 yi 仓库九个模块、179 条定理、零 sorry。b1 无起例、b5 文字层多为图，不入模。</p>
+</section>
+
+<section>
+  <p class="eyebrow">01 · 体量账</p>
+  <h2>八种四类底本：四柱讲义、玄空讲义、三元双山、经穴气功</h2>
+  <p class="lead">这一批十份里三本有文字层（四柱、神运阳宅、阳宅环境学），七本为扫描本；扫描本逐页出图 OCR（共 690 页），硬表逐格辨认后再用脚本复算。四柱一本 846 页、81.6 万字，是全书库单本体量最大的一种。</p>
+  <div class="tablebox">
+    <table class="wide">
+      <thead><tr><th>书</th><th>底本层</th><th>结构</th><th>本轮核验</th></tr></thead>
+      <tbody>
+        <tr><td class="k">b1 阴宅风水经</td><td>形法断辞（扫描 16 页）</td><td>阴宅形法断辞与零散歌诀</td><td>全册读图（OCR 7,051 字）；无系统起例，不入模（疑 135）</td></tr>
+        <tr><td class="k">b2／b10 陈仲易玄空阳宅推断（中级资料）</td><td>玄空讲义（扫描 57＋78 页）</td><td>阳宅宅形概要、宅形五行、复合形相克、宅龙生克、吉凶三因素</td><td>两扫描本同书去重（疑 136）；九星五行分组、五组克例、宅龙四则、三因素次第（8 条定理）</td></tr>
+        <tr><td class="k">b3 武当气功</td><td>气功讲义（扫描 237 页）</td><td>十二经配十二时辰、经穴数、奇经六脉、五行桩、五脏外候、先天八卦桩、脏腑表里</td><td>十二经表、时辰时段、穴数合计 309＋52＝361、奇经 61、五行桩方位、生克环、五色外候、八桩面向、表里六对逐项复算（14 条定理）</td></tr>
+        <tr><td class="k">b4 四柱八字基础知识大全</td><td>四柱讲义（文字层 81.6 万字，846 页）</td><td>支藏人元、四时旺衰、十神、十二生死历程、五虎遁、五鼠遁、早子夜子、大运起运、吉神凶煞</td><td>藏干 12 支与势力、十神 10×10、十干十二宫 120 格、五虎遁／五鼠遁 120 格、起运四例、八煞统一长生轴、神煞全表逐项复算（74 条定理）</td></tr>
+        <tr><td class="k">b5 阳宅环境学</td><td>文字层 0.4 万字（多为图）</td><td>图题、图注与零星断语</td><td>全册点数（去空白 3,942 字）；无起例硬表，不入模（疑 147）</td></tr>
+        <tr><td class="k">b6 阳宅形局断验篇</td><td>龙门八大局（扫描 98 页，郑钧蔚 1995 高雄）</td><td>坐山定卦、先天／后天位、案劫、宾客、天劫、地刑、辅卦、库池、八曜煞、三曜、元神水法、六秀八贵、消亡败水、廿四山水劫方、河图楼层、五行所应</td><td>先后天双射、天劫定式与案旁补取、地刑镜像、辅卦余数、八曜煞八支、三曜 24、正窍 8、四大水口、六秀 6／八贵 8、楼层五行周期 5、十干配脏腑、八卦所应（23 条定理）</td></tr>
+        <tr><td class="k">b7 后天派阳宅实证</td><td>三元双山讲义（扫描 154 页，吴友）</td><td>双山五行、廿四山五行、八卦五行、变性五行、九星五行、十二长生化九星、八卦九星通、十干长生、八宅放水、四大水局、宅主星、运步、流年门运</td><td>双山五行七阳五阴、廿四山五行、八卦五行、变性五行、九星五行、长生化九星七段、八宅十六库放水、四局十二双山、宅主星、运步四档、流年门运三年表逐格复算（24 条定理）</td></tr>
+        <tr><td class="k">b8 阳宅摘要</td><td>与第三批《阳宅撮要》同书异扫描（50 页）</td><td>同第三批 e 阳宅撮要</td><td>去重，不另立模块、不另计书数（疑 153）</td></tr>
+        <tr><td class="k">b9 神运阳宅风水资料（中）</td><td>八宅游年讲义（文字层 2.4 万字，100 页）</td><td>命卦推算、游年歌、九星吉凶年限、廿四山星、婚配子女数、禁婚年、下轿方位、阴差阳错、十二建星、五行合婚、生肖财位与灾难年</td><td>命卦公式与周期 9、游年八宅七星、24 山星、婚配子女数 15、女／男禁婚年、合婚 25 对、财位冲克、灾难年冲∪害、阴差阳错闭式、建星黄黑道（36 条定理）</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">八种中，四柱、神运阳宅、陈仲易玄空、后天派、龙门八大局、武当气功是纯表与起例；b1 是形法断辞，b5 是图册。文字层三本共 84.4 万字（去空白），扫描七本 690 页逐页读图。</p>
+</section>
+
+<section>
+  <p class="eyebrow">02 · 硬表账</p>
+  <h2>能算的六种，九个模块、一百七十九条定理</h2>
+  <p class="lead">九个模块照旧纯 core Lean 4.36、零 sorry、公理面在 {propext, Classical.choice, Quot.sound} 内；<code>_check_batch4.lean</code> 逐条打印 179 条公理面，全部合规。下面只列每模块钉死了什么。</p>
+
+  <div class="mod">
+    <span class="tag">01 · 四柱 · 藏干十神（b4）</span>
+    <h3>支藏人元十二支、十神百格、四时旺衰五字诀<span class="cnt">SiZhuCangGan · 13 条</span></h3>
+    <p>支藏人元：子癸、丑己辛癸、寅甲丙戊、卯乙、辰戊癸乙、巳丙庚戊、午丁己、未己乙丁、申庚壬戊、酉辛、戌戊丁辛、亥壬甲；势力 60/25/15（午 70/30、亥 70/30、四正 100），十二支各合计 100；一干者三（子卯酉）、二干者二（午亥）、三干者七；本气五行必与地支五行同。</p>
+    <p>十神：以日干五行与阴阳定名，10×10 一百格逐格与底本表全同；五组各二（比劫、食伤、才财、官杀、印枭），每干十名互异（双射）；同我同阴阳为比肩。四时旺衰：当令旺、我生相、我克死、克我囚、生我休——「春木旺火相土死金囚水休」等五季逐格复出，每季恰一旺一相一休一囚一死。</p>
+  </div>
+
+  <div class="mod">
+    <span class="tag">02 · 四柱 · 十二生死历程（b4）</span>
+    <h3>十干十二宫一百二十格，阳顺阴逆，临官即禄、帝旺即羊刃<span class="cnt">SiZhuChangSheng · 12 条</span></h3>
+    <p>十二宫次序长生、沐浴、冠带、临官、帝旺、衰、病、死、墓、绝、胎、养。十干长生：甲亥、乙午、丙寅、丁酉、戊寅、己酉、庚巳、辛子、壬申、癸卯；五阳干顺行、五阴干逆行，120 格逐格合底本总表；阳干长生落四生、阴干落四正。</p>
+    <p>临官即禄（十干全同）；帝旺即羊刃（底本第十五章改定：甲卯、乙寅、丙午、丁巳、戊午、己巳、庚酉、辛申、壬子、癸亥）；《星平会海》旧诀「禄前一辰」于阴干落冠带（疑 139）。五行长生火寅、金巳、水土申、木亥，十干土戊寅、己酉与「水土同宫申」两说并存（疑 140）。</p>
+  </div>
+
+  <div class="mod">
+    <span class="tag">03 · 四柱 · 遁法与大运（b4）</span>
+    <h3>五虎遁、五鼠遁同出一则，起运三日折一岁<span class="cnt">SiZhuDun · 13 条</span></h3>
+    <p>五虎遁：寅月干＝2(年干 mod 5)＋2（甲己丙作首…戊癸甲寅求），十二支顺行，120 格；五鼠遁：子时干＝2(日干 mod 5)，120 格；两式相差 2。夜子时干＝次日早子时干＝本日早子时干＋2（甲己日早子甲子、夜子丙子等五条）。</p>
+    <p>大运：阳男阴女顺排、阴男阳女逆排，自月柱起每步一干支、各管十年；起运三日＝一岁、一日＝四月、一时辰＝十天，四例（三岁七月、二十天、五岁三月二十天、十岁二十天）逐例复出。底本例三「乙酉年 丁丑月」与五虎遁不自洽——丁丑为甲年丑月，系换年之后月干仍用旧年干（疑 141）。</p>
+  </div>
+
+  <div class="mod">
+    <span class="tag">04 · 四柱 · 神煞起例（b4）</span>
+    <h3>三合八煞同出一源，六组两说并录<span class="cnt">SiZhuShenSha · 36 条</span></h3>
+    <p>三合八煞全部由三合局长生位一位定出：桃花＋1、亡神＋3、将星＋4、驿马＋6、六厄＋7、华盖＋8、劫煞＋9、灾煞＋10；三合局只由支 mod 4 决定，故八煞皆为「支 mod 4」之函数。空亡＝六甲旬所余二支；孤辰寡宿恒差 4 支；天医＝月支−1；天德绝不临戊己、月德尽为阳干；国印＝禄＋8、金舆＝禄＋2；魁罡四组壬辰、庚戌、庚辰、戊戌。</p>
+    <p>底本两说并存者并录为两条定义、差异以定理钉死：天乙庚干（丑未／寅午，疑 142）、文昌辛干（子／戌，疑 143）、太极（甲乙／甲己，疑 144）、金舆（禄前二辰／驿马前二辰，疑 145）、天罗地网（戌亥辰巳／辰戌，疑 146）、羊刃（帝旺／禄前一辰，疑 139）。</p>
+  </div>
+
+  <div class="mod">
+    <span class="tag">05 · 神运阳宅（b9）</span>
+    <h3>命卦公式周期 9，婚配子女数合十五，禁婚年与阴差阳错闭式<span class="cnt">ShenYunYangZhai · 36 条</span></h3>
+    <p>命卦：男 (100−y) mod 9、女 (y−4) mod 9，余 0 作 9，五黄男寄坤、女寄艮；东四命 1 坎 3 震 4 巽 9 离，西四命 2 坤 6 乾 7 兑 8 艮；书式只合 1900–1999 年，2000 年起男命须以 99 代 100（书式给坎 1，通例离 9，疑 154）。</p>
+    <p>游年歌八句即八宅七星排布，八星五行、四吉四凶，应期由星五行三合旺局定；廿四山星 24 星互异、吉 12 凶 12；婚配子女数 5／3／4／2／0.5／1／0／0 合 15；女禁婚年 (3−年支) mod 12 十二字全合，男禁婚年 (年支＋5) mod 12 唯申年书作午（疑 155）；五行合婚二十五对（男克女 5 凶、相生 10 吉、同五行 2 吉 3 凶、女克男 1 吉 4 凶）；生肖财位＝我克者、流年冲克＝克我者、灾难年＝冲∪害（丑年以破代冲、巳年以刑代冲，疑 157）；阴差阳错日十二日有闭式，底本只列 11 日、脱丙午壬戌而多庚戌（疑 156）。</p>
+  </div>
+
+  <div class="mod">
+    <span class="tag">06 · 玄空阳宅推断（b2／b10）</span>
+    <h3>九星五行三组、五组克例全中、宅龙四则与三因素次第<span class="cnt">XuanKongTuiDuan · 8 条</span></h3>
+    <p>九星五行分组：水{1}、土{2,5,8}、木{3,4}、金{6,7}、火{9}。复合形相克五组（木土、土水、金木、火金、水火）中「受克部分当注意之星」恰为受克方五行之九星全集，逐格相合。</p>
+    <p>宅龙生克四则：宅生龙旺丁、龙生宅旺财、宅克龙损丁、龙克宅破财（四格互异）；吉凶三因素严格次第：星盘格局与先后天配合 ＞ 水法／宅形／排龙五行 ＞ 星曜与形峦。</p>
+  </div>
+
+  <div class="mod">
+    <span class="tag">07 · 后天派阳宅实证（b7）</span>
+    <h3>双山五行七阳五阴，八宅十六库放水、四局十二双山不重不漏<span class="cnt">HouTianYangZhai · 24 条</span></h3>
+    <p>双山五行：壬子水、癸丑土、艮寅土、甲卯木、乙辰土、巽巳木、丙午火、丁未土、坤申土、庚酉金、辛戌土、乾亥金（土六 木二 金二 水一 火一），十二双山连缀恰为二十四山环序，七阳五阴。廿四山五行（木十 火四 金四 土四 水二）、八卦五行（一卦三山）、变性五行（四组各六山）、九星五行（阳五阴四）。</p>
+    <p>十二长生化九星七段；八卦九星通（八星与八游年名双射；四绿巽系「辅弼」标阴木，而九星五行表以左辅阳金、右弼阴木分列——辅弼两五行，疑 150）；十干长生（阳顺阴逆、火土同宫）；八宅放水（阳卦顺、阴卦逆，正库＝病死、借库＝衰绝，八宅十六库逐格对上）；四大水局（库口乙辰、丁未、辛戌、癸丑，四局十二双山不重不漏）；宅主星（变宫四土双山、禄线四维界）；运步 52.8／70.4／88／115.6（第四档非 17.6 整数倍，疑 151）；流年门运三张年表逐格全对。</p>
+  </div>
+
+  <div class="mod">
+    <span class="tag">08 · 龙门八大局（b6）</span>
+    <h3>先天后天双射、天劫定式与案旁补取、八曜煞八支互异<span class="cnt">LongMenBaJu · 23 条</span></h3>
+    <p>坐山定卦：先天位＝坐山卦在先天八卦图之位，后天位＝坐山卦之先天卦的后天方位，两表皆双射；案劫＝向首，宾＝向首先天位，客＝向首后天位。天劫＝后天位之后天位且须在案之左右（坎巽、艮离、震乾、巽坎、离艮、乾震），坤宅得兑、兑宅得坤皆不在案之左右——底本明言「兑卦不合，另外再取」（p.84），未言坤宅同病（疑 148）；按案旁宾／客补之，与通行本八宅表合。地刑＝天劫对案镜像。</p>
+    <p>辅卦＝八位扣除坐案先后天宾客天劫地刑后所余一卦：坎余艮、巽余震、离余巽、乾余坎，艮震尽占无所余、坤兑余二卦（疑 149）。库池（坎＝坤＝后天位）；八曜煞八支互异（辰卯申酉午巳寅亥，独缺子丑未戌）；三曜 24（每宅三曜互异、每支恰三见）；元神水法／正窍 8 条（前五取四维、后三取辛甲，无一地支）；四大水口＝乾坤艮巽；六秀 6、八贵 8；消亡败水 4；廿四山水劫方 24 山（天罗辰、地网戌、桃花子午卯酉、四库辰戌丑未）；河图楼层五行周期 5 与顺生楼层；十干配脏腑（阳干腑、阴干脏）、八卦所应 8 条。</p>
+  </div>
+
+  <div class="mod">
+    <span class="tag">09 · 武当气功（b3）</span>
+    <h3>十二经配十二时辰双射，经穴三百零九加任督五十二共三百六十一<span class="cnt">WuDangJingLuo · 14 条</span></h3>
+    <p>十二经配十二时辰：肺寅、大肠卯、胃辰、脾巳、心午、小肠未、膀胱申、肾酉、心包戌、三焦亥、胆子、肝丑——十二经与十二支恰为双射；时辰时段子 23–1 起每辰二小时，十二辰共二十四小时；阴经通脏、阳经通腑；按子丑寅…亥序阴阳恰为「阳阴阴阳」四段循环。</p>
+    <p>经穴数：肺 11、大肠 20、胃 45、脾 21、心 9、小肠 19、膀胱 67、肾 27、心包 9、三焦 23、胆 44、肝 14，合 309（阳经 218、阴经 91）；督 28＋任 24＝52；十二经加任督共 361；奇经六脉冲 21、带 3、阴维 7、阳维 18、阳跷 10、阴跷 2，合 61。五行桩：土南、金西、水北、木东、火南（土火同面南，疑 137）；生克两环各五步循环；五脏外候五色五脏外候一一相配；先天八卦桩八向恰为先天方位之对宫；脏腑表里六对。三焦经亥时底本印「19—21 点」（疑 138）。</p>
+  </div>
+</section>
+
+<section>
+  <p class="eyebrow">03 · 去重账</p>
+  <h2>和既有模块撞了哪些、留了哪些</h2>
+  <p class="lead">既有百余个模块是现成资产，本批先查重再动手：撞上的不重证，新增的才入模。</p>
+  <div class="tablebox">
+    <table>
+      <thead><tr><th>既有模块</th><th>已有什么</th><th>本批怎么处理</th></tr></thead>
+      <tbody>
+        <tr><td class="k">YangZhaiCuoYao</td><td>阳宅撮要：廿四山、黄泉、分房、天井放水、三神、间数分房</td><td>b8 阳宅摘要为其另一扫描本（50 页），直接去重，不重证</td></tr>
+        <tr><td class="k">BaZhai</td><td>八宅八星、游年歌、命卦寄宫</td><td>神运阳宅、龙门八大局、后天派三书各从自身起例立新模块，不引用旧模块；八宅通表仅作对照旁证</td></tr>
+        <tr><td class="k">XuanKongPan 等</td><td>廿四山分宫、运盘、山向星、替卦、排龙、城门、入囚</td><td>陈仲易玄空只做宅形五行、宅龙生克、三因素，不重证排盘</td>
+        </tr>
+        <tr><td class="k">XiuTable／WangZhaiHuaSha</td><td>廿八宿、十干禄、文昌文曲、三煞、五黄</td><td>四柱神煞用自写十干禄表（禄位一致），不跨模块引用</td></tr>
+        <tr><td class="k">QuXiang</td><td>八卦取象、先后天方位</td><td>武当先天八卦桩只取「面向＝方位对宫」一条，八卦表自写</td></tr>
+        <tr><td class="k">SiZhu*（本批）</td><td>藏干十神、长生、遁法、神煞</td><td>四模块同出 b4，各自 standalone、互不 import，共用常数各自写一遍</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">九个模块均单文件可编译，不互相 import；共用的天干地支、五行常数各写一遍，便于独立核对。</p>
+</section>
+
+<section>
+  <p class="eyebrow">04 · 不入模账</p>
+  <h2>两种无起例、两种重复为什么不入模</h2>
+  <p class="lead">不入模不是没读，是读完判定没有可判定命题：要么断辞、要么图册，要么与既有者重复。</p>
+  <ul>
+    <li><b>b1 阴宅风水经</b>（16 页）：全册为阴宅形法断辞与零散歌诀，无系统起例（无排龙、水、向之法，无九星、十二长生表），断辞与既有 BaZhai、撼龙经类模块重复（疑 135），只作旁证。</li>
+    <li><b>b5 阳宅环境学</b>（文字层 0.4 万字）：文字层多为图题图注与零星断语，无起例硬表（疑 147），只作旁证。</li>
+    <li><b>b2／b10 陈仲易玄空推断</b>（57＋78 页）：同书两扫描本，内容一致（疑 136），去重后只立 <code>XuanKongTuiDuan</code> 一个模块，不另计书数。</li>
+    <li><b>b8 阳宅摘要</b>（50 页）：与第三批《阳宅撮要》同书异扫描（疑 153），去重，沿用 <code>YangZhaiCuoYao</code>。</li>
+  </ul>
+</section>
+
+<section>
+  <p class="eyebrow">05 · 疑点账</p>
+  <h2>二十三处疑点（疑 135–157）</h2>
+  <p class="lead">已入疑点清单 v30；每条都是传文与表／图不符、前后自相矛盾，或体例须标。底本一字未改。</p>
+  <ul class="qlist">
+    <li><b>疑 135</b>b1 阴宅风水经 16 页无系统起例，不入模。</li>
+    <li><b>疑 136</b>b2／b10 陈仲易玄空推断两扫描本（57 页、78 页）同书重复，去重。</li>
+    <li><b>疑 137</b>b3 五行桩土桩与火桩同取面南，独土无专位。</li>
+    <li><b>疑 138</b>b3 三焦经「亥时（19—21 点）」与心包戌时重出，当为 21—23。</li>
+    <li><b>疑 139</b>b4 羊刃两说：帝旺（改定）vs《星平会海》禄前一辰（阴干落冠带）。</li>
+    <li><b>疑 140</b>b4 己长生于酉，与五行「水土同宫申」不合。</li>
+    <li><b>疑 141</b>b4 例三「乙酉年 丁丑月」与五虎遁不自洽（丁丑为甲年丑月）。</li>
+    <li><b>疑 142</b>b4 天乙贵人庚干两说：丑未 vs 寅午。</li>
+    <li><b>疑 143</b>b4 文昌辛干两说：子 vs 戌。</li>
+    <li><b>疑 144</b>b4 太极贵人首句两说：甲乙 vs 甲己。</li>
+    <li><b>疑 145</b>b4 金舆两说：禄前二辰 vs 驿马前二辰。</li>
+    <li><b>疑 146</b>b4 天罗地网两说：戌亥辰巳（三命）vs 辰戌（渊海），恰相错位。</li>
+    <li><b>疑 147</b>b5 阳宅环境学文字层多为图，不入模。</li>
+    <li><b>疑 148</b>b6 天劫位兑卦不合另取（p.84），坤宅同病底本未言；案旁取宾客补之与通行本合。</li>
+    <li><b>疑 149</b>b6 辅卦「剩余一卦」不周遍：艮震无余、坤兑余二。</li>
+    <li><b>疑 150</b>b7 辅弼一星两五行：九星表左辅阳金／右弼阴木 vs 八卦九星通四绿巽系辅弼阴木。</li>
+    <li><b>疑 151</b>b7 运步第四档 115.6 非 17.6 整数倍（应为 105.6＝6 倍）。</li>
+    <li><b>疑 152</b>b7 十二长生化九星七段（「长生养生」并长生与养等）与十二长生常式对齐。</li>
+    <li><b>疑 153</b>b8 阳宅摘要与第三批《阳宅撮要》同书异扫描，去重。</li>
+    <li><b>疑 154</b>b9 命卦公式 2000 年后书式给坎 1（通例离 9），全错一位。</li>
+    <li><b>疑 155</b>b9 男禁婚年申年书作午（当为丑）。</li>
+    <li><b>疑 156</b>b9 阴差阳错日只列 11 日，脱丙午、壬戌而多庚戌。</li>
+    <li><b>疑 157</b>b9 生肖灾难年丑年以破代冲（脱未）、巳年以刑代冲（脱亥）。</li>
+  </ul>
+</section>
+
+<section>
+  <p class="eyebrow">06 · 口径</p>
+  <h2>核验口径与限制</h2>
+  <ul>
+    <li>底本：2026-12-30 的十份文件，扫描七本 690 页逐页出图 OCR，文字层三本（b4 846 页 81.6 万字、b9 100 页 2.4 万字、b5 0.4 万字）全读；未作版本对勘。</li>
+    <li>核验用脚本：藏干 12 支、十神 100 格、十干十二宫 120 格、五虎遁／五鼠遁 120 格、起运四例、八煞、神煞全表、命卦、游年、24 山星、婚配数、禁婚年、合婚 25 对、阴差阳错、灾难年、九星五行、宅龙四则、双山五行、八宅十六库、四局十二双山、宅主星、运步、流年门运三年表、先后天双射、天劫地刑、八曜煞、三曜 24、正窍、六秀八贵、廿四山水劫方、河图楼层、十干配脏腑、八卦所应、十二经时辰、经穴数合计、奇经六脉、五行桩、生克环、五色外候、八卦桩、表里六对，均为全枚举判定，不是抽样。</li>
+    <li>b1、b5 不入模；b2／b10、b8 去重不计。</li>
+    <li>Lean：九模块 179 条定理、零 sorry，公理面仅 propext、Classical.choice、Quot.sound；提交在 yi 仓库（Boldmadman/yi）。</li>
+    <li>未做：b4 的纳音、神煞断辞与其余小表未入模；b6 的断辞与水法断语不入模；b7 的宅形断辞与其余年表不入模；b3 的功法、导引、穴位位置不入模。</li>
+  </ul>
+</section>
+
+<footer>底本十份，扫描七本 690 页＋文字层三本全读完毕；去重后八种；九模块 179 条定理落地；疑点清单 v30（疑 135–157）。</footer>
+
+</div>
+</body>
+</html>

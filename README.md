@@ -496,9 +496,65 @@ License: MIT. To cite, see `CITATION.cff` (GitHub's "Cite this repository" butto
   half the sum, three 生 pairs = the sum, 金水 8 ≠ 4+2 but = 达摩金6+水2 (flagged); 水土、金土
   missing; 十二宫 12 names and 12 parts all distinct; 命宫 two readings 印堂 vs 山根 (flagged);
   五官 five distinct; 五星 five with 耳 twice.
-- `文本疑点清单.md` — the textual issues list (v29): 134 flagged problems across
-  thirty-three books (太乙金镜式经 1–21, 遁甲演义 22–31, 易冒 32–44, 太乙人道命法 45–59,
-  奇门遁甲统宗 60–71, 撼龙经 72–87, 第一批八种 88–113, 第二批十种 114–122, 第三批九种 123–134), each with position, received reading,
+- `SiZhuCangGan.lean` — 四柱 · 支藏人元、十神与四时旺衰 (底本 b4 四柱八字基础知识大全, 846 pp):
+  hidden stems of the twelve branches with weights 60/25/15 (午 70/30, 亥 70/30, 四正 100, each
+  branch sums 100); one stem 3 branches (子卯酉), two stems 2 (午亥), three stems 7; 本气 element
+  = branch element; 十神 10×10 table cell by cell (element + polarity of the day stem), five
+  groups of two, each stem's ten names a bijection; 四时旺衰 five-word rule (当令旺、我生相、
+  我克死、克我囚、生我休) for all five elements, each season one of each.
+- `SiZhuChangSheng.lean` — 四柱 · 十天干十二生死历程 (底本 b4 第七章第二节 + 第十一章第一节):
+  the twelve stages 长生沐浴冠带临官帝旺衰病死墓绝胎养; ten stems' 长生 (甲亥 乙午 丙寅 丁酉
+  戊寅 己酉 庚巳 辛子 壬申 癸卯), yang forward yin backward, all 120 cells matched; 临官 = 禄;
+  帝旺 = 羊刃 (the book's revised reading: 阳干禄+1, 阴干禄−1), the 《星平会海》 禄前一辰 rule
+  lands on 冠带 for the five yin stems (flagged); 五行长生 火寅 金巳 水土申 木亥, with 戊寅/己酉
+  two readings (flagged).
+- `SiZhuDun.lean` — 四柱 · 五虎遁月、五鼠遁时、早子夜子与大运 (底本 b4 第九、十、十二章):
+  五虎遁 寅月干 = 2(年干 mod 5)+2 and 五鼠遁 子时干 = 2(日干 mod 5), 120 cells each, the two
+  differ by 2; 夜子时干 = next day's 早子时干; 大运 阳男阴女顺、阴男阳女逆, ten years a step;
+  起运 3 days = 1 year, 1 day = 4 months, 1 时辰 = 10 days, the four worked examples reproduced;
+  the book's example 3 「乙酉年 丁丑月」 contradicts 五虎遁 (甲年's month; flagged).
+- `SiZhuShenSha.lean` — 四柱 · 神煞起例 (底本 b4 第十六章 pp.116–137): the eight 三合煞 all one
+  长生 offset (桃花 +1, 亡神 +3, 将星 +4, 驿马 +6, 六厄 +7, 华盖 +8, 劫煞 +9, 灾煞 +10), each a
+  function of branch mod 4; 空亡 = complement of the xun's ten branches; 孤辰/寡宿 always four
+  apart; 天德 never 戊己, 月德 all yang stems, 天医 = month −1; 国印 禄+8, 金舆 禄+2; 魁罡 four
+  pairs 壬辰 庚戌 庚辰 戊戌; two-reading items recorded as pairs (天乙 庚, 文昌 辛子/辛戌, 羊刃,
+  太极, 金舆 禄前/马前, 天罗地网 戌亥/辰).
+- `ShenYunYangZhai.lean` — 神运阳宅 (底本 b9 神运阳宅风水资料（中）, 100 pp): 命卦 男 (100−y) mod 9
+  / 女 (y−4) mod 9, zero→9, 五黄 男寄坤 女寄艮, period 9 (the book formula gives 坎 1 for 2000,
+  通例 离 9; flagged); 游年歌 eight houses × seven stars, 八星五行, four 吉 four 凶, 应期 by
+  三合; 24 山星 all distinct, 12 吉 12 凶; 婚配子女数 5/3/4/2/0.5/1/0/0 = 15; 女禁婚年 closed
+  form all twelve, 男禁婚年 申年 printed 午 (flagged); 五行合婚 25 pairs (男克女 5 凶, 相生 10 吉,
+  同五行 2 吉 3 凶, 女克男 1 吉 4 凶); 生肖财位, 流年冲克, 灾难年 = 冲∪害 with 丑、巳 two slips
+  (flagged); 阴差阳错 closed form, book lists 11 of 12 (flagged); 十二建星, 下轿方位, 伴娘忌,
+  和尚煞忌日.
+- `XuanKongTuiDuan.lean` — 玄空阳宅推断 (底本 b2/b10 陈仲易 中级资料, 78 pp): 九星五行 grouping
+  水{1} 土{2,5,8} 木{3,4} 金{6,7} 火{9}; the five composite-shape 克 examples' flagged stars =
+  the full star set of the 克 element; 宅龙生克 four rules (生旺克损, 宅→龙丁, 龙→宅财); the
+  three 吉凶 factors strictly ordered.
+- `HouTianYangZhai.lean` — 后天派阳宅实证 (底本 b7 吴友, 154 pp): 双山五行 (土六 木二 金二 水一
+  火一, 七阳五阴), 24 山五行, 八卦五行 (one house three mountains), 变性五行 (four groups of six),
+  九星五行, 十二长生化九星 (seven segments), 八卦九星通 (eight stars ↔ eight 游年 names, 辅弼
+  two elements flagged), 十干长生 (阳顺阴逆, 火土同宫), 八宅放水 (阳卦顺 阴卦逆, 正库病死 /
+  借库衰绝, all 16 库 matched), 四大水局 (库口 乙辰 丁未 辛戌 癸丑, partition of twelve 双山),
+  宅主星 (四土双山 变宫, 四维界 禄线), 运步 (52.8/70.4/88/115.6, the last not a multiple of
+  17.6; flagged), 流年门运 (three year tables matched cell by cell).
+- `LongMenBaJu.lean` — 龙门八大局 (底本 b6 郑钧蔚 阳宅形局断验篇, 1995 高雄, 98 pp): 先天/后天位
+  two bijections, 案劫 = 向首, 宾/客, 天劫 = 后天之后天 restricted to 案之左右 (坤、兑 offside;
+  the book says so only for 兑, flagged), 地刑 = mirror, 辅卦 = remainder (艮震 none, 坤兑 two;
+  flagged), 库池 (坎 = 坤 = 后天位), 八曜煞 eight distinct branches (missing 子丑未戌), 三曜 24
+  (each house three distinct, each branch three times), 元神水法/正窍 8 (five corners, then 辛甲),
+  四大水口, 六秀 6 / 八贵 8, 消亡败水 4, 24 山水劫方, 天罗辰 地网戌, 桃花 子午卯酉, 四库, 河图
+  楼层 (period 5) and 顺生楼层, 十干配脏腑 (阳干腑 阴干脏), 八卦所应 8.
+- `WuDangJingLuo.lean` — 武当气功 (底本 b3 刘玉增, 237 pp): twelve meridians ↔ twelve 时辰
+  bijection (肺寅 大肠卯 胃辰 脾巳 心午 小肠未 膀胱申 肾酉 心包戌 三焦亥 胆子 肝丑), two hours
+  each from 23:00, 阴经脏 阳经腑, polarity pattern [1,0,0,1]×3; 经穴数 11/20/45/21/9/19/67/27/
+  9/23/44/14 = 309 (阳 218 阴 91), 督 28 + 任 24 = 52, total 361; 奇经六脉 21/3/7/18/10/2 = 61;
+  五行桩 木东 火南 金西 水北 土南 (土火同南, flagged); 五行生克 cycles; 五脏外候 (五色 五脏
+  外候); 先天八卦桩 facing = opposite palace of the 先天 position; 脏腑表里 six pairs.
+- `文本疑点清单.md` — the textual issues list (v30): 157 flagged problems across
+  forty-one books (太乙金镜式经 1–21, 遁甲演义 22–31, 易冒 32–44, 太乙人道命法 45–59,
+  奇门遁甲统宗 60–71, 撼龙经 72–87, 第一批八种 88–113, 第二批十种 114–122, 第三批九种 123–134,
+  第四批八种 135–157), each with position, received reading,
   this-round handling and check
   direction; plus the multi-scribe hypothesis (editorial voice in juan 10, Song-era
   additions, cross-juan system conflicts, copyist slips, recurring corrupted characters),
@@ -554,6 +610,17 @@ License: MIT. To cite, see `CITATION.cff` (GitHub's "Cite this repository" butto
   missing (68), 日奇门 (70); 演卦 (67) and 孤虚 (69) match on the readable parts only; 疑 71
   (卷四至卷九 局表) closed — the OCR's nine-palace charts are unreadable (32% low-confidence
   blocks, no palace labels recoverable), paid editions dropped.
+  v30 (2026-12-30): 第四批十种 line (ten files uploaded, b8 阳宅摘要 = batch 3's 阳宅撮要 another
+  scan, b2/b10 = 陈仲易 玄空阳宅推断 two scans of the same book; eight books remain: 690 scanned
+  pages read page by page, 846-page 四柱 text layer 816k chars, 100-page 神运阳宅, 阳宅环境学 text
+  layer mostly figures) — 23 issues (135–157): 阴宅风水经 no casting rules (135), duplicate scans
+  (136, 153), 土/火 五行桩 both facing south (137), 三焦经 printed 19–21 (138), 羊刃 two readings
+  (139), 己 长生 at 酉 vs 水土同宫申 (140), example 3 month against 五虎遁 (141), 天乙 庚, 文昌 辛子/
+  辛戌, 太极 甲乙/甲己, 金舆 禄前/马前, 天罗地网 戌亥/辰 two readings (142–146), 阳宅环境学 figures
+  only (147), 天劫 for 坤兑 offside (148), 辅卦 remainder not universal (149), 辅弼 two elements
+  (150), 运步 115.6 not a multiple of 17.6 (151), 十二长生化九星 seven segments (152), 命卦
+  formula post-2000 (154), 男禁婚年 申 printed 午 (155), 阴差阳错 11 of 12 (156), 生肖灾难年 two
+  slips (157); plus the nine Lean modules now in this repository (179 theorems, zero sorry).
 - `data/` — the base texts the modules were checked against:
   - `Zhouyi.txt` — the received Zhouyi, all ten wings: 彖 象 文言 系辞 说卦 序卦 杂卦
     (说卦/杂卦 collated against the Daizhi repository copy; the rest from the user's source).
@@ -582,7 +649,8 @@ License: MIT. To cite, see `CITATION.cff` (GitHub's "Cite this repository" butto
   三爻异或、奇偶配对、缺角律), 第二批十种古籍通读与形式化候选, 第二批底层规律对照
   (四模块落地后：两套九位环、一个奇偶、一张五行), 第三批十种古籍通读与形式化候选,
   第三批底层规律对照 (六模块落地后：环序取数、对宫对冲、三元与八干四维、取模 9/12、
-  河图±5、九十九岁分段).
+  河图±5、九十九岁分段), 第四批十种古籍通读与形式化候选 (九模块落地后：十二长生统一轴、
+  九宫取模、双山环、经穴数合计、表里与生成环).
 
 Calibration run for a pipeline: propose, dedup, pin. This one is pinned and known —
 exactly what a calibration should catch.
