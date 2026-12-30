@@ -551,10 +551,23 @@ License: MIT. To cite, see `CITATION.cff` (GitHub's "Cite this repository" butto
   9/23/44/14 = 309 (阳 218 阴 91), 督 28 + 任 24 = 52, total 361; 奇经六脉 21/3/7/18/10/2 = 61;
   五行桩 木东 火南 金西 水北 土南 (土火同南, flagged); 五行生克 cycles; 五脏外候 (五色 五脏
   外候); 先天八卦桩 facing = opposite palace of the 先天 position; 脏腑表里 six pairs.
-- `文本疑点清单.md` — the textual issues list (v30): 157 flagged problems across
+- `YingZaoFaShi.lean` — 营造法式, juan 4–5 (大木作制度, Siku text: 识典古籍 JZ004, ctext juan 4,
+  维基文库 juan 5; the first module of batch 5, 营造法式): 八等材 table in 厘, each rank
+  广 = 15 分°, 厚 = 10 分°, 广:厚 = 3:2 (a one-parameter family; 分° lengths 6 / 5.5 / 5 /
+  4.8 / 4.4 / 4 / 3.5 / 3 分), 广 strictly decreasing, eight 分° distinct; 殿身 bay spans
+  9–11 / 5–7 / 3–5 (three bays each), 副阶 −1 rank, 廊屋 −2; 材 15×10, 栔 6×4, 足材 21×10
+  (= 材广 + 栔广, thickness unchanged); five 栱 72/62/62/72/92 分°, 栱头 6+9 = 15 = 材广,
+  丁头栱 33 − 5 = 28, jump ≤ 30, five jumps 150; 开栱 openings 5×20, 子荫 10×1, 馀栱 10×8;
+  下昂 23 分, 昂栓 4–5 × 2; 上昂铺作 height = n 材 + (n−1) 契 for n = 5..8, jump sums
+  47/55/73/84; 耍头 25 分 with 6 分 bevel; 柱径 42–45 / 36 / 21–30 分° (tiers disjoint);
+  梁厚 = 2/3 广 (36→24, 45→30, 60→40, 30→20); 阑额 30×20, 檐额 36–45; 举折 1/3 > 27/100 >
+  21/80 > 103/400 > 1/4 (the three 四分举一 cases = 1/4 × 1.08 / 1.05 / 1.03), 折屋 =
+  举高 / 10 then halving per 缝 (worked example 2000 分 → 200 / 100 / 50 / 25 分).
+  23 theorems, zero sorry, and the axiom footprint is empty (no propext, no Classical).
+- `文本疑点清单.md` — the textual issues list (v31): 158 flagged problems across
   forty-one books (太乙金镜式经 1–21, 遁甲演义 22–31, 易冒 32–44, 太乙人道命法 45–59,
   奇门遁甲统宗 60–71, 撼龙经 72–87, 第一批八种 88–113, 第二批十种 114–122, 第三批九种 123–134,
-  第四批八种 135–157), each with position, received reading,
+  第四批八种 135–157, 营造法式 158), each with position, received reading,
   this-round handling and check
   direction; plus the multi-scribe hypothesis (editorial voice in juan 10, Song-era
   additions, cross-juan system conflicts, copyist slips, recurring corrupted characters),
@@ -621,6 +634,10 @@ License: MIT. To cite, see `CITATION.cff` (GitHub's "Cite this repository" butto
   (150), 运步 115.6 not a multiple of 17.6 (151), 十二长生化九星 seven segments (152), 命卦
   formula post-2000 (154), 男禁婚年 申 printed 午 (155), 阴差阳错 11 of 12 (156), 生肖灾难年 two
   slips (157); plus the nine Lean modules now in this repository (179 theorems, zero sorry).
+  v31 (2026-12-30): 营造法式 juan 4–5 line (Siku text free in 识典古籍 JZ004; ctext juan 4;
+  juan 5 from 维基文库) — one issue (158): juan 4 opens 「皆以材为主」 in the ctext text
+  against 「皆以材为祖」 quoted in 王海燕《营造法式译解》 and the common citation; plus the
+  YingZaoFaShi module now in this repository (23 theorems, zero sorry, empty axiom set).
 - `data/` — the base texts the modules were checked against:
   - `Zhouyi.txt` — the received Zhouyi, all ten wings: 彖 象 文言 系辞 说卦 序卦 杂卦
     (说卦/杂卦 collated against the Daizhi repository copy; the rest from the user's source).
