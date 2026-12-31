@@ -12,12 +12,15 @@
 2. 八局所属三合：火、水、金、木、水、火、木、金（丙乙火局、辛壬水局、
    庚丁金局、癸甲木局）。
 3. 生旺：阳局（纳丙庚壬甲）生支取三合长生、旺支取三合帝旺，水宜倒右；
-   阴局（纳辛癸乙丁）生旺互换，水宜倒左——即原文「应左宜放左，应右宜放右，
-   一倒置焉必犯破旺破生」。
+   阴局（纳辛癸乙丁）生旺互换，水宜倒左——即原文（p64）「应左宜放左，应右宜放右，
+   一倒置焉，必犯破禄破旺，动辄伤人」。
 4. 生旺支与旺位双山：火局寅生午旺（双山丙午）、水局申生／子生（双山壬子、坤申）、
    金局巳酉、木局亥卯（双山乾亥、甲卯、庚酉、巽巳）。
 5. 二十八条向局分配（含兼向）：壬、丙二山各二见，庚山三见，甲山一见，
    余二十山各一见，合 24 山 28 条。
+6. 八局禄位（原文「生某，禄某，旺在某某」之「禄」）：七局合十干禄
+   （丙巳、辛酉、庚申、癸子、壬亥、乙卯、甲寅），阳局禄即三合临官；
+   惟第八局纳丁书影作「辰」（十干禄丁应在「午」），影印误刻，照录不改。
 
 纯 core Lean 4.36，零 sorry，公理面在 {propext, Classical.choice, Quot.sound} 内。
 -/
@@ -128,6 +131,39 @@ theorem fs_group_counts :
 /-- 二十四山皆有归属（28 条覆盖 24 山，不遗一山）。 -/
 theorem fs_cover_24 :
     (List.range 24).all (fun i => fsEntries.any (fun e => e.1 == i)) = true := by decide
+
+/-- 十干禄位：甲寅、乙卯、丙巳、丁午、戊巳、己午、庚申、辛酉、壬亥、癸子。 -/
+def fsGanLu (g : String) : String :=
+  match g with
+  | "甲" => "寅" | "乙" => "卯" | "丙" => "巳" | "丁" => "午" | "戊" => "巳"
+  | "己" => "午" | "庚" => "申" | "辛" => "酉" | "壬" => "亥" | "癸" => "子"
+  | _ => "?"
+
+/-- 八局书影所记禄位（p63 局一至局五、p64 局六至局八逐条读出）。 -/
+def fsLu : List String := ["巳","酉","申","子","亥","卯","寅","辰"]
+
+/-- 三合四局十二长生之「临官」位（阳局长生顺行第四位）。 -/
+def fsLinGuan (ju : String) : String :=
+  match ju with
+  | "火" => "巳" | "水" => "亥" | "金" => "申" | "木" => "寅" | _ => "?"
+
+/-- 七局禄位合十干禄；第八局（纳丁）书影作「辰」，而十干禄丁应在「午」，影印误刻。 -/
+theorem fs_lu_ganlu :
+    ((List.range 8).filter (fun i => i != 7)).all
+      (fun i => fsLu.getD i "" == fsGanLu (fsNaGan.getD i "")) = true ∧
+    fsLu.getD 7 "" = "辰" ∧ fsGanLu "丁" = "午" ∧ "辰" ≠ "午" := by decide
+
+/-- 阳局（纳丙庚壬甲）之禄即本局临官位：火巳、金申、水亥、木寅。 -/
+theorem fs_lu_linguān_yang :
+    ((List.range 8).filter (fun i => fsYangGan (fsNaGan.getD i ""))).all
+      (fun i => fsLu.getD i "" == fsLinGuan (fsJuWuXing.getD i "")) = true ∧
+    (List.range 8).map (fun i => fsLu.getD i "") = ["巳","酉","申","子","亥","卯","寅","辰"] := by decide
+
+/-- 八局禄位八字互异，且禄支不与本局生支、旺支相混（禄在三合之外别一位）。 -/
+theorem fs_lu_distinct :
+    (fsLu.eraseDups).length = 8 ∧
+    (List.range 8).all (fun i =>
+      fsLu.getD i "" != fsSheng.getD i "" && fsLu.getD i "" != fsWang.getD i "") = true := by decide
 
 /-- 多见之山：壬二见（兼子午／兼亥巳）、丙二见（兼巳亥／兼子午）、
 庚三见（兼申寅两见、兼酉卯一见）、甲一见（兼卯酉）。 -/

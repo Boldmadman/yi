@@ -756,8 +756,9 @@ License: MIT. To cite, see `CITATION.cff` (GitHub's "Cite this repository" butto
   16 theorems, zero sorry, axiom footprint propext/Classical.choice/Quot.sound.
 - `JingMingFangShui.lean` — 增订阳宅井明 卷二放水三合四局: 八局纳干 (丙辛庚癸壬乙甲丁),
   八局五行/生支/旺支/旺位双山/倒向 (阳局倒右、阴局倒左, 阴局生旺互换),
-  28 条向局分配 (壬2 丙2 庚3 甲1, 余二十山各一), 24 山覆盖。
-  9 theorems, zero sorry, axiom footprint propext/Classical.choice/Quot.sound.
+  28 条向局分配 (壬2 丙2 庚3 甲1, 余二十山各一), 24 山覆盖; 八局禄位 (读图补, p63–64):
+  七局合十干禄、阳局禄即三合临官, 第八局纳丁书影作「辰」当「午」(影印误刻照录)。
+  12 theorems, zero sorry, axiom footprint propext/Classical.choice/Quot.sound.
 - `LvShiDuanFa.lean` — 吕氏阳宅风水断法 (吕文艺著、朱德彰整编): 24 山「山位」断 24 条与
   「水位」断 24 条, 流年财路 24 山宜山/宜水 (13 山 11 水), 三合局配属, 八双山三型
   (全山/全水/山水水), 六冲对合, 排行 (1·4·7 长房…), 男女年龄分界。
@@ -779,8 +780,10 @@ License: MIT. To cite, see `CITATION.cff` (GitHub's "Cite this repository" butto
 - `YinJiFangShui.lean` — 阴基阳宅风水资料 材料之十三/十五 二十四山放水两表: 内明堂放水
   24 山各一方 (名目 辅水 10 禄存 6 破军 4 文曲 2 巨门 2), 祖传杨公放水法 24 山 31 组
   (辛山条缺出方, 记书缺; 名目 巨门 8 廉贞 7 文曲 6 禄存 5 破军 5), 两表共用铁律
-  「只放天干水或四维水, 不可放地支」。
-  10 theorems, zero sorry, axiom footprint propext/Classical.choice/Quot.sound.
+  「只放天干水或四维水, 不可放地支」; 两推算表 (读图补, p84/p86) 各 64 格:
+  表一全合八宅游年九星, 材料十三 31/31 合表一, 材料十五 24/24 合表二,
+  两表同字仅 8 格、非同源 (两套并行), 表二每行以「弼」代「辅」缺一星 (疑 195)。
+  17 theorems, zero sorry, axiom footprint propext/Classical.choice/Quot.sound.
 - `HouTianBiYing.lean` — 李胡山《后天阳宅必应》宅主星五层相生链 (b6_06, 118 页): 游年八星五行
   (木二土二金二火一水一), 八星定卦 (生气震阳、延年乾阳、天医艮阳、祸害坤阴、绝命兑阴、五鬼离、
   六煞坎), 二楼以上自梯口星起五行相生逐层上生 (阳链 震离艮乾坎、阴链 巽离坤兑坎, 水火不分阴阳),
@@ -793,17 +796,28 @@ License: MIT. To cite, see `CITATION.cff` (GitHub's "Cite this repository" butto
   乙辰山阴干归禄震卦顺补成艮; 与第四批吴友本对勘坐实「115.6 台尺当为 105.6」(疑 151、198)。
   13 theorems, zero sorry, axiom footprint propext/Classical.choice/Quot.sound.
 - `HouTianNaYin.lean` — 后天阳宅必应 六十甲子纳音三用 (p79–p96、p109–p113): 六十甲子纳音五行各十二,
-  安床编五十三年年五行全合纳音 (缺七条, 疑 200), 四十八分金＝丙丁庚辛四干二十四干支各二分金,
+  安床编六十年年五行全合纳音 (读图补回七条, 60/60 无遗无重, 疑 200; 七条正吉方另立
+  `htnAnChuangJiFang7`), 四十八分金＝丙丁庚辛四干二十四干支各二分金,
   纳音土八金四火四水四木四 (重出即底本所印「土十六、金八木八水八火八」), 七十二不用分金三十六干支,
   二十四山变性五行六山一组无土, 天向人向地向各八山, 四维借禄 (巽丙、艮甲、坤庚、乾壬)。
-  10 theorems, zero sorry, axiom footprint propext/Classical.choice/Quot.sound.
+  11 theorems, zero sorry, axiom footprint propext/Classical.choice/Quot.sound.
 - `YiYuanYun.lean` — 易缘《真传阳宅风水玄机》运表 (b6_10, 35 页): 先天八卦阳爻数 (乾三兑二离二震一
   巽二坎一艮一坤零), 二元八运年数＝9×阳爻＋6×阴爻 (坤18 巽24 离24 兑24 艮21 坎21 震21 乾27,
   上下二元各 90 共 180 年), 三元九运九运各 20 年 (上中下三元各 60), 两表同域 1864–2043,
   九神数吉五凶三半一, 二十四山坐向分金表五十二 (正针五、兼向四十七, 酉山缺一兼);
   二元八运一运二运起讫与年数差一年 (疑 210)、挨星图无起例 (疑 211)。
   12 theorems, zero sorry, axiom footprint propext/Classical.choice/Quot.sound.
-- `文本疑点清单.md` — the textual issues list (v35): 213 flagged problems across
+- `YiYuanAiXing.lean` — 易缘《真传阳宅风水玄机》二十四山挨星图 (p15–p20, 读图补, 疑 211):
+  图以午南在上; 起例＝地母翻卦 (辅星卦) 九星: 自坐山本卦起, 依次变上、中、下、中、上、中、下七爻,
+  贪1 巨2 禄3 文4 廉5 武6 破7, 本卦辅弼 8; 二十四图 192 格全与翻卦复算同, 1–8 各一见无 9,
+  只八种图、每卦三山共用, 八变归本卦。
+  6 theorems, zero sorry, axiom footprint propext/Classical.choice/Quot.sound.
+- `YinJiLongYun.lean` — 阴基阳宅风水资料 材料之十七 二十四山龙运山运 (p90–p94, 读图补, 疑 196):
+  起例阳干起甲、阴干起乙, 干进二位、支守辰戌丑未四库, 五年一周; 起例 24 条 (丑山重出、
+  缺子癸据前文举例补齐); 1993/1994 年表 96 格读出, 按起例复算合 83/96、不合 13 格逐格列名,
+  年表自身两年不相接 (同山 93→94 或支变或干跳四位)。
+  5 theorems, zero sorry, axiom footprint propext/Classical.choice/Quot.sound.
+- `文本疑点清单.md` — the textual issues list (v36): 213 flagged problems across
   fifty-six books (太乙金镜式经 1–21, 遁甲演义 22–31, 易冒 32–44, 太乙人道命法 45–59,
   奇门遁甲统宗 60–71, 撼龙经 72–87, 第一批八种 88–113, 第二批十种 114–122, 第三批九种 123–134,
   第四批八种 135–157, 营造法式 158–174, 第五批 175–182, 第六批 183–213), each with position, received reading,
@@ -916,6 +930,12 @@ License: MIT. To cite, see `CITATION.cff` (GitHub's "Cite this repository" butto
   汇易题名与版心卷次 (209), 易缘二元八运一运二运差一年 (210), 易缘挨星图无起例 (211),
   易缘分金表五十二条缺一兼 (212), 六煞五鬼链阴阳未立明文 (213); plus five Lean modules now in this
   repository (50 theorems, zero sorry, axiom footprint propext/Classical.choice/Quot.sound).
+  v36 (2027-01-01): 第五、六批读图补证 (batch56 read-map, 170–400 dpi, no OCR) — six items
+  re-read: 疑 200 安床编七条补回 (60/60 纳音), 疑 211 易缘挨星图起例破解 (地母翻卦九星, 24 图
+  192 格全核, new module YiYuanAiXing), 疑 193 书原文如此, 疑 195 两放水推算表读出且非同源
+  (YinJiFangShui +7 theorems), 疑 196 龙运山运起例读出、96 格合 83 (new module YinJiLongYun),
+  疑 207 结案 (原书无表); JingMingFangShui +3 禄位 theorems, HouTianNaYin +1 (七条吉方);
+  22 new theorems, zero sorry. 余项 (186/188/181/190/199/213/212/177/175) 未及处理.
 - `data/` — the base texts the modules were checked against:
   - `Zhouyi.txt` — the received Zhouyi, all ten wings: 彖 象 文言 系辞 说卦 序卦 杂卦
     (说卦/杂卦 collated against the Daizhi repository copy; the rest from the user's source).
