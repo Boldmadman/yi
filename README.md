@@ -781,10 +781,32 @@ License: MIT. To cite, see `CITATION.cff` (GitHub's "Cite this repository" butto
   (辛山条缺出方, 记书缺; 名目 巨门 8 廉贞 7 文曲 6 禄存 5 破军 5), 两表共用铁律
   「只放天干水或四维水, 不可放地支」。
   10 theorems, zero sorry, axiom footprint propext/Classical.choice/Quot.sound.
-- `文本疑点清单.md` — the textual issues list (v34): 197 flagged problems across
-  fifty-one books (太乙金镜式经 1–21, 遁甲演义 22–31, 易冒 32–44, 太乙人道命法 45–59,
+- `HouTianBiYing.lean` — 李胡山《后天阳宅必应》宅主星五层相生链 (b6_06, 118 页): 游年八星五行
+  (木二土二金二火一水一), 八星定卦 (生气震阳、延年乾阳、天医艮阳、祸害坤阴、绝命兑阴、五鬼离、
+  六煞坎), 二楼以上自梯口星起五行相生逐层上生 (阳链 震离艮乾坎、阴链 巽离坤兑坎, 水火不分阴阳),
+  五层一循环 (六楼回梯口星本卦、七楼同二楼), 四正四维八例与多户八例与变宫三例共十九例逐格复算全合,
+  六煞五例链阴阳随门卦、五鬼三例尽阳 (疑 213)。
+  15 theorems, zero sorry, axiom footprint propext/Classical.choice/Quot.sound.
+- `HouTianYunBu.lean` — 后天阳宅必应 楼房运补 (p69–p71): 一宫八步、一步二尺二寸、一宫十七尺六寸,
+  满三宫二十四步为满, 补宫数＝⌈(步−24)/8⌉, 六档门槛 24/32/40/48/56/64 步＝52.8/70.4/88/105.6/123.2/140.8 尺,
+  东四顺补 (卦退一位: 离→巽、震→艮) 西四逆补, 一卦动全盘皆动 (向恒为坐之对宫), 巽乾游年祸害寄坤,
+  乙辰山阴干归禄震卦顺补成艮; 与第四批吴友本对勘坐实「115.6 台尺当为 105.6」(疑 151、198)。
+  13 theorems, zero sorry, axiom footprint propext/Classical.choice/Quot.sound.
+- `HouTianNaYin.lean` — 后天阳宅必应 六十甲子纳音三用 (p79–p96、p109–p113): 六十甲子纳音五行各十二,
+  安床编五十三年年五行全合纳音 (缺七条, 疑 200), 四十八分金＝丙丁庚辛四干二十四干支各二分金,
+  纳音土八金四火四水四木四 (重出即底本所印「土十六、金八木八水八火八」), 七十二不用分金三十六干支,
+  二十四山变性五行六山一组无土, 天向人向地向各八山, 四维借禄 (巽丙、艮甲、坤庚、乾壬)。
+  10 theorems, zero sorry, axiom footprint propext/Classical.choice/Quot.sound.
+- `YiYuanYun.lean` — 易缘《真传阳宅风水玄机》运表 (b6_10, 35 页): 先天八卦阳爻数 (乾三兑二离二震一
+  巽二坎一艮一坤零), 二元八运年数＝9×阳爻＋6×阴爻 (坤18 巽24 离24 兑24 艮21 坎21 震21 乾27,
+  上下二元各 90 共 180 年), 三元九运九运各 20 年 (上中下三元各 60), 两表同域 1864–2043,
+  九神数吉五凶三半一, 二十四山坐向分金表五十二 (正针五、兼向四十七, 酉山缺一兼);
+  二元八运一运二运起讫与年数差一年 (疑 210)、挨星图无起例 (疑 211)。
+  12 theorems, zero sorry, axiom footprint propext/Classical.choice/Quot.sound.
+- `文本疑点清单.md` — the textual issues list (v35): 213 flagged problems across
+  fifty-six books (太乙金镜式经 1–21, 遁甲演义 22–31, 易冒 32–44, 太乙人道命法 45–59,
   奇门遁甲统宗 60–71, 撼龙经 72–87, 第一批八种 88–113, 第二批十种 114–122, 第三批九种 123–134,
-  第四批八种 135–157, 营造法式 158–174, 第五批 175–182, 第六批 183–197), each with position, received reading,
+  第四批八种 135–157, 营造法式 158–174, 第五批 175–182, 第六批 183–213), each with position, received reading,
   this-round handling and check
   direction; plus the multi-scribe hypothesis (editorial voice in juan 10, Song-era
   additions, cross-juan system conflicts, copyist slips, recurring corrupted characters),
@@ -884,6 +906,16 @@ License: MIT. To cite, see `CITATION.cff` (GitHub's "Cite this repository" butto
   与表不符未入模 (196), 阴基资料门楼玉辇经排法顺逆未明未入模 (197); plus seven Lean
   modules now in this repository (86 theorems, zero sorry, axiom footprint
   propext/Classical.choice/Quot.sound).
+  v35 (2026-12-31): 第六批 b6_06–b6_10 line (the last five of the ten) — 李胡山《后天阳宅必应》
+  (118 页双页合拍), 民国四年《麻衣相法》全集 (34 页石印), 餐霞道人《阴宅集要》(82 页, 乾隆己巳 1749 序),
+  《阳宅汇易》(古本黑版, 上海会文堂民国三年, 版心《阳宅大全》卷五至卷十, 126 页), 易缘《真传阳宅风水玄机》
+  (35 页, 皇极玄机风水系列); 16 issues (198–213): 与吴友本同门异书运步/变宫对勘 (198, 坐实疑 151:
+  115.6 当为 105.6), 八宅放水两本记法 (199), 安床编七条缺 (200), 四十八分金「戊己土分用」 (201),
+  十二长生代换九星取病位 (202), 八宅论长生 (203), 麻衣无起例 (204), 麻衣十二宫异同 (205),
+  阴宅集要形法无起例 (206), 阴宅集要水法未列全表 (207), 汇易与八宅游年同构无起例 (208),
+  汇易题名与版心卷次 (209), 易缘二元八运一运二运差一年 (210), 易缘挨星图无起例 (211),
+  易缘分金表五十二条缺一兼 (212), 六煞五鬼链阴阳未立明文 (213); plus five Lean modules now in this
+  repository (50 theorems, zero sorry, axiom footprint propext/Classical.choice/Quot.sound).
 - `data/` — the base texts the modules were checked against:
   - `Zhouyi.txt` — the received Zhouyi, all ten wings: 彖 象 文言 系辞 说卦 序卦 杂卦
     (说卦/杂卦 collated against the Daizhi repository copy; the rest from the user's source).
