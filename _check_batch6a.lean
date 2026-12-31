@@ -1,0 +1,94 @@
+import JingMingYuanYun
+import JingMingFangShui
+import LvShiDuanFa
+import XuanKongLiuFa
+import XuanKongJiuQi
+import YinJiChangSheng
+import YinJiFangShui
+
+#print axioms JingMingYuanYun.jm_shan_wuxing
+#print axioms JingMingYuanYun.jm_shan_wuxing_counts
+#print axioms JingMingYuanYun.jm_ceng_cycle
+#print axioms JingMingYuanYun.jm_ceng_period
+#print axioms JingMingYuanYun.jm_duan_shui
+#print axioms JingMingYuanYun.jm_duan_huo
+#print axioms JingMingYuanYun.jm_duan_mu
+#print axioms JingMingYuanYun.jm_duan_jin
+#print axioms JingMingYuanYun.jm_duan_tu
+#print axioms JingMingYuanYun.jm_bihie_five
+#print axioms JingMingYuanYun.jm_yun_shan_gua
+#print axioms JingMingYuanYun.jm_yun_shui_gua
+#print axioms JingMingYuanYun.jm_yun_guan_shan
+#print axioms JingMingYuanYun.jm_yun_guan_shui
+#print axioms JingMingYuanYun.jm_bagong_sanshan
+#print axioms JingMingYuanYun.jm_xiaoyun
+#print axioms JingMingFangShui.fs_gan_ju
+#print axioms JingMingFangShui.fs_yang_right
+#print axioms JingMingFangShui.fs_sheng_wang
+#print axioms JingMingFangShui.fs_wang_shuang
+#print axioms JingMingFangShui.fs_sheng_wang_cover
+#print axioms JingMingFangShui.fs_group_counts
+#print axioms JingMingFangShui.fs_cover_24
+#print axioms JingMingFangShui.fs_duo_jian
+#print axioms JingMingFangShui.fs_ju_lists
+#print axioms LvShiDuanFa.lv_duan_len
+#print axioms LvShiDuanFa.lv_duan_ends
+#print axioms LvShiDuanFa.lv_cailu_counts
+#print axioms LvShiDuanFa.lv_cailu_sanhe
+#print axioms LvShiDuanFa.lv_cailu_shuangshan
+#print axioms LvShiDuanFa.lv_chong
+#print axioms LvShiDuanFa.lv_fang
+#print axioms LvShiDuanFa.lv_age
+#print axioms XuanKongLiuFa.lf_yao_gua
+#print axioms XuanKongLiuFa.lf_names_ok
+#print axioms XuanKongLiuFa.lf_names_qian_row
+#print axioms XuanKongLiuFa.lf_gong_qian_names
+#print axioms XuanKongLiuFa.lf_gong_qian_yun
+#print axioms XuanKongLiuFa.lf_yun_qian_row
+#print axioms XuanKongLiuFa.lf_yun_dui_row
+#print axioms XuanKongLiuFa.lf_yun_li_row
+#print axioms XuanKongLiuFa.lf_chun_yun1
+#print axioms XuanKongLiuFa.lf_yun_sym
+#print axioms XuanKongLiuFa.lf_gong_yun_each
+#print axioms XuanKongLiuFa.lf_yun_dist
+#print axioms XuanKongLiuFa.lf_wuxing_num
+#print axioms XuanKongLiuFa.lf_wuxing_row
+#print axioms XuanKongLiuFa.lf_wuxing_dist
+#print axioms XuanKongLiuFa.lf_jiuxing
+#print axioms XuanKongLiuFa.lf_gong_structure
+#print axioms XuanKongLiuFa.lf_64_bijection
+#print axioms XuanKongLiuFa.lf_shiyin
+#print axioms XuanKongLiuFa.lf_qian_youhun_guihun
+#print axioms XuanKongJiuQi.jq_fei
+#print axioms XuanKongJiuQi.jq_wuxing
+#print axioms XuanKongJiuQi.jq_qian_zhai
+#print axioms XuanKongJiuQi.jq_kun_zhai
+#print axioms XuanKongJiuQi.jq_dui_zhai
+#print axioms XuanKongJiuQi.jq_guan_sha
+#print axioms XuanKongJiuQi.jq_qi_dist
+#print axioms XuanKongJiuQi.jq_ming_gua
+#print axioms XuanKongJiuQi.jq_ming_gua_star
+#print axioms YinJiChangSheng.cs_entry_count
+#print axioms YinJiChangSheng.cs_ju_sanhe
+#print axioms YinJiChangSheng.cs_changsheng_cycle
+#print axioms YinJiChangSheng.cs_xiang_cover
+#print axioms YinJiChangSheng.cs_zhengku
+#print axioms YinJiChangSheng.cs_jieku
+#print axioms YinJiChangSheng.cs_lucun
+#print axioms YinJiChangSheng.cs_shuai
+#print axioms YinJiChangSheng.cs_muyu
+#print axioms YinJiChangSheng.cs_mu_yangjue
+#print axioms YinJiChangSheng.cs_mu_jue
+#print axioms YinJiChangSheng.cs_sanhe_gan
+#print axioms YinJiChangSheng.cs_no_self
+#print axioms YinJiChangSheng.cs_ju_xiang_count
+#print axioms YinJiFangShui.yj15_len
+#print axioms YinJiFangShui.yj15_no_zhi
+#print axioms YinJiFangShui.yj15_dist
+#print axioms YinJiFangShui.yj15_ming_count
+#print axioms YinJiFangShui.yj13_len
+#print axioms YinJiFangShui.yj13_pairs
+#print axioms YinJiFangShui.yj13_no_zhi
+#print axioms YinJiFangShui.yj13_ming_count
+#print axioms YinJiFangShui.yj13_groups
+#print axioms YinJiFangShui.yj_common_rule
