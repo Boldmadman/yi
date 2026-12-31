@@ -714,10 +714,44 @@ License: MIT. To cite, see `CITATION.cff` (GitHub's "Cite this repository" butto
   衬方 300/270/240/210; 方桁 11/8/6/4/2 (遮版 9/7/6/4/2), 槽内 9/7/5/3 (8/6/4/2),
   平坐 5/4/3/2 (4/3/2/1), 转角 +4/10.
   28 theorems, zero sorry, empty axiom set.
-- `文本疑点清单.md` — the textual issues list (v32): 174 flagged problems across
-  forty-two books (太乙金镜式经 1–21, 遁甲演义 22–31, 易冒 32–44, 太乙人道命法 45–59,
+- `MeiHuaQiGua.lean` — 梅花易数真诀 (李科儒): 年月日时起卦上/下卦 mod 8、动爻 mod 6,
+  六十四卦名表、互卦 2·3·4 / 3·4·5 爻、变卦翻动爻、体用随动爻、五行生克 64 对计数
+  (比和 14 / 用生体 12 / 体生用 12 / 体克用 13 / 用克体 13)、卦气五分 8×5、字占 ⌊n/2⌋/⌈n/2⌉、书例四验。
+  16 theorems, zero sorry, axiom footprint propext/Classical.choice/Quot.sound.
+- `XuanKongDaJie.lean` — 玄空七星打劫 (朱祖夏 第三–四章): 二十四山环、一卦三山三元龙,
+  运/山/向星顺逆飞, 216 下卦局四分 (双星到向 60 / 到坐 60 / 上山下水 48 / 旺山旺向 48),
+  父母三般卦 147·258·369, 七星打劫 64 局 (离 24 / 坎 24 / 三般巧卦 16), 打劫三宫 (n,n)(a,b)(b,a),
+  反伏吟 48 局 (九运各六, 五运无); 底本六十四局表五处之差记入模块注释。
+  10 theorems, zero sorry, axiom footprint propext/Classical.choice/Quot.sound.
+- `XuanKongFeiXing.lean` — 玄空年月日时刻飞星 (朱祖夏 第十章): 三元九运 1864 起 20 年一运,
+  年星逆行, 月星三组 (子午卯酉/辰戌丑未/寅申巳亥) 逆减, 日星六段顺逆 + 六段甲子入中星,
+  时星日支三组冬至顺夏至逆, 刻星一时辰八刻顺数。12 theorems, zero sorry,
+  axiom footprint propext/Classical.choice/Quot.sound.
+- `XiuFangJiXiong.lean` — 修方吉凶诀 (韦旭华、陈泰达): 五虎遁月干、戊己都天煞五局与奇偶位、
+  月建五行、四时土、制煞六法与化煞三法、木煞泊宫、驿马与炙退 (马前一位)、天官符 (甲子亥)、
+  羊刃/飞刃、天地金神、六十甲子修方图 (月序固定、宫干支＝五虎遁)、十二太岁神煞环、太阳＝太岁+1、
+  安床三合、重加真太岁 (辛卯/乙酉)。25 theorems, zero sorry,
+  axiom footprint propext/Classical.choice/Quot.sound.
+- `HeLuoFenJin.lean` — 河洛二十四山分金 (张成达): 52 条坐向表, 可兼十对 / 不可兼十四对,
+  镜像律与邻山, 正针/兼线/空亡线; 表内两处讹字 (丙山壬向当兼午子, 未山丑向当兼坤艮)
+  及酉山缺一兼线入模块作订正与见证。18 theorems, zero sorry,
+  axiom footprint propext/Classical.choice/Quot.sound.
+- `HeLuoShenShu.lean` — 河洛神数 (张成达): 河洛神数 2·8·1·4·3·9·7·6 顺走九宫掌,
+  消砂起例 (坐山数+1)、纳水翻卦掌 (8·6·7·5·1·2·3·4)、龙法逆行 (坐山数−1),
+  神数五行与宫五行、山宫对应、克格, 五子/五寅/五辰/五午/五甲/五戌 寻月日时表。
+  16 theorems, zero sorry, axiom footprint propext/Classical.choice/Quot.sound.
+- `FuYuanMingGua.lean` — 福元命卦 (古今图书集成·堪舆部 卷 675): 三元甲子 180 年,
+  男上元甲子起一宫逆行、中元起巽、下元起兑; 女上元起五宫顺行、中元起坤、下元起艮;
+  男五寄坤、女五寄艮; 三元各 60 年男女命卦全表与九宫遍历。11 theorems, zero sorry,
+  axiom footprint propext/Classical.choice/Quot.sound.
+- `NiHaiXiaYangZhai.lean` — 倪海厦阳宅布局 (26 页讲义): 八宫配六亲, 购房四件套
+  (东子·东南女·西北夫妻·西南保姆), 厨房吉二凶三, 立极七法六形, 分金煞 24 山线,
+  床位压东墙翻转男女, 办公室取宫 (巽/乾/坤/震)。5 theorems, zero sorry,
+  axiom footprint propext/Classical.choice/Quot.sound.
+- `文本疑点清单.md` — the textual issues list (v33): 182 flagged problems across
+  forty-six books (太乙金镜式经 1–21, 遁甲演义 22–31, 易冒 32–44, 太乙人道命法 45–59,
   奇门遁甲统宗 60–71, 撼龙经 72–87, 第一批八种 88–113, 第二批十种 114–122, 第三批九种 123–134,
-  第四批八种 135–157, 营造法式 158–174), each with position, received reading,
+  第四批八种 135–157, 营造法式 158–174, 第五批 175–182), each with position, received reading,
   this-round handling and check
   direction; plus the multi-scribe hypothesis (editorial voice in juan 10, Song-era
   additions, cross-juan system conflicts, copyist slips, recurring corrupted characters),
@@ -796,6 +830,14 @@ License: MIT. To cite, see `CITATION.cff` (GitHub's "Cite this repository" butto
   井 底版 每斤广八寸 (170), 筑城 每一百五 (171), 洼叶华 七品 six names (172), 兽头 七层 two
   heights (173), 瓦 per-cubic-chi vs per-cubic-cun off by 3.75 两 (174); plus nine Lean
   modules now in this repository (202 theorems, zero sorry, empty axiom set).
+  v33 (2026-12-31): 第五批 b5_01–b5_10 line — 梅花易数真诀, 朱祖夏 阳宅实用风水讲义,
+  韦旭华/陈泰达 阳宅修方吉凶诀, 张成达 河洛阴阳宅堪舆班教材, 古今图书集成 福元第二,
+  陈雪涛 阳宅心要, 阳宅望门断 (两扫描同版), 邵伟华 中国风水全书 (残本), 倪海厦 阳宅布局;
+  8 issues (175–182): 阳宅心要扉页书名「必要」(175), 望门断两扫描同版 (176), 卷末题署「故婆」
+  (177), 望门断四局无土局且金局误作雪局 (178), 三元九运「60年一大轮回」(179), 中国风水全书
+  260 页残本止于第15章 (180), 聚水二十四宫名缺四宫而甲乙重出 (181), 倪海厦「丁山葵向」与
+  八煞黄泉环文 (182); plus eight Lean modules now in this repository (113 theorems, zero sorry,
+  axiom footprint propext/Classical.choice/Quot.sound).
 - `data/` — the base texts the modules were checked against:
   - `Zhouyi.txt` — the received Zhouyi, all ten wings: 彖 象 文言 系辞 说卦 序卦 杂卦
     (说卦/杂卦 collated against the Daizhi repository copy; the rest from the user's source).
