@@ -748,10 +748,43 @@ License: MIT. To cite, see `CITATION.cff` (GitHub's "Cite this repository" butto
   (东子·东南女·西北夫妻·西南保姆), 厨房吉二凶三, 立极七法六形, 分金煞 24 山线,
   床位压东墙翻转男女, 办公室取宫 (巽/乾/坤/震)。5 theorems, zero sorry,
   axiom footprint propext/Classical.choice/Quot.sound.
-- `文本疑点清单.md` — the textual issues list (v33): 182 flagged problems across
-  forty-six books (太乙金镜式经 1–21, 遁甲演义 22–31, 易冒 32–44, 太乙人道命法 45–59,
+- `JingMingYuanYun.lean` — 增订阳宅井明 (同治丙寅刻本) 卷三: 河图层数 5×5 断
+  (层生宅/比和兴旺, 所克美中不足, 宅生层有丁无财, 宅克层有财无丁, 层克宅大凶),
+  层五行 1水2火3木4金5土 十层循环, 山五行正五行 (水4 火4 木5 金5 土6),
+  比和两反例 (水山一层游荡, 火山二层性烈孤寡), 三元九运 (运 n 山卦 = n, 五运寄坤,
+  水卦 = 10 − 山卦, 每运 20 年), 小运五子 60 年一周。
+  16 theorems, zero sorry, axiom footprint propext/Classical.choice/Quot.sound.
+- `JingMingFangShui.lean` — 增订阳宅井明 卷二放水三合四局: 八局纳干 (丙辛庚癸壬乙甲丁),
+  八局五行/生支/旺支/旺位双山/倒向 (阳局倒右、阴局倒左, 阴局生旺互换),
+  28 条向局分配 (壬2 丙2 庚3 甲1, 余二十山各一), 24 山覆盖。
+  9 theorems, zero sorry, axiom footprint propext/Classical.choice/Quot.sound.
+- `LvShiDuanFa.lean` — 吕氏阳宅风水断法 (吕文艺著、朱德彰整编): 24 山「山位」断 24 条与
+  「水位」断 24 条, 流年财路 24 山宜山/宜水 (13 山 11 水), 三合局配属, 八双山三型
+  (全山/全水/山水水), 六冲对合, 排行 (1·4·7 长房…), 男女年龄分界。
+  8 theorems, zero sorry, axiom footprint propext/Classical.choice/Quot.sound.
+- `XuanKongLiuFa.lean` — 八运玄空阳宅秘诀 (李哲明) 六十四卦飞爻: 先天八卦数,
+  卦运 = [1,6,7,2,8,3,4,9][(u−1) xor (d−1)], 八纯一运、每宫八运各一,
+  玄空五行 = 10 − 卦运 四行各 16 卦, 九星配运, 八宫卦序 (本卦→初→…→游魂→归魂),
+  世应爻 [6,1,2,3,4,5,4,3], 64 卦双射。
+  20 theorems, zero sorry, axiom footprint propext/Classical.choice/Quot.sound.
+- `XuanKongJiuQi.lean` — 八运玄空阳宅秘诀 九星飞泊六气: 顺飞九宫序, 星五行,
+  六气 (生气/旺气/泄气/死气/煞气/关煞), 每宅一关煞, 八方六气合计 8,
+  人命卦九年一周 (民国元年兑、二年乾、三年五黄无卦…), 命卦九星序列。
+  9 theorems, zero sorry, axiom footprint propext/Classical.choice/Quot.sound.
+- `YinJiChangSheng.lean` — 阴基阳宅风水资料 材料之八 杨公救贫长生水法: 十二双山,
+  四局三合 (水申子辰/金巳酉丑/火寅午戌/木亥卯未), 长生十二位遍历十二双山,
+  四生向/四旺向/四墓向十二向出方表 32 条: 正库＝本局墓, 借库＝正库顺行三位,
+  禄存水/沐浴＝本局沐浴, 自旺衰方＝本局衰, 正养向绝方＝养局绝位, 墓向绝方＝本局绝位。
+  14 theorems, zero sorry, axiom footprint propext/Classical.choice/Quot.sound.
+- `YinJiFangShui.lean` — 阴基阳宅风水资料 材料之十三/十五 二十四山放水两表: 内明堂放水
+  24 山各一方 (名目 辅水 10 禄存 6 破军 4 文曲 2 巨门 2), 祖传杨公放水法 24 山 31 组
+  (辛山条缺出方, 记书缺; 名目 巨门 8 廉贞 7 文曲 6 禄存 5 破军 5), 两表共用铁律
+  「只放天干水或四维水, 不可放地支」。
+  10 theorems, zero sorry, axiom footprint propext/Classical.choice/Quot.sound.
+- `文本疑点清单.md` — the textual issues list (v34): 197 flagged problems across
+  fifty-one books (太乙金镜式经 1–21, 遁甲演义 22–31, 易冒 32–44, 太乙人道命法 45–59,
   奇门遁甲统宗 60–71, 撼龙经 72–87, 第一批八种 88–113, 第二批十种 114–122, 第三批九种 123–134,
-  第四批八种 135–157, 营造法式 158–174, 第五批 175–182), each with position, received reading,
+  第四批八种 135–157, 营造法式 158–174, 第五批 175–182, 第六批 183–197), each with position, received reading,
   this-round handling and check
   direction; plus the multi-scribe hypothesis (editorial voice in juan 10, Song-era
   additions, cross-juan system conflicts, copyist slips, recurring corrupted characters),
@@ -838,6 +871,19 @@ License: MIT. To cite, see `CITATION.cff` (GitHub's "Cite this repository" butto
   260 页残本止于第15章 (180), 聚水二十四宫名缺四宫而甲乙重出 (181), 倪海厦「丁山葵向」与
   八煞黄泉环文 (182); plus eight Lean modules now in this repository (113 theorems, zero sorry,
   axiom footprint propext/Classical.choice/Quot.sound).
+  v34 (2026-12-31): 第六批 b6_01–b6_05 line (first five of the ten) — 增订阳宅井明
+  (同治丙寅 1866 刻本), 吕文艺/朱德彰 吕氏阳宅风水断法, 李哲明 八运玄空阳宅秘诀 (402 页),
+  阴基、阳宅风水资料 (167 页; b6_04 与 b6_05 同扫描重封装, 167/167 内嵌图像 MD5 相同,
+  分号入账, 主 b6_04 / 副 b6_05); 15 issues (183–197): 两本同扫描重封装 (183), 二十四山
+  纳八宫「戌乾亥处东北方」当作西北方、「戌巳土」当作戊己土 (184), 井明河图层数比和两反例
+  (185), 井明放水 G2 生旺 OCR 不清与阴局生旺互换系推定 (186), 井明 28 条兼向分配不齐
+  (187), 井明九运水卦 OCR 作「六白」当作「一白」(188), 井明作者署名「井林」待核 (189),
+  吕氏 24 山断语 OCR 讹字 (190), 玄空秘诀目录「火天大有 3 火」当作「3 木」(191),
+  玄空秘诀 p70「兑宅」实为坤宅 (192), 阴基资料材料十三辛山条缺出方 (193), 阴基资料
+  「不出丙午」当作「水出丙午」(194), 阴基资料两表名目互异 (195), 阴基资料龙运/山运起例
+  与表不符未入模 (196), 阴基资料门楼玉辇经排法顺逆未明未入模 (197); plus seven Lean
+  modules now in this repository (86 theorems, zero sorry, axiom footprint
+  propext/Classical.choice/Quot.sound).
 - `data/` — the base texts the modules were checked against:
   - `Zhouyi.txt` — the received Zhouyi, all ten wings: 彖 象 文言 系辞 说卦 序卦 杂卦
     (说卦/杂卦 collated against the Daizhi repository copy; the rest from the user's source).
