@@ -817,7 +817,7 @@ License: MIT. To cite, see `CITATION.cff` (GitHub's "Cite this repository" butto
   缺子癸据前文举例补齐); 1993/1994 年表 96 格读出, 按起例复算合 83/96、不合 13 格逐格列名,
   年表自身两年不相接 (同山 93→94 或支变或干跳四位)。
   5 theorems, zero sorry, axiom footprint propext/Classical.choice/Quot.sound.
-- `文本疑点清单.md` — the textual issues list (v37): 213 flagged problems across
+- `文本疑点清单.md` — the textual issues list (v38): 213 flagged problems across
   fifty-six books (太乙金镜式经 1–21, 遁甲演义 22–31, 易冒 32–44, 太乙人道命法 45–59,
   奇门遁甲统宗 60–71, 撼龙经 72–87, 第一批八种 88–113, 第二批十种 114–122, 第三批九种 123–134,
   第四批八种 135–157, 营造法式 158–174, 第五批 175–182, 第六批 183–213), each with position, received reading,
@@ -942,6 +942,14 @@ License: MIT. To cite, see `CITATION.cff` (GitHub's "Cite this repository" butto
   疑 175 结案: 正名《阳宅心要》 陈雪涛著 台湾武陵出版社 2002 (349 页). 疑 177 部分: 通行题
   《秘传阳宅望门断》 叶九升撰 民国八年上海大成书局石印本 15 页. 同作者另书《阴宅井明》二卷
   (乾隆四十二年刻本) 新见线索. 典津其余六书 0 条. No new theorems.
+  v38 (2027-01-01): external same-text / same-source collation — 疑 177 结案: 卷末题署当作
+  「故婺葉九升先生著」, 「故婆」为「婺」之 OCR 讹; 同文全文 (微信转录 2026-03-16, 民国八年上海大书局
+  印行本) 卷末作「故婺叶九升先生著 全书终」, 识典《地理大成》SDZJ0178 卷首题「古婺葉九升先生手輯」
+  互证 (叶泰字九升, 安徽婺源人). 疑 181 对勘补证: 《中国风水全书》第 9 章聚水方向与民间三合派
+  《用水法·聚水之吉凶》同源, 据同源本补全书所脱丑辰巽申四宫 (丑同源本亦无名; 辰卧龙水、巽旺气水
+  又名青龙伏水、申白虎水), 订三处串行 (甲宫白虎水→申宫白虎水, 震地三阴水→辰地卧龙水,
+  乙宫旺气水→巽宫旺气水); 原书 p114 影印未读, 不结案. 未及处理: 疑 186/188/190/199/212/213
+  (皆待读图). No new theorems.
 - `data/` — the base texts the modules were checked against:
   - `Zhouyi.txt` — the received Zhouyi, all ten wings: 彖 象 文言 系辞 说卦 序卦 杂卦
     (说卦/杂卦 collated against the Daizhi repository copy; the rest from the user's source).
