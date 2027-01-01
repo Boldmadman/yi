@@ -822,7 +822,18 @@ License: MIT. To cite, see `CITATION.cff` (GitHub's "Cite this repository" butto
   (书二例全合), 变宅八层 (阳先/阴先两表), 四例核对 (七层图 3/7、八层图 8/8、例一 6/8、例二 4/8,
   四例五行次第皆合相生), 二图吉层位次, 化宅九层加右弼逢九还原, 分房兴败歌子息数
   (贪5 巨3 武4 廉2 文1 破2 禄3 辅0半子, 合计 20) 与 b7_02 p107 子息数相合。
-  23 theorems, zero sorry, axiom footprint propext/Classical.choice/Quot.sound.
+  读图补证 (书 69–74 变宅/化宅图十一式, 书末批「右十二式」实只十一幅, 疑 229): 十一式层序、宜高大层位、
+  层序方向、是否逆相生照录; 宜位皆在吉位内 (11/11)、相等 10/11 (例外 69 左, 疑 230); 方向自上而下 4、
+  自下而上 7; 十幅层序合相生链、唯 73 左逆排; 化宅五幅末层三作右弼、二复归头层 (逢九还原);
+  与定则逐层核对全合 6 幅、合 74/87 层 (变宅 34/42、化宅 40/45).
+  32 theorems, zero sorry, axiom footprint propext/Classical.choice/Quot.sound.
+- `XuanKongGongQi.lean` — 玄空下卦·山向飞星九运盘 (b7_02《玄空阳宅实例》书 99–125「廿四山九运宫气图」
+  读图补证, 疑 220 结案): 下卦排盘法 (运星入中顺飞 中→乾→兑→艮→离→坎→坤→震→巽; 山星＝坐山宫之运盘星入中,
+  向星＝向宫对宫同元龙之运盘星入中; 顺逆取该星本宫中同元龙之山之阴阳, 运盘星为 5 则用本山自身阴阳);
+  书 99 子山午向九运×九宫×山向 162 数与复算全合; 书 100 癸山丁向与子山午向全同 (天元人元同宫八对山九运盘皆同),
+  二十四山每运只 16 种盘; 书 101 丑山未向整页错位一宫 (所印每格＝复算盘顺时针下一宫, 运星同步错位, 中宫不动;
+  二十四山无一相符, 疑 232).
+  12 theorems, zero sorry, axiom footprint propext/Classical.choice/Quot.sound.
 - `YangGongFengShui.lean` — 杨公风水 (赣州杨公风水中心 陈荣昌, b7_03): 洪范五行二十四山
   (水8 土5 火4 金4 木3, 与通行洪范五行歌全同), 双山五行十二对, 四墓九星四局
   (起未丑辰戌, 分段 贪4 文4 武3 弼1 巨1 辅1 廉4 破2 禄4, 起处为三合长生双山之前一山),
@@ -836,10 +847,10 @@ License: MIT. To cite, see `CITATION.cff` (GitHub's "Cite this repository" butto
   顺合形局九组尽为五行相生, 逆合形局十一组尽为五行相克; 五行形相归主星
   (木2 金6 土6 火8 水9 条, 十四主星各归一行无一重出)。
   5 theorems, zero sorry, axiom footprint propext/Classical.choice/Quot.sound.
-- `文本疑点清单.md` — the textual issues list (v39): 228 flagged problems across
+- `文本疑点清单.md` — the textual issues list (v40): 232 flagged problems across
   sixty-one books (太乙金镜式经 1–21, 遁甲演义 22–31, 易冒 32–44, 太乙人道命法 45–59,
   奇门遁甲统宗 60–71, 撼龙经 72–87, 第一批八种 88–113, 第二批十种 114–122, 第三批九种 123–134,
-  第四批八种 135–157, 营造法式 158–174, 第五批 175–182, 第六批 183–213, 第七批 214–228), each with position, received reading,
+  第四批八种 135–157, 营造法式 158–174, 第五批 175–182, 第六批 183–213, 第七批 214–232), each with position, received reading,
   this-round handling and check
   direction; plus the multi-scribe hypothesis (editorial voice in juan 10, Song-era
   additions, cross-juan system conflicts, copyist slips, recurring corrupted characters),
@@ -984,6 +995,13 @@ License: MIT. To cite, see `CITATION.cff` (GitHub's "Cite this repository" butto
   五运寄宫口径两说、廿四山九运宫气图 OCR 不可读; 文昌位丙丁不合食神禄、三合九星诀缺第四句、
   五鬼运财与九星水法非同法、放水诀与三合九星同组而异起、流年文昌诀与年干文昌歌不合;
   书名「杖眼」讹作「长眼」; 逆合标目重复、两套流年法并列.
+  v40 (2027-01-01): 第七批读图补证 (batch7, 300–450dpi) — 疑 220 廿四山九运宫气图读出: 每山一页, 圆心嵌当运盘,
+  下方八小格为余八运; 书 99 子山午向 162 数全合玄空下卦复算 (new pure-core module XuanKongGongQi, 12 theorems),
+  书 100 癸山丁向与子山午向全同 (24 山只 16 盘), 书 101 丑山未向整页错位一宫 (疑 232);
+  b7_01 书 69–74 变宅/化宅图十一式逐幅读出 (YangZhaiAiZhong 23→32 theorems): 宜位皆在吉位内、相等 10/11,
+  方向自上而下 4 自下而上 7, 与定则全合 6 幅、合 74/87 层, 化宅末层三右弼二还九还原; 疑 215/216/220 结案,
+  疑 214 增证未结, 新出疑 229 (化宅十二式实十一幅)、230 (69 左图注疑脱「一五」)、231 (74 左/74 右环注作兑宅格局)、
+  232 (丑山未向页错位). 21 new theorems, zero sorry, axiom footprint propext/Classical.choice/Quot.sound.
 - `data/` — the base texts the modules were checked against:
   - `Zhouyi.txt` — the received Zhouyi, all ten wings: 彖 象 文言 系辞 说卦 序卦 杂卦
     (说卦/杂卦 collated against the Daizhi repository copy; the rest from the user's source).

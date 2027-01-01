@@ -22,6 +22,11 @@ import BaZhai
    卷三例一（坎宅离向开离门，头层武曲）土位不合；卷三例二（开坤门，头层文曲）金、土二位不合。
 7. 化宅九层＝变宅八层加右弼；逢九还原，第十层复归头层本星。
 8. 静宅一层：八宫各受游年一星，逐门皆四吉四凶（与 BaZhai 同）。
+9. 读图补证（书 69–74 变宅／化宅图十一式，书末批「右十二式」实只十一幅）：
+   每幅层序、图注宜高大层位、层序方向、是否逆相生皆照录。宜位皆在吉星位次内，十幅相等
+   （唯 69 左图注只举四、七，吉位实为 1,4,5,7）；层序方向自上而下四幅、自下而上七幅而各自自洽；
+   十幅层序合相生链，唯 73 左逆排（头层在末位）；化宅五幅末层三作右弼、二复归头层（逢九还原）；
+   与定则（`azBian`／`azHua`）逐层核对：全合六幅，合 74／87 层（变宅 34／42、化宅 40／45）。
 
 纯 core Lean 4.36，零 sorry，公理面在 {propext, Classical.choice, Quot.sound} 内。依赖 BaZhai。
 -/
@@ -256,3 +261,131 @@ theorem az_zishu :
 theorem az_zishu_liang_shu :
     azZiShu.lookup "贪狼" = some 5 ∧ azZiShu.lookup "廉贞" = some 2 ∧
     azZiShu.lookup "文曲" = some 1 ∧ azZiShu.lookup "左辅" = some 0 := by decide
+
+/-! ## 读图补证：变宅／化宅图十一式（书 69–74）
+
+书 69–74 共十一幅变宅（6）／化宅（5）图（书末批称「右十二式」，实只十一幅）。
+逐幅读出层序、图注宜高大层位、层序方向（层 1 在顶／在底）、是否逆相生（头层在末位）。
+-/
+
+/-- 吉星集（化宅九层，含右弼）。 -/
+def azJiXing9 : List String := azJiXing ++ ["右弼"]
+
+/-- 指定星集在层序中的位次（自 1 起）。 -/
+def azJiLayersOf (ji : List String) (ls : List String) : List Nat :=
+  ((List.range ls.length).filter (fun i => ji.contains ls[i]!)).map (· + 1)
+
+/-- 层序去右弼后，相邻两层五行或同行、或前层所生（顺相生链）。 -/
+def azChainOk (ls : List String) : Bool :=
+  let ws := (ls.filter (fun s => s != "右弼")).map azWxOf
+  (List.range (ws.length - 1)).all (fun i => ws[i+1]! == ws[i]! || ws[i+1]! == azSheng ws[i]!)
+
+/-- 一幅变宅／化宅图。 -/
+structure AzTu where
+  /-- 图题 -/
+  name : String
+  /-- 层 1 → 末 之层序星名 -/
+  layers : List String
+  /-- 图注所举宜高大层位 -/
+  gao : List Nat
+  /-- 层序方向：true＝自上而下（层 1 在顶） -/
+  topDown : Bool
+  /-- 层序逆相生：true＝层 1 为末星、头层在末位 -/
+  rev : Bool
+  deriving DecidableEq, Inhabited
+
+/-- 十一式图（b7_01 书 69–74 逐幅影印读出）。 -/
+def azTu11 : List AzTu :=
+  [ { name := "离宅坎门 东四七层变宅（兑祸）", gao := [4,7], topDown := false, rev := false
+    , layers := ["武曲","破军","文曲","贪狼","左辅","廉贞","巨门"] }
+  , { name := "坎宅巽门 东四七层变宅", gao := [1,4,6,7], topDown := true, rev := false
+    , layers := ["巨门","禄存","破军","武曲","文曲","左辅","贪狼"] }
+  , { name := "震宅巽门 东四八层变宅", gao := [3,5,7,8], topDown := false, rev := false
+    , layers := ["廉贞","禄存","巨门","破军","武曲","文曲","左辅","贪狼"] }
+  , { name := "巽宅离门 东四六层变宅（坤六）", gao := [2,4,5], topDown := false, rev := false
+    , layers := ["破军","武曲","文曲","左辅","贪狼","廉贞"] }
+  , { name := "兑宅艮门 西四八层变宅（坎五）", gao := [2,3,6,8], topDown := false, rev := false
+    , layers := ["文曲","左辅","贪狼","廉贞","禄存","巨门","破军","武曲"] }
+  , { name := "坎宅离门 东四九层化宅（兑五）", gao := [1,4,5,8,9], topDown := true, rev := false
+    , layers := ["武曲","破军","文曲","贪狼","左辅","廉贞","禄存","巨门","右弼"] }
+  , { name := "乾宅巽门 西四六层变宅", gao := [2,4], topDown := true, rev := false
+    , layers := ["廉贞","巨门","禄存","武曲","破军","文曲"] }
+  , { name := "坎宅巽门 东四九层化宅（兑绝）", gao := [1,4,6,8,9], topDown := false, rev := true
+    , layers := ["右弼","文曲","破军","武曲","禄存","巨门","廉贞","左辅","贪狼"] }
+  , { name := "离宅坎门 东四九层化宅（兑祸）", gao := [1,4,5,7,9], topDown := false, rev := false
+    , layers := ["武曲","破军","文曲","贪狼","左辅","廉贞","巨门","禄存","武曲"] }
+  , { name := "艮宅兑门 西四九层化宅", gao := [1,3,6,7,9], topDown := true, rev := false
+    , layers := ["巨门","禄存","武曲","破军","文曲","贪狼","左辅","廉贞","右弼"] }
+  , { name := "坤宅艮门 西四九层化宅", gao := [1,4,5,7,9], topDown := false, rev := false
+    , layers := ["武曲","破军","文曲","左辅","贪狼","廉贞","巨门","禄存","右弼"] } ]
+
+/-- 头层星：逆相生者取末位，余取首位。 -/
+def azTuHead (t : AzTu) : String := if t.rev then t.layers.getLast! else t.layers.head!
+
+/-- 层序（逆相生者倒正）。 -/
+def azTuOrder (t : AzTu) : List String := if t.rev then t.layers.reverse else t.layers
+
+/-- 定则所推之层序：变宅取 `azBian` 前 n 层，化宅九层加右弼。 -/
+def azTuRuleOf (t : AzTu) : List String :=
+  let ls := azTuOrder t
+  if ls.length == 9 then azBian ls.head! ++ ["右弼"] else (azBian ls.head!).take ls.length
+
+/-- 图与定则相合之层数。 -/
+def azTuMatch (t : AzTu) : Nat := ((azTuOrder t).zip (azTuRuleOf t)).countP (fun p => p.1 == p.2)
+
+/-- 十一式条数、层数（变宅 6–8、化宅 9）、星名与宜位皆合体例。 -/
+theorem az_tu11_shape :
+    azTu11.length = 11 ∧
+    (azTu11.map (fun t => t.layers.length)) = [7,7,8,6,8,9,6,9,9,9,9] ∧
+    azTu11.all (fun t => t.layers.all (fun s => azXingNames.contains s || s == "右弼") &&
+      t.gao.all (fun n => n ≤ t.layers.length)) = true := by decide
+
+/-- 宜高大层位皆在吉星位次之内（化宅含右弼）：十一式无一例外。 -/
+theorem az_tu11_gao_ji :
+    azTu11.all (fun t => t.gao.all (fun n => (azJiLayersOf azJiXing9 t.layers).contains n)) = true := by
+  decide
+
+/-- 宜位＝吉星位次者十式；例外唯 69 左（离宅坎门七层变宅）图注只举 4、7，吉位实为 1,4,5,7。 -/
+theorem az_tu11_gao_eq :
+    (azTu11.filter (fun t => t.gao == azJiLayersOf azJiXing9 t.layers)).length = 10 ∧
+    (azTu11.filter (fun t => t.gao != azJiLayersOf azJiXing9 t.layers)).map (fun t => t.gao) = [[4,7]] ∧
+    (azTu11.map (fun t => azJiLayersOf azJiXing9 t.layers))[0]! = [1,4,5,7] := by decide
+
+/-- 层序五行：十式顺相生，唯 73 左（坎宅巽门九层化宅）逆相生（层 1 为末星、头层在末位）。 -/
+theorem az_tu11_sheng :
+    (azTu11.filter (fun t => !t.rev)).all (fun t => azChainOk t.layers) = true ∧
+    (azTu11.filter (fun t => t.rev)).length = 1 ∧
+    (azTu11.filter (fun t => t.rev)).all (fun t => azChainOk t.layers.reverse) = true := by decide
+
+/-- 层序方向：自上而下 4 幅、自下而上 7 幅（图注层位皆与各自编号相合，知方向只是排印体例）。 -/
+theorem az_tu11_dir :
+    (azTu11.filter (fun t => t.topDown)).length = 4 ∧
+    (azTu11.filter (fun t => !t.topDown)).length = 7 := by decide
+
+/-- 化宅五幅之末层：三幅作右弼（九层加右弼）、二幅复归头层本星（逢九还原）。 -/
+theorem az_tu11_huanjiu :
+    (azTu11.filter (fun t => t.layers.length == 9)).length = 5 ∧
+    (azTu11.filter (fun t => t.layers.length == 9 && t.layers[8]! == "右弼")).length = 3 ∧
+    (azTu11.filter (fun t => t.layers.length == 9 && t.layers[8]! == azTuHead t)).length = 2 := by
+  decide
+
+/-- 与定则（`azBian`／`azHua`）逐层核对：全合 6 幅，相合层数 74／87。 -/
+theorem az_tu11_rule :
+    (azTu11.map azTuMatch) = [7,3,8,6,8,7,2,9,8,9,7] ∧
+    (azTu11.map azTuMatch).foldl (· + ·) 0 = 74 ∧
+    (azTu11.map (fun t => t.layers.length)).foldl (· + ·) 0 = 87 ∧
+    (azTu11.filter (fun t => azTuMatch t == t.layers.length)).length = 6 := by decide
+
+/-- 新表与旧二图（`azTuL`／`azTuR`）一致，旧定理 `az_tu_ji_layers` 不受影响。 -/
+theorem az_tu11_old :
+    azTuL = (azTu11.map (fun t => t.layers))[1]! ∧
+    azTuR = (azTu11.map (fun t => t.layers))[2]! ∧
+    azJiLayers azTuL = [1,4,6,7] ∧ azJiLayers azTuR = [3,5,7,8] := by decide
+
+/-- 十一式合数合计：变宅六幅 7+3+8+6+8+2=34／42，化宅五幅 7+9+8+9+7=40／45。 -/
+theorem az_tu11_rule_split :
+    (((azTu11.filter (fun t => t.layers.length != 9)).map azTuMatch).foldl (· + ·) 0) = 34 ∧
+    (((azTu11.filter (fun t => t.layers.length != 9)).map (fun t => t.layers.length)).foldl (· + ·) 0) = 42 ∧
+    (((azTu11.filter (fun t => t.layers.length == 9)).map azTuMatch).foldl (· + ·) 0) = 40 ∧
+    (((azTu11.filter (fun t => t.layers.length == 9)).map (fun t => t.layers.length)).foldl (· + ·) 0) = 45 := by
+  decide
