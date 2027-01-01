@@ -817,10 +817,29 @@ License: MIT. To cite, see `CITATION.cff` (GitHub's "Cite this repository" butto
   缺子癸据前文举例补齐); 1993/1994 年表 96 格读出, 按起例复算合 83/96、不合 13 格逐格列名,
   年表自身两年不相接 (同山 93→94 或支变或干跳四位)。
   5 theorems, zero sorry, axiom footprint propext/Classical.choice/Quot.sound.
-- `文本疑点清单.md` — the textual issues list (v38): 213 flagged problems across
-  fifty-six books (太乙金镜式经 1–21, 遁甲演义 22–31, 易冒 32–44, 太乙人道命法 45–59,
+- `YangZhaiAiZhong.lean` — 阳宅爱众篇 (清 张觉正佩, 四卷, 嘉庆庚申, b7_01): 九星五行阴阳表、
+  星宫生克五等 (64 对划分, 逐宫吉星数 震巽 4 余六宫 5), 静宅逐门四吉四凶, 动宅基表与逐层相生
+  (书二例全合), 变宅八层 (阳先/阴先两表), 四例核对 (七层图 3/7、八层图 8/8、例一 6/8、例二 4/8,
+  四例五行次第皆合相生), 二图吉层位次, 化宅九层加右弼逢九还原, 分房兴败歌子息数
+  (贪5 巨3 武4 廉2 文1 破2 禄3 辅0半子, 合计 20) 与 b7_02 p107 子息数相合。
+  23 theorems, zero sorry, axiom footprint propext/Classical.choice/Quot.sound.
+- `YangGongFengShui.lean` — 杨公风水 (赣州杨公风水中心 陈荣昌, b7_03): 洪范五行二十四山
+  (水8 土5 火4 金4 木3, 与通行洪范五行歌全同), 双山五行十二对, 四墓九星四局
+  (起未丑辰戌, 分段 贪4 文4 武3 弼1 巨1 辅1 廉4 破2 禄4, 起处为三合长生双山之前一山),
+  三合九星二匝贪狼四组 (六山一组覆满 24 山, 三起贪狼位相隔八山, 恰为生旺墓三双山之前一字),
+  纳甲净阴净阳 (八组 2/2/2/2/4/4/4/4, 阳 12 阴 12), 文昌位十干 (8 干合食神之禄, 丙丁合偏财之禄),
+  五鬼运财八局 (以龙卦起地母翻卦, 向得廉贞 5、水得巨门 2, 八局全合),
+  九星水法变体翻卦 (变爻序 中下中上中下中, 星序 武破廉贪巨禄文, 离卦例全合, 与地母翻卦非同法)。
+  19 theorems, zero sorry, axiom footprint propext/Classical.choice/Quot.sound.
+- `ZiWeiMianXiang.lean` — 紫微面相学 (法云居士, 金星出版社, b7_05): 面相十二宫与紫微十二宫
+  名目全同而次序仅三宫同位 (命宫、福德、父母), 对应为双射; 十四主星五行 (木2 金2 土3 火2 水5);
+  顺合形局九组尽为五行相生, 逆合形局十一组尽为五行相克; 五行形相归主星
+  (木2 金6 土6 火8 水9 条, 十四主星各归一行无一重出)。
+  5 theorems, zero sorry, axiom footprint propext/Classical.choice/Quot.sound.
+- `文本疑点清单.md` — the textual issues list (v39): 228 flagged problems across
+  sixty-one books (太乙金镜式经 1–21, 遁甲演义 22–31, 易冒 32–44, 太乙人道命法 45–59,
   奇门遁甲统宗 60–71, 撼龙经 72–87, 第一批八种 88–113, 第二批十种 114–122, 第三批九种 123–134,
-  第四批八种 135–157, 营造法式 158–174, 第五批 175–182, 第六批 183–213), each with position, received reading,
+  第四批八种 135–157, 营造法式 158–174, 第五批 175–182, 第六批 183–213, 第七批 214–228), each with position, received reading,
   this-round handling and check
   direction; plus the multi-scribe hypothesis (editorial voice in juan 10, Song-era
   additions, cross-juan system conflicts, copyist slips, recurring corrupted characters),
@@ -950,6 +969,21 @@ License: MIT. To cite, see `CITATION.cff` (GitHub's "Cite this repository" butto
   又名青龙伏水、申白虎水), 订三处串行 (甲宫白虎水→申宫白虎水, 震地三阴水→辰地卧龙水,
   乙宫旺气水→巽宫旺气水); 原书 p114 影印未读, 不结案. 未及处理: 疑 186/188/190/199/212/213
   (皆待读图). No new theorems.
+  v39 (2027-01-01): 第七批五本 line (b7_01–b7_05) — 清 张觉正佩《阳宅爱众篇》四卷 106 页 (嘉庆庚申,
+  八宅派), 张渊理《玄空阳宅实例》170 页 (育林), 赣州杨公风水中心 陈荣昌《阴阳宅风水教程》99 页,
+  凌德修《阴阳宅杖眼法》159 页, 法云居士《紫微面相学（全新增订版）》137 页 (金星); 五本共 671 页
+  全为无文字层扫描本, 逐页 OCR 通读. 3 new pure-core modules in this repository
+  (YangZhaiAiZhong 23 + YangGongFengShui 19 + ZiWeiMianXiang 5 = 47 theorems, zero sorry,
+  axiom footprint propext/Classical.choice/Quot.sound): 九星星宫生克与动变二化三宅、分房子息数;
+  洪范五行、四墓九星、三合九星二匝贪狼、纳甲净阴净阳、文昌位食神禄、五鬼运财＝地母翻卦、
+  九星水法变体翻卦; 面相十二宫与紫微十二宫对应、十四主星五行、顺合逆合形局. 去重: b7_02 玄空飞星/
+  城门诸表与库中重, 只取 p107 子息数互补; b7_03 地母翻卦 (YiYuanAiXing)、八宅翻卦 (BaZhai)、
+  命卦 (FuYuanMingGua)、紫白飞布 (XuanKongFeiXing)、间层飞星 (HouTianYangZhai) 皆同源不另立;
+  b7_04《杖眼法》纯形法案例判不入模 (全书无排盘术语). 疑 214–228 (15 条): 变宅四例与定则不合、
+  二图计数方向相反、八层图首层廉贞而图注称绝命、二歌 OCR 残; 玄空大卦挨星诀只十二山、
+  五运寄宫口径两说、廿四山九运宫气图 OCR 不可读; 文昌位丙丁不合食神禄、三合九星诀缺第四句、
+  五鬼运财与九星水法非同法、放水诀与三合九星同组而异起、流年文昌诀与年干文昌歌不合;
+  书名「杖眼」讹作「长眼」; 逆合标目重复、两套流年法并列.
 - `data/` — the base texts the modules were checked against:
   - `Zhouyi.txt` — the received Zhouyi, all ten wings: 彖 象 文言 系辞 说卦 序卦 杂卦
     (说卦/杂卦 collated against the Daizhi repository copy; the rest from the user's source).
