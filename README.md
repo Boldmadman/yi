@@ -891,10 +891,33 @@ License: MIT. To cite, see `CITATION.cff` (GitHub's "Cite this repository" butto
   属相合婚歌＝六合、忌婚歌＝六害, 排八字二例 (2010-08-14 22:37 庚寅甲申丙申己亥; 2010-11-10 14:07 庚寅丁亥甲子辛未,
   五行 2 木 1 火 1 土 2 金 2 水、阴阳各四); 十神、十二长生、遁干、刑冲合害、五合化与 SiZhu*／YiMao* 同表不另立。
   21 theorems, zero sorry, axiom footprint propext/Classical.choice/Quot.sound.
-- `文本疑点清单.md` — the textual issues list (v43): 235 flagged problems across
-  sixty-six books (太乙金镜式经 1–21, 遁甲演义 22–31, 易冒 32–44, 太乙人道命法 45–59,
+- `XuanKongSiJu.lean` — 玄空四局 (黄荣泰《玄空八宅经纬》251 页, b9_03): 运盘 (运星入中顺飞九宫),
+  山盘 (坐山宫运星入中, 顺逆取该山阴阳), 向盘 (向宫对宫运星入中, 顺逆取向首阴阳); 九运 × 24 山向:
+  216 局四类互斥穷尽 — 到山到向 48 / 上山下水 48 / 双星到山 60 / 双星到向 60 (逐运: 一运 0/0/12/12,
+  二至四运 6/6/6/6, 五运 12/12/0/0, 六至八运 6/6/6/6, 九运 0/0/12/12; 一、九运无到山到向),
+  全盘合十 24 局 (只在二至四、六至八运, 五运无一), 伏吟 24 局 (山盘或向盘＝洛书; 216 局无山盘＝向盘);
+  书举「五运八纯卦」「字字相同」与复算不合 (疑 242), 「合十」两义并见 (疑 241), 四局例图 OCR 不全 (疑 240)。
+  16 theorems, zero sorry, axiom footprint propext/Classical.choice/Quot.sound.
+- `QianJinZhi.lean` — 祖源风水阴阳宅千金指 (现代排印本, 春·基础篇, b9_01, 98 页): 干支数目
+  (干数 = 9 − 干序 mod 5, 支数 = 9 − 支序 mod 6, 五行数水火木金土 1 2 3 4 5), 三煞
+  (三合局墓支后三支: 寅午戌→亥子丑, 申子辰→巳午未, 巳酉丑→寅卯辰, 亥卯未→申酉戌; 与三合局互补),
+  二十四山分八宫 (每宫三字, 首位地、中位天、末位人), 地天人三盘位次 (位次 mod 3),
+  双山分金 (阳支配丙庚、阴支配丁辛, 支取本局生或旺支及其六冲, 六组二十四甲子全合),
+  九星明五行九行表, 岁数起宫 (每宫十岁, 九宫逆退, 男宫 5 变 2), 女命九变例 = 6 − 男宫 (模 9, 0 记 9),
+  东西四命 8/8 分, 三元九运 2004 起下元八运 (八白入中顺飞); 大游年、紫白、三元九运、东西四命、
+  三合长生与 BaZhai／XuanKongFeiXing／FuYuanMingGua／YinJiFangShui 同源不另立 (本批只作互校)。
+  20 theorems, zero sorry, axiom footprint propext/Classical.choice/Quot.sound.
+- `MingGuaJieFa.lean` — 玄空八宅经纬第二篇·命卦捷法 (黄荣泰, b9_03, PDF 171–251): 民国纪年捷法
+  (数字根 d; 男 = (8 − d) mod 9, 女 = (d − 2) mod 9, 0 记 9), 与三元甲子命卦逐条同解
+  (民国 1–300 年男 300/300、女 300/300 合), 上元甲子民国 1、中元 73、下元 145 (周期 180 年),
+  五黄男寄坤女寄艮, 东四命 {坎离震巽} 西四命 {乾坤艮兑} 8/8; 底本首例「民国 7 年男命」算式与断语皆误,
+  当为坎命 (疑 246, 钉死 `jf_nan7_is_kan`)。
+  11 theorems, zero sorry, axiom footprint propext/Classical.choice/Quot.sound.
+- `文本疑点清单.md` — the textual issues list (v44): 248 flagged problems across
+  seventy-one books (太乙金镜式经 1–21, 遁甲演义 22–31, 易冒 32–44, 太乙人道命法 45–59,
   奇门遁甲统宗 60–71, 撼龙经 72–87, 第一批八种 88–113, 第二批十种 114–122, 第三批九种 123–134,
-  第四批八种 135–157, 营造法式 158–174, 第五批 175–182, 第六批 183–213, 第七批 214–232, 第八批 233–235), each with position, received reading,
+  第四批八种 135–157, 营造法式 158–174, 第五批 175–182, 第六批 183–213, 第七批 214–232, 第八批 233–235,
+  第九批 236–248; b9_04 与 b7_04 同版异扫, 重出书目另记), each with position, received reading,
   this-round handling and check
   direction; plus the multi-scribe hypothesis (editorial voice in juan 10, Song-era
   additions, cross-juan system conflicts, copyist slips, recurring corrupted characters),
@@ -1062,6 +1085,22 @@ License: MIT. To cite, see `CITATION.cff` (GitHub's "Cite this repository" butto
   庚刃在申不合禄前一位; 五虎遁与五子元遁两法并存; 吉灶应期水灶取成数. 89 new theorems, zero sorry.
   v42 (2027-01-02): 第八批疑点外部对勘 — 疑 233 结案 (孤例): 《钦定协纪辨方书》卷三十四「本年禄前一位为羊刃, 对冲为飞刃」, 庚禄申 → 羊刃酉、飞刃卯; 诸家阳刃表亦作庚酉, 本书「庚申」既非刃亦非飞刃, 书数照录. 疑 235 结案 (原文如此): 通行本《阳宅三要》与《重编阳宅三要》同作「水灶应六十日后」, 非陈泽真改字, 属原书取数不纯. 疑 234 未得旁证仍挂. 补缺线索 (未核): b8_03 可查集文书局《王公阳宅神断 金马玉堂宝鉴合编》284 页本; b8_04 可查进源书局 2007《阳宅传薪灯》294 页本. No new theorems.
   v43 (2027-01-02): 第八批两书缺页核清 — 底本 PDF 不缺页, 系 OCR 批次漏跑 (b8_03 p6/7/54/55, b8_04 p64); 补跑后 OCR 全齐 (79/79, 150/150), 内容为歌诀/游年/诸星本位/合村大势/村宅断验/戊己都天煞与堆煞, 无新硬表, 不入模; 候选他本无免费全文, 补缺线索销账. No new theorems.
+  v44 (2027-01-02): 第九批五本 (b9_01《祖源风水阴阳宅千金指》98 页, b9_02《安徽相法风水阳宅》401 页,
+  b9_03 黄荣泰《玄空八宅经纬》251 页, b9_04 凌德修《阴阳宅杖眼法》158 页, b9_05 蒋大鸿《阳宅指南》83 页
+  嘉庆丁卯尹一勺注; 共 991 页) 逐页 OCR 与关键起例表回原图核字. 3 new pure-core modules
+  (XuanKongSiJu 16 + QianJinZhi 20 + MingGuaJieFa 11 = 47 theorems, zero sorry, axiom footprint
+  propext/Classical.choice/Quot.sound; 核验 `_check_batch9.lean` 47 条 #print axioms: 40 三公理、4 仅 propext、3 无公理):
+  玄空四局 216 局四类统计 (48/48/60/60)、全盘合十 24 局、伏吟 24 局; 干支数目、三煞、地天人三盘、双山分金、
+  九星明五行、岁数起宫与女命九变、三元九运 2004; 民国纪年命卦捷法 (数字根式) 与三元甲子 300 年逐条同解.
+  去重七组: 组① b9_01 游年/紫白/三元/命卦/三合长生 ↔ BaZhai／XuanKongFeiXing／FuYuanMingGua／YinJiFangShui,
+  组② b9_01 五项新表 → QianJinZhi, 组③ b9_02 卦象/双山/游年/三煞/楼层/择日神煞/十神 全为库中已有 (不入模),
+  组④ b9_03 玄空四局统计 → XuanKongSiJu, 组⑤ b9_03 八宅经纬游年与排山掌同源、命卦捷法 → MingGuaJieFa,
+  组⑥ b9_04 ↔ 第七批 b7_04 同版异扫 (重出; 158 页 595×833 pt vs 159 页 273×400 pt; 书页 311/312 缺、
+  p112–158 共 47 页同一图重复、无结语页; 疑 226 继续适用; 第九批实际新增底本四本),
+  组⑦ b9_05 三元阳宅歌诀无起例表 (卷首 1–21 页全缺、霉斑重, 不入模). 疑 236–248 (13 条):
+  干支数目与太玄数分系、三煞段窜句、女命变例衍字、年岁起宫 2004→2006 不合逆退序; 四局例图未核、
+  合十两义并见、五运八纯卦与复算不合、命卦捷法首例误; 卷首 21 页全缺、正卦条缺三局、跋年丁巳与刊年丁卯差十年;
+  安徽相法章次互见 (p57–63 页眉作第二章、p400 作第十四章)、第五章「依八卦断吉凶」整章脱漏. 47 new theorems, zero sorry.
 - `data/` — the base texts the modules were checked against:
   - `Zhouyi.txt` — the received Zhouyi, all ten wings: 彖 象 文言 系辞 说卦 序卦 杂卦
     (说卦/杂卦 collated against the Daizhi repository copy; the rest from the user's source).
