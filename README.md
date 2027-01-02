@@ -847,10 +847,54 @@ License: MIT. To cite, see `CITATION.cff` (GitHub's "Cite this repository" butto
   顺合形局九组尽为五行相生, 逆合形局十一组尽为五行相克; 五行形相归主星
   (木2 金6 土6 火8 水9 条, 十四主星各归一行无一重出)。
   5 theorems, zero sorry, axiom footprint propext/Classical.choice/Quot.sound.
-- `文本疑点清单.md` — the textual issues list (v40): 232 flagged problems across
-  sixty-one books (太乙金镜式经 1–21, 遁甲演义 22–31, 易冒 32–44, 太乙人道命法 45–59,
+- `YangZhaiMiLun.lean` — 阳宅秘论 (清 蒋平阶, 第七章「宅术敷用」, b8_01, 148 页):
+  五子元遁 (年干五合分组, 子支干 = 2·组序 模 10, 六十甲子互异恰全一遍), 命宅四辰
+  (宅神 = 命+5, 命墓 = 命+7, 破宅 = 命−1, 破墓 = 命+1, 亦即破宅 = 冲宅神、破墓 = 冲命墓),
+  五神配十干 (青龙/明喜/仓库/白衣/盗贼各二干), 十二生肖建造年便览 60 格全合,
+  定生宫 (本宫数+4 模 9, 中五男寄坤女寄艮), 五行壬运 (宅命同壬运, 宅神 = 长生+4 帝旺,
+  大墓 = 长生+8 墓库, 小墓 = 大墓+6 冲; 土寄水申), 走马六壬十二将 (自辰起顺行, 吉七凶五,
+  吉支 = 大通四 ∪ 小通三), 三杀官符 (官符 = 局长生+3 即临官, 三杀 = 冲官符起三位),
+  带刃 (阳刃 = 禄前一位, 十干九合唯庚作「申」即禄, 疑 233; 阴刃 = 冲阳刃十干皆合),
+  命龙入土 (纳音金→四季支, 木→四孟支, 水火土→四仲支); 三元六十甲子命卦表与 FuYuanMingGua 同源不另立。
+  23 theorems, zero sorry, axiom footprint propext/Classical.choice/Quot.sound.
+- `YangZhaiSanYao.lean` — 阳宅三要详解 (陈泽真, 文成堂藏板, b8_02, 445 页):
+  三要成局律 (门生主、主生灶、灶生门, 五行三元组 125 中恰 30 组成局, 五行三环不存在),
+  八门×八主 64 对五行分类 (比和 14 相生 12 被生 12 相克 13 被克 13) 与八宅游年判准对照
+  (游年吉 32 凶 32; 相生比和 26 对中 8 对游年凶, 游年吉而五行相克 2 对),
+  东西四宅不许相混 ⇔ 游年四吉 (64 对逐对成立), 吉灶应期 (木 30 火 20 土 50 金 40 水 60;
+  生数×10 五条中恰水灶不合, 疑 235), 四宅层数分界 (1 静 / 2–5 动 / 6–10 变 / 11–15 化),
+  动宅五星顺生、变宅双金双木双土八星, 子孙歌 (贪 5 巨 3 武 4 廉 2 文 1, 破禄 0, 辅半),
+  三元起宫 (上元男坎女中、中元男巽女坤、下元男兑女艮), 六甲旬起宫, 野马跳涧
+  (寅起坎顺行至戌离, 去亥子丑三支); 大游年歌、九星吉凶、三元命卦与 BaZhai／FuYuanMingGua 同源。
+  20 theorems, zero sorry, axiom footprint propext/Classical.choice/Quot.sound.
+- `WangGongShenDuan.lean` — 王公阳宅神断 (金之芒辑, 集文书局, b8_03, 79 页):
+  三合双山四局 (申子辰坤壬乙水、亥卯未乾甲丁木、寅午戌艮丙辛火、巳酉丑巽庚癸金, 十二支十二山各一属),
+  十二支六冲、六穿、三刑, 八煞歌 (坎辰坤卯震申巽酉离亥兑巳艮寅乾午), 四大黄泉
+  (庚丁坤、乙丙巽、甲癸艮、辛壬乾), 十干长生 (阳顺阴逆, 戊附申己附卯即土寄水, 与 b8_01 同口径),
+  九进翻卦 (变爻序 初、中、上、中、初、中、上、中, 掩码 1,2,4,2,1,2,4,2, 九进复归本宫伏位,
+  与八宅门卦异或位卦同法); 四大黄泉与 YangZhaiCuoYao 同表。
+  13 theorems, zero sorry, axiom footprint propext/Classical.choice/Quot.sound.
+- `YangZhaiChuanXinDeng.lean` — 阳宅传薪灯 (郑照煌, 堪舆丛书 1001, b8_04, 150 页):
+  九星吉凶五行 (吉四凶四, 木二土二金二火一水一), 层数三分类 (1–2 静 / 3–5 动 / 6+ 变,
+  与 b8_02 的 1/2–5/6–10/11–15、b7_01 的静动变化三法各异), 第一层星三爻异或定
+  (坎离延年、坎离震门生气、乾巽祸害、乾巽艮门绝命), 动宅五星环 (延年金→文曲水→贪狼木→廉贞火→巨门土→延年),
+  变宅八星环 (祸害土→巨门土→绝命金→延年金→文曲水→辅弼木→贪狼木→廉贞火→祸害, 相邻同/生),
+  变宅＝动宅五星＋辅弼绝命祸害, 末层判据 (末层须吉且与坐山相生, 坎山五层两例 [真,假,假,真,假]),
+  金先到 (上爻阴坎震坤兑延年先到, 上爻阳离巽乾艮绝命先到)。
+  12 theorems, zero sorry, axiom footprint propext/Classical.choice/Quot.sound.
+- `BaZiManHua.lean` — 八字命理漫画 (盲派令狐先生讲义本, b8_05, 130 页):
+  五行生克 (木火土金水, 生 +1 克 +2 模 5, 生克各一出一入), 相乘 10 条
+  (能生 5 条泄母、赖生 5 条母多灭子, 受害五行序 土金火水木), 相侮 5 条 (能克反克, 与克环五边一一对应),
+  十干五行、十二支五行阴阳 (阳支恰序偶六支), 十二支类象五表 (生肖 12、季节 4、月令 (支序+10) mod 12+1、
+  时辰 (23+2·序) mod 24、方向四正四隅), 天干五合化、六合 (和≡1 mod 12)、三合四局、半合 8 对、三会 4 组、
+  冲 (差 6) 害 (和≡7) 破 (差 ±3) 各 6 对 (破与合恰交寅亥巳申 2 对, 合冲害破 24 对中 22 对不同), 三刑,
+  属相合婚歌＝六合、忌婚歌＝六害, 排八字二例 (2010-08-14 22:37 庚寅甲申丙申己亥; 2010-11-10 14:07 庚寅丁亥甲子辛未,
+  五行 2 木 1 火 1 土 2 金 2 水、阴阳各四); 十神、十二长生、遁干、刑冲合害、五合化与 SiZhu*／YiMao* 同表不另立。
+  21 theorems, zero sorry, axiom footprint propext/Classical.choice/Quot.sound.
+- `文本疑点清单.md` — the textual issues list (v41): 235 flagged problems across
+  sixty-six books (太乙金镜式经 1–21, 遁甲演义 22–31, 易冒 32–44, 太乙人道命法 45–59,
   奇门遁甲统宗 60–71, 撼龙经 72–87, 第一批八种 88–113, 第二批十种 114–122, 第三批九种 123–134,
-  第四批八种 135–157, 营造法式 158–174, 第五批 175–182, 第六批 183–213, 第七批 214–232), each with position, received reading,
+  第四批八种 135–157, 营造法式 158–174, 第五批 175–182, 第六批 183–213, 第七批 214–232, 第八批 233–235), each with position, received reading,
   this-round handling and check
   direction; plus the multi-scribe hypothesis (editorial voice in juan 10, Song-era
   additions, cross-juan system conflicts, copyist slips, recurring corrupted characters),
@@ -1002,6 +1046,20 @@ License: MIT. To cite, see `CITATION.cff` (GitHub's "Cite this repository" butto
   方向自上而下 4 自下而上 7, 与定则全合 6 幅、合 74/87 层, 化宅末层三右弼二还九还原; 疑 215/216/220 结案,
   疑 214 增证未结, 新出疑 229 (化宅十二式实十一幅)、230 (69 左图注疑脱「一五」)、231 (74 左/74 右环注作兑宅格局)、
   232 (丑山未向页错位). 21 new theorems, zero sorry, axiom footprint propext/Classical.choice/Quot.sound.
+  v41 (2027-01-02): 第八批五本 (b8_01 清 蒋平阶《阳宅秘论》148 页, b8_02 陈泽真《阳宅三要详解》445 页,
+  b8_03 金之芒辑《王公阳宅神断》79 页, b8_04 郑照煌《阳宅传薪灯》150 页, b8_05《八字命理漫画》130 页; 共 952 页)
+  逐页 OCR (150dpi) 与关键表读图 (150–220dpi). 5 new pure-core modules in this repository
+  (YangZhaiMiLun 23 + YangZhaiSanYao 20 + WangGongShenDuan 13 + YangZhaiChuanXinDeng 12 + BaZiManHua 21
+  = 89 theorems, zero sorry, axiom footprint propext/Classical.choice/Quot.sound; 核验 `_check_batch8.lean`
+  89 条 #print axioms): 五子元遁与五神、命宅四辰、定生宫、五行壬运、走马六壬、三杀官符、带刃、命龙入土;
+  三要成局 30 组、门主 64 对五行与游年对照、东西四宅等价游年吉、吉灶应期、四宅层数、三元起宫、野马跳涧;
+  三合双山四局、六冲六穿三刑、八煞、四大黄泉、十干长生、九进翻卦; 九星五行吉凶、层数三分类 1–2/3–5/6+、
+  动宅五星环、变宅八星环、末层判据、金先到; 五行乘侮、十二支类象、五合六合三合半合三会、冲害破、婚配歌、排八字例.
+  去重四组: 组① b8_02 ↔ 八宅三要系 (BaZhai／FuYuanMingGua 同源), 组② b8_03 ↔ 八宅游年系
+  (九进翻卦＝卦位异或; 四大黄泉与 YangZhaiCuoYao 同表), 组③ b8_01/b8_04 ↔ 阳宅撮要／玄空系
+  (层数分界三书三法: b8_04 1–2/3–5/6+ vs b8_02 1/2–5/6–10/11–15 vs b7_01 静动变化), 组④ b8_05 ↔ 四柱系
+  (与 SiZhu*／YiMao* 同表, 补乘侮、支类象、半合三会六破、婚配歌、排盘例). 疑 233–235 (3 条):
+  庚刃在申不合禄前一位; 五虎遁与五子元遁两法并存; 吉灶应期水灶取成数. 89 new theorems, zero sorry.
 - `data/` — the base texts the modules were checked against:
   - `Zhouyi.txt` — the received Zhouyi, all ten wings: 彖 象 文言 系辞 说卦 序卦 杂卦
     (说卦/杂卦 collated against the Daizhi repository copy; the rest from the user's source).
