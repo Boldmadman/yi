@@ -891,7 +891,7 @@ License: MIT. To cite, see `CITATION.cff` (GitHub's "Cite this repository" butto
   属相合婚歌＝六合、忌婚歌＝六害, 排八字二例 (2010-08-14 22:37 庚寅甲申丙申己亥; 2010-11-10 14:07 庚寅丁亥甲子辛未,
   五行 2 木 1 火 1 土 2 金 2 水、阴阳各四); 十神、十二长生、遁干、刑冲合害、五合化与 SiZhu*／YiMao* 同表不另立。
   21 theorems, zero sorry, axiom footprint propext/Classical.choice/Quot.sound.
-- `文本疑点清单.md` — the textual issues list (v41): 235 flagged problems across
+- `文本疑点清单.md` — the textual issues list (v42): 235 flagged problems across
   sixty-six books (太乙金镜式经 1–21, 遁甲演义 22–31, 易冒 32–44, 太乙人道命法 45–59,
   奇门遁甲统宗 60–71, 撼龙经 72–87, 第一批八种 88–113, 第二批十种 114–122, 第三批九种 123–134,
   第四批八种 135–157, 营造法式 158–174, 第五批 175–182, 第六批 183–213, 第七批 214–232, 第八批 233–235), each with position, received reading,
@@ -1060,6 +1060,7 @@ License: MIT. To cite, see `CITATION.cff` (GitHub's "Cite this repository" butto
   (层数分界三书三法: b8_04 1–2/3–5/6+ vs b8_02 1/2–5/6–10/11–15 vs b7_01 静动变化), 组④ b8_05 ↔ 四柱系
   (与 SiZhu*／YiMao* 同表, 补乘侮、支类象、半合三会六破、婚配歌、排盘例). 疑 233–235 (3 条):
   庚刃在申不合禄前一位; 五虎遁与五子元遁两法并存; 吉灶应期水灶取成数. 89 new theorems, zero sorry.
+  v42 (2027-01-02): 第八批疑点外部对勘 — 疑 233 结案 (孤例): 《钦定协纪辨方书》卷三十四「本年禄前一位为羊刃, 对冲为飞刃」, 庚禄申 → 羊刃酉、飞刃卯; 诸家阳刃表亦作庚酉, 本书「庚申」既非刃亦非飞刃, 书数照录. 疑 235 结案 (原文如此): 通行本《阳宅三要》与《重编阳宅三要》同作「水灶应六十日后」, 非陈泽真改字, 属原书取数不纯. 疑 234 未得旁证仍挂. 补缺线索 (未核): b8_03 可查集文书局《王公阳宅神断 金马玉堂宝鉴合编》284 页本; b8_04 可查进源书局 2007《阳宅传薪灯》294 页本. No new theorems.
 - `data/` — the base texts the modules were checked against:
   - `Zhouyi.txt` — the received Zhouyi, all ten wings: 彖 象 文言 系辞 说卦 序卦 杂卦
     (说卦/杂卦 collated against the Daizhi repository copy; the rest from the user's source).
